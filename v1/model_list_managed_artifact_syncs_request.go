@@ -29,7 +29,7 @@ type ListManagedArtifactSyncsRequest struct {
 	NextPageToken *string `json:"nextPageToken,omitempty"`
 	// Registry destination kind. Known values are PRIVATE_ECR for provisioner-target syncs and PUBLIC_ECR for account-scoped public publications. Clients must tolerate additional values; the service validates supported request kinds.
 	RegistryType *string `json:"registryType,omitempty"`
-	// Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED and SKIPPED. Clients must tolerate additional values; the service validates supported status filters.
+	// Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters.
 	Status *string `json:"status,omitempty"`
 	TargetId *string `json:"targetId,omitempty"`
 	// JWT token used to perform authorization

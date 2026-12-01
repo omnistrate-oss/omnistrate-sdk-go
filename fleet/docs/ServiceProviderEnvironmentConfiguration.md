@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountConfigs** | Pointer to [**[]AccountConfigSummary**](AccountConfigSummary.md) | The account configurations associated with this environment and cloud provider. | [optional] 
 **Amenities** | Pointer to [**[]Amenity**](Amenity.md) | The amenities configured for deployment cells in this environment. | [optional] 
-**ManagedReleaseVersion** | Pointer to **string** | Optional immutable managed artifact bundle version for this environment and cloud provider. On update, omit it to leave the selection unchanged or send an empty string to clear the pin; an unpinned template uses the READY bundle with the greatest release sequence. | [optional] 
+**ManagedReleaseVersion** | Pointer to **string** | Managed artifact release selection for this environment and cloud provider: autoUpgrade for automatic release selection, or the pinned bundle version. | [optional] 
 **WorkloadIdentities** | Pointer to [**[]ManagedWorkloadIdentity**](ManagedWorkloadIdentity.md) | The managed workload identities available in the deployment cell. | [optional] 
 **WorkloadIdentitiesStatuses** | Pointer to [**map[string]map[string][]string**](map.md) | The account configuration IDs grouped by managed workload identity identifier and workload identity status. | [optional] 
 

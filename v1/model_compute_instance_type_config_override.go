@@ -20,6 +20,8 @@ var _ MappedNullable = &ComputeInstanceTypeConfigOverride{}
 // ComputeInstanceTypeConfigOverride struct for ComputeInstanceTypeConfigOverride
 type ComputeInstanceTypeConfigOverride struct {
 	AcceleratorConfiguration *AcceleratorConfiguration `json:"acceleratorConfiguration,omitempty"`
+	// Boot disk type for the GCP application node pool. Changing this value creates a new node pool.
+	DiskType *string `json:"diskType,omitempty"`
 	EphemeralStorageLocalSsdConfig *EphemeralStorageLocalSsdConfig `json:"ephemeralStorageLocalSsdConfig,omitempty"`
 	// GPU cluster attachment identifier for providers that support explicit GPU cluster placement (for example Nebius)
 	GpuClusterID *string `json:"gpuClusterID,omitempty"`
@@ -32,7 +34,7 @@ type ComputeInstanceTypeConfigOverride struct {
 	MaxNumberOfNodes *int64 `json:"maxNumberOfNodes,omitempty"`
 	// MIG profile to apply to this compute instance type config for providers that support per-node-pool GPU partitioning
 	MigProfile *string `json:"migProfile,omitempty"`
-	// Minimum number of nodes in the node pool. Supported for AWS, GCP, and Azure. Must be less than maxNumberOfNodes and cannot be combined with warmPoolConfiguration.
+	// Minimum number of nodes in the node pool. Supported for AWS, GCP, and Azure. Use this instead of the deprecated warmPoolConfiguration field. Must be less than maxNumberOfNodes and cannot be combined with warmPoolConfiguration.
 	MinNumberOfNodes *int64 `json:"minNumberOfNodes,omitempty"`
 	// Operating system family for AWS instance type override (supported only for AWS)
 	OsFamily *string `json:"osFamily,omitempty"`
@@ -49,7 +51,7 @@ type ComputeInstanceTypeConfigOverride struct {
 	// Input parameter reference for the number of time-sliced GPU replicas per physical GPU. Mutually exclusive with timeSlicingReplicas. The resolved value must be an unsigned integer greater than or equal to 2.
 	TimeSlicingReplicasAPIParam *string `json:"timeSlicingReplicasAPIParam,omitempty"`
 	WarmPoolConfiguration *WarmPoolConfiguration `json:"warmPoolConfiguration,omitempty"`
-	// Per-instance-type policy for node-pool creation within the Resource's selected availability zones. Known values: strict and bestEffort. strict requires this instance type to be available in every selected Resource zone and creates pools in every selected zone. bestEffort creates pools only in selected Resource zones where this instance type is available, permitting a single zone. If this instance type is unavailable in every selected zone, bestEffort creates no pools for it; another instance type must provide pools in those zones. Applies to multi-zone and single-zone configurations, including customer-provided zones. This policy does not change Resource placement or fall back to a different zone. An omitted policy means strict. An omitted response value also means strict.
+	// Policy for node-pool creation within the Resource's selected availability zones. strict requires this instance type in every selected zone. strictGroup requires every selected zone to contain at least one instance type with the same labels. atLeastOneZone requires this instance type in at least one selected zone. atLeastOneZoneGroup requires at least one instance type with the same labels in at least one selected zone. anyZone and anyZoneGroup create pools wherever the type or group is available and permit zero pools. Group policies use identical labels as the group key; empty labels identify the default group. The legacy bestEffort value remains supported: AZ selection treats it as anyZone, while provisioning requires success in at least one selected zone. The policy does not select fallback zones outside the Resource's selected zones. An omitted policy or response value means strict.
 	ZonePlacementPolicy *string `json:"zonePlacementPolicy,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -94,6 +96,29 @@ func (o *ComputeInstanceTypeConfigOverride) GetAcceleratorConfigurationOk() (*Ac
 // SetAcceleratorConfiguration gets a reference to the given AcceleratorConfiguration and assigns it to the AcceleratorConfiguration field.
 func (o *ComputeInstanceTypeConfigOverride) SetAcceleratorConfiguration(v AcceleratorConfiguration) {
 	o.AcceleratorConfiguration = &v
+}
+
+// GetDiskType returns the DiskType field value if set, zero value otherwise.
+func (o *ComputeInstanceTypeConfigOverride) GetDiskType() string {
+	if o == nil || IsNil(o.DiskType) {
+		var ret string
+		return ret
+	}
+	return *o.DiskType
+}
+
+// GetDiskTypeOk returns a tuple with the DiskType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ComputeInstanceTypeConfigOverride) GetDiskTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.DiskType) {
+		return nil, false
+	}
+	return o.DiskType, true
+}
+
+// SetDiskType gets a reference to the given string and assigns it to the DiskType field.
+func (o *ComputeInstanceTypeConfigOverride) SetDiskType(v string) {
+	o.DiskType = &v
 }
 
 // GetEphemeralStorageLocalSsdConfig returns the EphemeralStorageLocalSsdConfig field value if set, zero value otherwise.
@@ -500,6 +525,9 @@ func (o ComputeInstanceTypeConfigOverride) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.AcceleratorConfiguration) {
 		toSerialize["acceleratorConfiguration"] = o.AcceleratorConfiguration
 	}
+	if !IsNil(o.DiskType) {
+		toSerialize["diskType"] = o.DiskType
+	}
 	if !IsNil(o.EphemeralStorageLocalSsdConfig) {
 		toSerialize["ephemeralStorageLocalSsdConfig"] = o.EphemeralStorageLocalSsdConfig
 	}
@@ -574,6 +602,7 @@ func (o *ComputeInstanceTypeConfigOverride) UnmarshalJSON(data []byte) (err erro
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "acceleratorConfiguration")
+		delete(additionalProperties, "diskType")
 		delete(additionalProperties, "ephemeralStorageLocalSsdConfig")
 		delete(additionalProperties, "gpuClusterID")
 		delete(additionalProperties, "instanceLifeCycleType")

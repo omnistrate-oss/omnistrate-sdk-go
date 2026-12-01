@@ -37,9 +37,10 @@ type ManagedArtifactSync struct {
 	FailureMessage *string `json:"failureMessage,omitempty"`
 	Id string `json:"id" validate:"regexp=^(spabs|sppap)-[a-zA-Z0-9-]+$"`
 	LastTransitionTime *time.Time `json:"lastTransitionTime,omitempty"`
+	ManualCopyPlan *ManagedArtifactManualCopyPlan `json:"manualCopyPlan,omitempty"`
 	// Registry destination kind. Known values are PRIVATE_ECR for provisioner-target syncs and PUBLIC_ECR for account-scoped public publications. Clients must tolerate additional values; the service validates supported request kinds.
 	RegistryType *string `json:"registryType,omitempty"`
-	// Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED and SKIPPED. Clients must tolerate additional values; the service validates supported status filters.
+	// Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters.
 	Status string `json:"status"`
 	Target *ManagedArtifactTarget `json:"target,omitempty"`
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
@@ -329,6 +330,29 @@ func (o *ManagedArtifactSync) SetLastTransitionTime(v time.Time) {
 	o.LastTransitionTime = &v
 }
 
+// GetManualCopyPlan returns the ManualCopyPlan field value if set, zero value otherwise.
+func (o *ManagedArtifactSync) GetManualCopyPlan() ManagedArtifactManualCopyPlan {
+	if o == nil || IsNil(o.ManualCopyPlan) {
+		var ret ManagedArtifactManualCopyPlan
+		return ret
+	}
+	return *o.ManualCopyPlan
+}
+
+// GetManualCopyPlanOk returns a tuple with the ManualCopyPlan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedArtifactSync) GetManualCopyPlanOk() (*ManagedArtifactManualCopyPlan, bool) {
+	if o == nil || IsNil(o.ManualCopyPlan) {
+		return nil, false
+	}
+	return o.ManualCopyPlan, true
+}
+
+// SetManualCopyPlan gets a reference to the given ManagedArtifactManualCopyPlan and assigns it to the ManualCopyPlan field.
+func (o *ManagedArtifactSync) SetManualCopyPlan(v ManagedArtifactManualCopyPlan) {
+	o.ManualCopyPlan = &v
+}
+
 // GetRegistryType returns the RegistryType field value if set, zero value otherwise.
 func (o *ManagedArtifactSync) GetRegistryType() string {
 	if o == nil || IsNil(o.RegistryType) {
@@ -455,6 +479,9 @@ func (o ManagedArtifactSync) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LastTransitionTime) {
 		toSerialize["lastTransitionTime"] = o.LastTransitionTime
 	}
+	if !IsNil(o.ManualCopyPlan) {
+		toSerialize["manualCopyPlan"] = o.ManualCopyPlan
+	}
 	if !IsNil(o.RegistryType) {
 		toSerialize["registryType"] = o.RegistryType
 	}
@@ -524,6 +551,7 @@ func (o *ManagedArtifactSync) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "failureMessage")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "lastTransitionTime")
+		delete(additionalProperties, "manualCopyPlan")
 		delete(additionalProperties, "registryType")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "target")

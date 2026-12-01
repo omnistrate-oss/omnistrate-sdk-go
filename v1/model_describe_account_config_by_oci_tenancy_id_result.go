@@ -20,6 +20,8 @@ var _ MappedNullable = &DescribeAccountConfigByOCITenancyIDResult{}
 
 // DescribeAccountConfigByOCITenancyIDResult Account configuration for OCI
 type DescribeAccountConfigByOCITenancyIDResult struct {
+	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	AccountRole *string `json:"accountRole,omitempty"`
 	// The BYOA instance IDs that this account config is tied to
 	ByoaInstanceIDs []string `json:"byoaInstanceIDs,omitempty"`
 	// ID of an CloudProvider
@@ -66,6 +68,29 @@ func NewDescribeAccountConfigByOCITenancyIDResult(cloudProviderId string, descri
 func NewDescribeAccountConfigByOCITenancyIDResultWithDefaults() *DescribeAccountConfigByOCITenancyIDResult {
 	this := DescribeAccountConfigByOCITenancyIDResult{}
 	return &this
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *DescribeAccountConfigByOCITenancyIDResult) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeAccountConfigByOCITenancyIDResult) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *DescribeAccountConfigByOCITenancyIDResult) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetByoaInstanceIDs returns the ByoaInstanceIDs field value if set, zero value otherwise.
@@ -293,6 +318,9 @@ func (o DescribeAccountConfigByOCITenancyIDResult) MarshalJSON() ([]byte, error)
 
 func (o DescribeAccountConfigByOCITenancyIDResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	if !IsNil(o.ByoaInstanceIDs) {
 		toSerialize["byoaInstanceIDs"] = o.ByoaInstanceIDs
 	}
@@ -354,6 +382,7 @@ func (o *DescribeAccountConfigByOCITenancyIDResult) UnmarshalJSON(data []byte) (
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "byoaInstanceIDs")
 		delete(additionalProperties, "cloudProviderId")
 		delete(additionalProperties, "description")

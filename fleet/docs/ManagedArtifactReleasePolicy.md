@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoUpgrade** | **bool** | Whether the template automatically follows the newest published managed artifact release. The effective default is true when no policy has been stored. | 
+**AutoUpgrade** | **bool** | Whether the template automatically follows the newest READY managed artifact release. Newly published releases are not effective until their private sync is READY. The effective default is true when no policy has been stored. | 
 **CloudProvider** | **string** | Name of the Infra Provider | 
-**EffectiveBundleVersion** | Pointer to **string** | Release currently selected by the template. It is omitted only when no published release is available. | [optional] 
+**EffectiveBundleVersion** | Pointer to **string** | READY release currently selected by the template. It is omitted when no READY release is available. | [optional] 
 **EnvironmentType** | **string** | The type of service environment | 
-**PreferredBundleVersion** | Pointer to **string** | Pinned release selected while auto-upgrade is disabled. Omitted while auto-upgrade is enabled. | [optional] 
+**PreferredBundleVersion** | Pointer to **string** | READY release pinned while auto-upgrade is disabled. Omitted while auto-upgrade is enabled, and also omitted while the stored preference is not READY for the organization. | [optional] 
 
 ## Methods
 

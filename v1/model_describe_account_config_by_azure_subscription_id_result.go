@@ -20,6 +20,8 @@ var _ MappedNullable = &DescribeAccountConfigByAzureSubscriptionIDResult{}
 
 // DescribeAccountConfigByAzureSubscriptionIDResult Account configuration for Azure
 type DescribeAccountConfigByAzureSubscriptionIDResult struct {
+	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	AccountRole *string `json:"accountRole,omitempty"`
 	// The Azure subscription ID
 	AzureSubscriptionID string `json:"azureSubscriptionID"`
 	// The Azure tenant ID
@@ -66,6 +68,29 @@ func NewDescribeAccountConfigByAzureSubscriptionIDResult(azureSubscriptionID str
 func NewDescribeAccountConfigByAzureSubscriptionIDResultWithDefaults() *DescribeAccountConfigByAzureSubscriptionIDResult {
 	this := DescribeAccountConfigByAzureSubscriptionIDResult{}
 	return &this
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *DescribeAccountConfigByAzureSubscriptionIDResult) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeAccountConfigByAzureSubscriptionIDResult) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *DescribeAccountConfigByAzureSubscriptionIDResult) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetAzureSubscriptionID returns the AzureSubscriptionID field value
@@ -293,6 +318,9 @@ func (o DescribeAccountConfigByAzureSubscriptionIDResult) MarshalJSON() ([]byte,
 
 func (o DescribeAccountConfigByAzureSubscriptionIDResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	toSerialize["azureSubscriptionID"] = o.AzureSubscriptionID
 	toSerialize["azureTenantID"] = o.AzureTenantID
 	if !IsNil(o.ByoaInstanceIDs) {
@@ -354,6 +382,7 @@ func (o *DescribeAccountConfigByAzureSubscriptionIDResult) UnmarshalJSON(data []
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "azureSubscriptionID")
 		delete(additionalProperties, "azureTenantID")
 		delete(additionalProperties, "byoaInstanceIDs")

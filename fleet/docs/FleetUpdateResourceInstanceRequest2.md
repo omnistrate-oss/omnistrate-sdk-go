@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AllowedIpRanges** | Pointer to **[]string** | CIDR ranges allowed to access public or private load balancers | [optional] 
 **CustomTags** | Pointer to [**[]CustomTag**](CustomTag.md) | The custom tags for the resource instance. | [optional] 
 **NetworkType** | Pointer to **string** | The network type | [optional] 
 **RequestParams** | Pointer to **interface{}** | The request parameters | [optional] 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewFleetUpdateResourceInstanceRequest2WithDefaults instantiates a new FleetUpdateResourceInstanceRequest2 object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAllowedIpRanges
+
+`func (o *FleetUpdateResourceInstanceRequest2) GetAllowedIpRanges() []string`
+
+GetAllowedIpRanges returns the AllowedIpRanges field if non-nil, zero value otherwise.
+
+### GetAllowedIpRangesOk
+
+`func (o *FleetUpdateResourceInstanceRequest2) GetAllowedIpRangesOk() (*[]string, bool)`
+
+GetAllowedIpRangesOk returns a tuple with the AllowedIpRanges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowedIpRanges
+
+`func (o *FleetUpdateResourceInstanceRequest2) SetAllowedIpRanges(v []string)`
+
+SetAllowedIpRanges sets AllowedIpRanges field to given value.
+
+### HasAllowedIpRanges
+
+`func (o *FleetUpdateResourceInstanceRequest2) HasAllowedIpRanges() bool`
+
+HasAllowedIpRanges returns a boolean if a field has been set.
 
 ### GetCustomTags
 

@@ -92,6 +92,10 @@ docs/ConsumptionServiceAuthRequest.md
 docs/ConsumptionServiceAuthResult.md
 docs/ContactusRequest.md
 docs/ContainerImageOnboardingMetadata.md
+docs/ControlPlaneAPIOperation.md
+docs/ControlPlaneAPIPlacement.md
+docs/ControlPlaneAPITXTChallenge.md
+docs/ControlPlaneAPITrafficDNS.md
 docs/CopyInstanceSnapshotRequest.md
 docs/CopyProductTierRequest.md
 docs/CopyResourceInstanceSnapshotRequest.md
@@ -120,6 +124,7 @@ docs/CreateSaaSPortalCustomDomainRequest.md
 docs/CreateServiceEnvironmentRequest.md
 docs/CreateServiceFromComposeSpecRequest.md
 docs/CreateServiceModelRequest.md
+docs/CreateServiceProviderControlPlaneAPIRequest.md
 docs/CreateServiceRequest.md
 docs/CreateServicesOrchestrationRequest.md
 docs/CreateSetupIntentResult.md
@@ -170,6 +175,7 @@ docs/DeleteSaaSPortalCustomDomainRequest.md
 docs/DeleteSecretRequest.md
 docs/DeleteServiceEnvironmentRequest.md
 docs/DeleteServiceModelRequest.md
+docs/DeleteServiceProviderControlPlaneAPIRequest.md
 docs/DeleteServiceRequest.md
 docs/DeleteServicesOrchestrationRequest.md
 docs/DeleteSubscriptionRequest.md
@@ -406,6 +412,8 @@ docs/FleetGetUsageResult.md
 docs/FleetImportAccountConfigCloudNativeNetworkHostClusterRequest.md
 docs/FleetImportAccountConfigCloudNativeNetworkHostClusterResult.md
 docs/FleetImportAccountConfigCloudNativeNetworkRequest.md
+docs/FleetInviteUserToSubscriptionRequest.md
+docs/FleetInviteUserToSubscriptionRequest2.md
 docs/FleetInvoice.md
 docs/FleetInvokeResourceInstanceWorkflowVerbRequest.md
 docs/FleetInvokeResourceInstanceWorkflowVerbRequest2.md
@@ -500,6 +508,7 @@ docs/GetCloudProviderByNameRequest.md
 docs/GetConsumptionStripeConfigRequest.md
 docs/GetConsumptionUsageRequest.md
 docs/GetConsumptionUsageResult.md
+docs/GetControlPlaneAPIOperationRequest.md
 docs/GetCurrentConsumptionUsageRequest.md
 docs/GetCurrentUsageRequest.md
 docs/GetCustomMetricsEndpointRequest.md
@@ -515,6 +524,7 @@ docs/GetServicePlanRequest.md
 docs/GetServicePlanResult.md
 docs/GetServiceProviderConfigurationForEnvironmentRequest.md
 docs/GetServiceProviderConfigurationForEnvironmentResult.md
+docs/GetServiceProviderControlPlaneAPIRequest.md
 docs/GetTenantBillingStatusRequest.md
 docs/GetTenantBillingStatusResult.md
 docs/GetUsageRequest.md
@@ -730,6 +740,8 @@ docs/LogoutRequest.md
 docs/ManageUpgradePathLifecycleRequest.md
 docs/ManageUpgradePathLifecycleRequest2.md
 docs/ManagedArtifactDestination.md
+docs/ManagedArtifactManualCopyArtifact.md
+docs/ManagedArtifactManualCopyPlan.md
 docs/ManagedArtifactRelease.md
 docs/ManagedArtifactReleaseArtifact.md
 docs/ManagedArtifactReleasePolicy.md
@@ -843,11 +855,13 @@ docs/ReassignMarketplaceFulfillmentRequest.md
 docs/ReassignMarketplaceFulfillmentRequest2.md
 docs/ReceiveWebhookRequest.md
 docs/RecentDeploymentFailureStatus.md
+docs/ReconcileManagedArtifactSyncRequest.md
 docs/RedeemHandoffRequest.md
 docs/RedeemHandoffRequest2.md
 docs/RedeemHandoffResult.md
 docs/RedeliverMarketplaceDeliveryRequest.md
 docs/RedeliverMarketplaceDeliveryRequest2.md
+docs/RefreshManagedArtifactSyncStatusRequest.md
 docs/RefreshTokenRequest.md
 docs/RefreshTokenResult.md
 docs/RegenerateTokenRequest.md
@@ -933,6 +947,7 @@ docs/ServiceModelFeatureDetail.md
 docs/ServiceOffering.md
 docs/ServicePlan.md
 docs/ServicePlanSearchRecord.md
+docs/ServiceProviderControlPlaneAPI.md
 docs/ServiceProviderEnvironmentConfiguration.md
 docs/ServiceProviderEvent.md
 docs/ServiceProviderEventSummary.md
@@ -1102,6 +1117,10 @@ model_consumption_service_auth_request.go
 model_consumption_service_auth_result.go
 model_contactus_request.go
 model_container_image_onboarding_metadata.go
+model_control_plane_api_operation.go
+model_control_plane_api_placement.go
+model_control_plane_api_traffic_dns.go
+model_control_plane_apitxt_challenge.go
 model_copy_instance_snapshot_request.go
 model_copy_product_tier_request.go
 model_copy_resource_instance_snapshot_request.go
@@ -1129,6 +1148,7 @@ model_create_saa_s_portal_custom_domain_request.go
 model_create_service_environment_request.go
 model_create_service_from_compose_spec_request.go
 model_create_service_model_request.go
+model_create_service_provider_control_plane_api_request.go
 model_create_service_request.go
 model_create_services_orchestration_request.go
 model_create_setup_intent_result.go
@@ -1178,6 +1198,7 @@ model_delete_saa_s_portal_custom_domain_request.go
 model_delete_secret_request.go
 model_delete_service_environment_request.go
 model_delete_service_model_request.go
+model_delete_service_provider_control_plane_api_request.go
 model_delete_service_request.go
 model_delete_services_orchestration_request.go
 model_delete_subscription_request.go
@@ -1412,6 +1433,8 @@ model_fleet_get_usage_result.go
 model_fleet_import_account_config_cloud_native_network_host_cluster_request.go
 model_fleet_import_account_config_cloud_native_network_host_cluster_result.go
 model_fleet_import_account_config_cloud_native_network_request.go
+model_fleet_invite_user_to_subscription_request.go
+model_fleet_invite_user_to_subscription_request2.go
 model_fleet_invoice.go
 model_fleet_invoke_resource_instance_workflow_verb_request.go
 model_fleet_invoke_resource_instance_workflow_verb_request2.go
@@ -1505,6 +1528,7 @@ model_get_cloud_provider_by_name_request.go
 model_get_consumption_stripe_config_request.go
 model_get_consumption_usage_request.go
 model_get_consumption_usage_result.go
+model_get_control_plane_api_operation_request.go
 model_get_current_consumption_usage_request.go
 model_get_current_usage_request.go
 model_get_custom_metrics_endpoint_request.go
@@ -1520,6 +1544,7 @@ model_get_service_plan_request.go
 model_get_service_plan_result.go
 model_get_service_provider_configuration_for_environment_request.go
 model_get_service_provider_configuration_for_environment_result.go
+model_get_service_provider_control_plane_api_request.go
 model_get_tenant_billing_status_request.go
 model_get_tenant_billing_status_result.go
 model_get_usage_request.go
@@ -1731,6 +1756,8 @@ model_logout_request.go
 model_manage_upgrade_path_lifecycle_request.go
 model_manage_upgrade_path_lifecycle_request2.go
 model_managed_artifact_destination.go
+model_managed_artifact_manual_copy_artifact.go
+model_managed_artifact_manual_copy_plan.go
 model_managed_artifact_release.go
 model_managed_artifact_release_artifact.go
 model_managed_artifact_release_policy.go
@@ -1841,11 +1868,13 @@ model_reassign_marketplace_fulfillment_request.go
 model_reassign_marketplace_fulfillment_request2.go
 model_receive_webhook_request.go
 model_recent_deployment_failure_status.go
+model_reconcile_managed_artifact_sync_request.go
 model_redeem_handoff_request.go
 model_redeem_handoff_request2.go
 model_redeem_handoff_result.go
 model_redeliver_marketplace_delivery_request.go
 model_redeliver_marketplace_delivery_request2.go
+model_refresh_managed_artifact_sync_status_request.go
 model_refresh_token_request.go
 model_refresh_token_result.go
 model_regenerate_token_request.go
@@ -1930,6 +1959,7 @@ model_service_model_feature_detail.go
 model_service_offering.go
 model_service_plan.go
 model_service_plan_search_record.go
+model_service_provider_control_plane_api.go
 model_service_provider_environment_configuration.go
 model_service_provider_event.go
 model_service_provider_event_summary.go

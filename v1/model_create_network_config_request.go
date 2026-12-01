@@ -20,6 +20,8 @@ var _ MappedNullable = &CreateNetworkConfigRequest{}
 
 // CreateNetworkConfigRequest struct for CreateNetworkConfigRequest
 type CreateNetworkConfigRequest struct {
+	// Default CIDR ranges allowed to access public or internal load balancers for deployments using this network config
+	AllowedIPRanges []string `json:"allowedIPRanges,omitempty"`
 	// A brief description of the network config
 	Description string `json:"description"`
 	// Generates a DNS endpoint per-replica for this network config
@@ -73,6 +75,29 @@ func NewCreateNetworkConfigRequestWithDefaults() *CreateNetworkConfigRequest {
 	var internal bool = false
 	this.Internal = &internal
 	return &this
+}
+
+// GetAllowedIPRanges returns the AllowedIPRanges field value if set, zero value otherwise.
+func (o *CreateNetworkConfigRequest) GetAllowedIPRanges() []string {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIPRanges
+}
+
+// GetAllowedIPRangesOk returns a tuple with the AllowedIPRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateNetworkConfigRequest) GetAllowedIPRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		return nil, false
+	}
+	return o.AllowedIPRanges, true
+}
+
+// SetAllowedIPRanges gets a reference to the given []string and assigns it to the AllowedIPRanges field.
+func (o *CreateNetworkConfigRequest) SetAllowedIPRanges(v []string) {
+	o.AllowedIPRanges = v
 }
 
 // GetDescription returns the Description field value
@@ -389,6 +414,9 @@ func (o CreateNetworkConfigRequest) MarshalJSON() ([]byte, error) {
 
 func (o CreateNetworkConfigRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIPRanges) {
+		toSerialize["allowedIPRanges"] = o.AllowedIPRanges
+	}
 	toSerialize["description"] = o.Description
 	toSerialize["endpointPerReplica"] = o.EndpointPerReplica
 	if !IsNil(o.Internal) {
@@ -465,6 +493,7 @@ func (o *CreateNetworkConfigRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowedIPRanges")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "endpointPerReplica")
 		delete(additionalProperties, "internal")

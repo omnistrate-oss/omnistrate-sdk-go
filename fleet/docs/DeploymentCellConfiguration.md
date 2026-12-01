@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Amenities** | Pointer to [**[]Amenity**](Amenity.md) | The amenities available in the deployment cell. | [optional] 
-**ManagedReleaseVersion** | Pointer to **string** | Optional immutable managed artifact bundle version for this environment and cloud provider. On update, omit it to leave the selection unchanged or send an empty string to clear the pin; an unpinned template uses the READY bundle with the greatest release sequence. | [optional] 
+**ManagedReleaseVersion** | Pointer to **string** | Managed artifact release selection for this environment and cloud provider. Send autoUpgrade (case-insensitive) for automatic release selection or a published bundle version to pin that release. An omitted, null, or empty value leaves the existing selection unchanged. | [optional] 
 **WorkloadIdentities** | Pointer to [**[]ManagedWorkloadIdentity**](ManagedWorkloadIdentity.md) | The managed workload identities available in the deployment cell. | [optional] 
 
 ## Methods

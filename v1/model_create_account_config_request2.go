@@ -20,6 +20,8 @@ var _ MappedNullable = &CreateAccountConfigRequest2{}
 
 // CreateAccountConfigRequest2 struct for CreateAccountConfigRequest2
 type CreateAccountConfigRequest2 struct {
+	// The workloads this account may host. BYOC/BYOA accounts accept DATA_PLANE only. For other accounts, omission defaults to CONTROL_PLANE_AND_DATA_PLANE.
+	AccountRole *string `json:"accountRole,omitempty"`
 	// The AWS access key
 	AwsAccessKey *string `json:"awsAccessKey,omitempty"`
 	// The AWS account ID
@@ -81,6 +83,29 @@ func NewCreateAccountConfigRequest2(cloudProviderId string, description string, 
 func NewCreateAccountConfigRequest2WithDefaults() *CreateAccountConfigRequest2 {
 	this := CreateAccountConfigRequest2{}
 	return &this
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *CreateAccountConfigRequest2) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountConfigRequest2) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *CreateAccountConfigRequest2) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetAwsAccessKey returns the AwsAccessKey field value if set, zero value otherwise.
@@ -533,6 +558,9 @@ func (o CreateAccountConfigRequest2) MarshalJSON() ([]byte, error) {
 
 func (o CreateAccountConfigRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	if !IsNil(o.AwsAccessKey) {
 		toSerialize["awsAccessKey"] = o.AwsAccessKey
 	}
@@ -629,6 +657,7 @@ func (o *CreateAccountConfigRequest2) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "awsAccessKey")
 		delete(additionalProperties, "awsAccountID")
 		delete(additionalProperties, "awsBootstrapRoleARN")

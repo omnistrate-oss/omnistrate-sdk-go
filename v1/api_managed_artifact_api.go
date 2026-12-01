@@ -41,7 +41,7 @@ type ManagedArtifactApiAPI interface {
 	/*
 	ManagedArtifactApiDescribeManagedArtifactReleasePolicy DescribeManagedArtifactReleasePolicy managed-artifact-api
 
-	Return the managed artifact release policy for one Base Amenities environment and cloud provider. The authenticated organization is the authorization boundary.
+	Return the managed artifact release policy for one Base Amenities environment and cloud provider. Automatic policy rendering selects the newest release that is READY for the organization. A stored preference is returned only while it is READY for the organization; otherwise preferredBundleVersion and effectiveBundleVersion are omitted. The authenticated organization is the authorization boundary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param environmentType
@@ -98,9 +98,39 @@ type ManagedArtifactApiAPI interface {
 	ManagedArtifactApiListManagedArtifactSyncsExecute(r ApiManagedArtifactApiListManagedArtifactSyncsRequest) (*ListManagedArtifactSyncsResult, *http.Response, error)
 
 	/*
+	ManagedArtifactApiReconcileManagedArtifactSync ReconcileManagedArtifactSync managed-artifact-api
+
+	Explicitly start one platform-managed copy and verification for a private managed artifact sync and its exact bundle version. The sync's provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings; otherwise, or when the sync changes state concurrently, the request fails with invalid_state. The request returns as soon as the attempt starts; poll DescribeManagedArtifactSync for the outcome. MANUAL, FAILED, and SKIPPED syncs are returned IN_PROGRESS; if the attempt fails, they return to their previous status with their previous artifact results and error. READY syncs are republished in the background and remain READY throughout: success refreshes their artifact results, failure leaves the record unchanged, and a repeated request while a republish is running joins that republish instead of starting another. Only the selected sync is affected; this operation never starts or retries other syncs or versions.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+	@return ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
+	*/
+	ManagedArtifactApiReconcileManagedArtifactSync(ctx context.Context, id string) ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
+
+	// ManagedArtifactApiReconcileManagedArtifactSyncExecute executes the request
+	//  @return ManagedArtifactSync
+	ManagedArtifactApiReconcileManagedArtifactSyncExecute(r ApiManagedArtifactApiReconcileManagedArtifactSyncRequest) (*ManagedArtifactSync, *http.Response, error)
+
+	/*
+	ManagedArtifactApiRefreshManagedArtifactSyncStatus RefreshManagedArtifactSyncStatus managed-artifact-api
+
+	Refresh the persisted status of one private MANUAL managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY, while an incomplete destination remains MANUAL with per-artifact results.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+	@return ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
+	*/
+	ManagedArtifactApiRefreshManagedArtifactSyncStatus(ctx context.Context, id string) ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
+
+	// ManagedArtifactApiRefreshManagedArtifactSyncStatusExecute executes the request
+	//  @return ManagedArtifactSync
+	ManagedArtifactApiRefreshManagedArtifactSyncStatusExecute(r ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest) (*ManagedArtifactSync, *http.Response, error)
+
+	/*
 	ManagedArtifactApiUpdateManagedArtifactReleasePolicy UpdateManagedArtifactReleasePolicy managed-artifact-api
 
-	Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. Enabling auto-upgrade clears the stored preference; disabling it without a version freezes the current effective release.
+	Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning at least one of the organization's private syncs for that release is READY; otherwise the request fails with invalid_state. Enabling auto-upgrade clears the stored preference; newly published releases become effective only after a private sync for them is READY.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param environmentType
@@ -288,7 +318,7 @@ func (r ApiManagedArtifactApiDescribeManagedArtifactReleasePolicyRequest) Execut
 /*
 ManagedArtifactApiDescribeManagedArtifactReleasePolicy DescribeManagedArtifactReleasePolicy managed-artifact-api
 
-Return the managed artifact release policy for one Base Amenities environment and cloud provider. The authenticated organization is the authorization boundary.
+Return the managed artifact release policy for one Base Amenities environment and cloud provider. Automatic policy rendering selects the newest release that is READY for the organization. A stored preference is returned only while it is READY for the organization; otherwise preferredBundleVersion and effectiveBundleVersion are omitted. The authenticated organization is the authorization boundary.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param environmentType
@@ -1012,6 +1042,342 @@ func (a *ManagedArtifactApiAPIService) ManagedArtifactApiListManagedArtifactSync
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiManagedArtifactApiReconcileManagedArtifactSyncRequest struct {
+	ctx context.Context
+	ApiService ManagedArtifactApiAPI
+	id string
+}
+
+func (r ApiManagedArtifactApiReconcileManagedArtifactSyncRequest) Execute() (*ManagedArtifactSync, *http.Response, error) {
+	return r.ApiService.ManagedArtifactApiReconcileManagedArtifactSyncExecute(r)
+}
+
+/*
+ManagedArtifactApiReconcileManagedArtifactSync ReconcileManagedArtifactSync managed-artifact-api
+
+Explicitly start one platform-managed copy and verification for a private managed artifact sync and its exact bundle version. The sync's provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings; otherwise, or when the sync changes state concurrently, the request fails with invalid_state. The request returns as soon as the attempt starts; poll DescribeManagedArtifactSync for the outcome. MANUAL, FAILED, and SKIPPED syncs are returned IN_PROGRESS; if the attempt fails, they return to their previous status with their previous artifact results and error. READY syncs are republished in the background and remain READY throughout: success refreshes their artifact results, failure leaves the record unchanged, and a repeated request while a republish is running joins that republish instead of starting another. Only the selected sync is affected; this operation never starts or retries other syncs or versions.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+ @return ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
+*/
+func (a *ManagedArtifactApiAPIService) ManagedArtifactApiReconcileManagedArtifactSync(ctx context.Context, id string) ApiManagedArtifactApiReconcileManagedArtifactSyncRequest {
+	return ApiManagedArtifactApiReconcileManagedArtifactSyncRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedArtifactSync
+func (a *ManagedArtifactApiAPIService) ManagedArtifactApiReconcileManagedArtifactSyncExecute(r ApiManagedArtifactApiReconcileManagedArtifactSyncRequest) (*ManagedArtifactSync, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedArtifactSync
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedArtifactApiAPIService.ManagedArtifactApiReconcileManagedArtifactSync")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/2022-09-01-00/managed-artifact/syncs/{id}:reconcile"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/vnd.goa.error"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest struct {
+	ctx context.Context
+	ApiService ManagedArtifactApiAPI
+	id string
+}
+
+func (r ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest) Execute() (*ManagedArtifactSync, *http.Response, error) {
+	return r.ApiService.ManagedArtifactApiRefreshManagedArtifactSyncStatusExecute(r)
+}
+
+/*
+ManagedArtifactApiRefreshManagedArtifactSyncStatus RefreshManagedArtifactSyncStatus managed-artifact-api
+
+Refresh the persisted status of one private MANUAL managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY, while an incomplete destination remains MANUAL with per-artifact results.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+ @return ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
+*/
+func (a *ManagedArtifactApiAPIService) ManagedArtifactApiRefreshManagedArtifactSyncStatus(ctx context.Context, id string) ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest {
+	return ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedArtifactSync
+func (a *ManagedArtifactApiAPIService) ManagedArtifactApiRefreshManagedArtifactSyncStatusExecute(r ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest) (*ManagedArtifactSync, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedArtifactSync
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedArtifactApiAPIService.ManagedArtifactApiRefreshManagedArtifactSyncStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/2022-09-01-00/managed-artifact/syncs/{id}:refresh-status"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/vnd.goa.error"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiManagedArtifactApiUpdateManagedArtifactReleasePolicyRequest struct {
 	ctx context.Context
 	ApiService ManagedArtifactApiAPI
@@ -1032,7 +1398,7 @@ func (r ApiManagedArtifactApiUpdateManagedArtifactReleasePolicyRequest) Execute(
 /*
 ManagedArtifactApiUpdateManagedArtifactReleasePolicy UpdateManagedArtifactReleasePolicy managed-artifact-api
 
-Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. Enabling auto-upgrade clears the stored preference; disabling it without a version freezes the current effective release.
+Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning at least one of the organization's private syncs for that release is READY; otherwise the request fails with invalid_state. Enabling auto-upgrade clears the stored preference; newly published releases become effective only after a private sync for them is READY.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param environmentType

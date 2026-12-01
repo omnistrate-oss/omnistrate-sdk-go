@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CheckpointSummary** | Pointer to [**DeploymentCheckpointSummary**](DeploymentCheckpointSummary.md) |  | [optional] 
 **Events** | [**[]WorkflowEvent**](WorkflowEvent.md) | List of events for the step | 
+**GroupName** | Pointer to **string** | Name of the workflow group containing the step. Validation system workflow tasks use Validation, custom workflow tasks use Custom workflow, and standard workflow steps use the step name. | [optional] 
 **StepName** | **string** | The name of the workflow step. This is an open string: in addition to the built-in deployment steps (Bootstrap, Compute, Network, Storage, Deployment, Monitoring), authored DAG task names (e.g. applykafka) are valid values for custom and operator workflows. | 
 
 ## Methods
@@ -71,6 +72,31 @@ and a boolean to check if the value has been set.
 
 SetEvents sets Events field to given value.
 
+
+### GetGroupName
+
+`func (o *EventsPerWorkflowStep) GetGroupName() string`
+
+GetGroupName returns the GroupName field if non-nil, zero value otherwise.
+
+### GetGroupNameOk
+
+`func (o *EventsPerWorkflowStep) GetGroupNameOk() (*string, bool)`
+
+GetGroupNameOk returns a tuple with the GroupName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGroupName
+
+`func (o *EventsPerWorkflowStep) SetGroupName(v string)`
+
+SetGroupName sets GroupName field to given value.
+
+### HasGroupName
+
+`func (o *EventsPerWorkflowStep) HasGroupName() bool`
+
+HasGroupName returns a boolean if a field has been set.
 
 ### GetStepName
 

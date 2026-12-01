@@ -21,6 +21,8 @@ var _ MappedNullable = &ListAllAuditEventsRequest{}
 
 // ListAllAuditEventsRequest struct for ListAllAuditEventsRequest
 type ListAllAuditEventsRequest struct {
+	// The customer-visible Kubernetes cluster name
+	ClusterName *string `json:"clusterName,omitempty"`
 	// End time of the window in RFC 3339 format. If omitted, the filter is open-ended at the start.
 	EndDate *time.Time `json:"endDate,omitempty"`
 	// The type of service environment
@@ -39,6 +41,8 @@ type ListAllAuditEventsRequest struct {
 	StartDate *time.Time `json:"startDate,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
+	// ID of a User
+	UserID *string `json:"userID,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -60,6 +64,29 @@ func NewListAllAuditEventsRequest(token string) *ListAllAuditEventsRequest {
 func NewListAllAuditEventsRequestWithDefaults() *ListAllAuditEventsRequest {
 	this := ListAllAuditEventsRequest{}
 	return &this
+}
+
+// GetClusterName returns the ClusterName field value if set, zero value otherwise.
+func (o *ListAllAuditEventsRequest) GetClusterName() string {
+	if o == nil || IsNil(o.ClusterName) {
+		var ret string
+		return ret
+	}
+	return *o.ClusterName
+}
+
+// GetClusterNameOk returns a tuple with the ClusterName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListAllAuditEventsRequest) GetClusterNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ClusterName) {
+		return nil, false
+	}
+	return o.ClusterName, true
+}
+
+// SetClusterName gets a reference to the given string and assigns it to the ClusterName field.
+func (o *ListAllAuditEventsRequest) SetClusterName(v string) {
+	o.ClusterName = &v
 }
 
 // GetEndDate returns the EndDate field value if set, zero value otherwise.
@@ -270,6 +297,29 @@ func (o *ListAllAuditEventsRequest) SetToken(v string) {
 	o.Token = v
 }
 
+// GetUserID returns the UserID field value if set, zero value otherwise.
+func (o *ListAllAuditEventsRequest) GetUserID() string {
+	if o == nil || IsNil(o.UserID) {
+		var ret string
+		return ret
+	}
+	return *o.UserID
+}
+
+// GetUserIDOk returns a tuple with the UserID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListAllAuditEventsRequest) GetUserIDOk() (*string, bool) {
+	if o == nil || IsNil(o.UserID) {
+		return nil, false
+	}
+	return o.UserID, true
+}
+
+// SetUserID gets a reference to the given string and assigns it to the UserID field.
+func (o *ListAllAuditEventsRequest) SetUserID(v string) {
+	o.UserID = &v
+}
+
 func (o ListAllAuditEventsRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -280,6 +330,9 @@ func (o ListAllAuditEventsRequest) MarshalJSON() ([]byte, error) {
 
 func (o ListAllAuditEventsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ClusterName) {
+		toSerialize["clusterName"] = o.ClusterName
+	}
 	if !IsNil(o.EndDate) {
 		toSerialize["endDate"] = o.EndDate
 	}
@@ -305,6 +358,9 @@ func (o ListAllAuditEventsRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["startDate"] = o.StartDate
 	}
 	toSerialize["token"] = o.Token
+	if !IsNil(o.UserID) {
+		toSerialize["userID"] = o.UserID
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -348,6 +404,7 @@ func (o *ListAllAuditEventsRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "clusterName")
 		delete(additionalProperties, "endDate")
 		delete(additionalProperties, "environmentType")
 		delete(additionalProperties, "eventSourceTypes")
@@ -357,6 +414,7 @@ func (o *ListAllAuditEventsRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serviceID")
 		delete(additionalProperties, "startDate")
 		delete(additionalProperties, "token")
+		delete(additionalProperties, "userID")
 		o.AdditionalProperties = additionalProperties
 	}
 

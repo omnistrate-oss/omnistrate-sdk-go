@@ -1337,6 +1337,7 @@ type ApiResourceInstanceApiDeleteResourceInstanceRequest struct {
 	id string
 	subscriptionId *string
 	skipFinalSnapshot *bool
+	force *bool
 }
 
 // Subscription Id
@@ -1348,6 +1349,12 @@ func (r ApiResourceInstanceApiDeleteResourceInstanceRequest) SubscriptionId(subs
 // Skip taking final snapshot before deletion. If false (default), a final snapshot will be taken before deletion if snapshot-before-deletion is enabled on the plan.
 func (r ApiResourceInstanceApiDeleteResourceInstanceRequest) SkipFinalSnapshot(skipFinalSnapshot bool) ApiResourceInstanceApiDeleteResourceInstanceRequest {
 	r.skipFinalSnapshot = &skipFinalSnapshot
+	return r
+}
+
+// Continue control-plane finalization after bounded infrastructure cleanup attempts fail. If false (default), use regular deletion behavior.
+func (r ApiResourceInstanceApiDeleteResourceInstanceRequest) Force(force bool) ApiResourceInstanceApiDeleteResourceInstanceRequest {
+	r.force = &force
 	return r
 }
 
@@ -1419,6 +1426,12 @@ func (a *ResourceInstanceApiAPIService) ResourceInstanceApiDeleteResourceInstanc
 	} else {
 		var defaultValue bool = false
 		r.skipFinalSnapshot = &defaultValue
+	}
+	if r.force != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "force", r.force, "form", "")
+	} else {
+		var defaultValue bool = false
+		r.force = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

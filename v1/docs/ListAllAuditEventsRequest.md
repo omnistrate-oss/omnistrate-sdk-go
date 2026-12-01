@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ClusterName** | Pointer to **string** | The customer-visible Kubernetes cluster name | [optional] 
 **EndDate** | Pointer to **time.Time** | End time of the window in RFC 3339 format. If omitted, the filter is open-ended at the start. | [optional] 
 **EnvironmentType** | Pointer to **string** | The type of service environment | [optional] 
 **EventSourceTypes** | Pointer to **[]string** | The event types to filter by | [optional] 
@@ -13,6 +14,7 @@ Name | Type | Description | Notes
 **ServiceID** | Pointer to **string** | ID of a Service | [optional] 
 **StartDate** | Pointer to **time.Time** | Start time of the window in RFC 3339 format. If omitted, the filter is open-ended at the start. | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
+**UserID** | Pointer to **string** | ID of a User | [optional] 
 
 ## Methods
 
@@ -32,6 +34,31 @@ will change when the set of required properties is changed
 NewListAllAuditEventsRequestWithDefaults instantiates a new ListAllAuditEventsRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetClusterName
+
+`func (o *ListAllAuditEventsRequest) GetClusterName() string`
+
+GetClusterName returns the ClusterName field if non-nil, zero value otherwise.
+
+### GetClusterNameOk
+
+`func (o *ListAllAuditEventsRequest) GetClusterNameOk() (*string, bool)`
+
+GetClusterNameOk returns a tuple with the ClusterName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterName
+
+`func (o *ListAllAuditEventsRequest) SetClusterName(v string)`
+
+SetClusterName sets ClusterName field to given value.
+
+### HasClusterName
+
+`func (o *ListAllAuditEventsRequest) HasClusterName() bool`
+
+HasClusterName returns a boolean if a field has been set.
 
 ### GetEndDate
 
@@ -252,6 +279,31 @@ and a boolean to check if the value has been set.
 
 SetToken sets Token field to given value.
 
+
+### GetUserID
+
+`func (o *ListAllAuditEventsRequest) GetUserID() string`
+
+GetUserID returns the UserID field if non-nil, zero value otherwise.
+
+### GetUserIDOk
+
+`func (o *ListAllAuditEventsRequest) GetUserIDOk() (*string, bool)`
+
+GetUserIDOk returns a tuple with the UserID field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserID
+
+`func (o *ListAllAuditEventsRequest) SetUserID(v string)`
+
+SetUserID sets UserID field to given value.
+
+### HasUserID
+
+`func (o *ListAllAuditEventsRequest) HasUserID() bool`
+
+HasUserID returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

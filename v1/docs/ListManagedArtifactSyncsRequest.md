@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Limit** | Pointer to **int64** |  | [optional] [default to 20]
 **NextPageToken** | Pointer to **string** | Opaque token returned by the previous list response. | [optional] 
 **RegistryType** | Pointer to **string** | Registry destination kind. Known values are PRIVATE_ECR for provisioner-target syncs and PUBLIC_ECR for account-scoped public publications. Clients must tolerate additional values; the service validates supported request kinds. | [optional] 
-**Status** | Pointer to **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED and SKIPPED. Clients must tolerate additional values; the service validates supported status filters. | [optional] 
+**Status** | Pointer to **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters. | [optional] 
 **TargetId** | Pointer to **string** |  | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
 **UpdatedAfter** | Pointer to **time.Time** |  | [optional] 

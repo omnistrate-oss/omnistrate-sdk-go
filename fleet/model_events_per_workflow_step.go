@@ -23,6 +23,8 @@ type EventsPerWorkflowStep struct {
 	CheckpointSummary *DeploymentCheckpointSummary `json:"checkpointSummary,omitempty"`
 	// List of events for the step
 	Events []WorkflowEvent `json:"events"`
+	// Name of the workflow group containing the step. Validation system workflow tasks use Validation, custom workflow tasks use Custom workflow, and standard workflow steps use the step name.
+	GroupName *string `json:"groupName,omitempty"`
 	// The name of the workflow step. This is an open string: in addition to the built-in deployment steps (Bootstrap, Compute, Network, Storage, Deployment, Monitoring), authored DAG task names (e.g. applykafka) are valid values for custom and operator workflows.
 	StepName string `json:"stepName"`
 	AdditionalProperties map[string]interface{}
@@ -105,6 +107,38 @@ func (o *EventsPerWorkflowStep) SetEvents(v []WorkflowEvent) {
 	o.Events = v
 }
 
+// GetGroupName returns the GroupName field value if set, zero value otherwise.
+func (o *EventsPerWorkflowStep) GetGroupName() string {
+	if o == nil || IsNil(o.GroupName) {
+		var ret string
+		return ret
+	}
+	return *o.GroupName
+}
+
+// GetGroupNameOk returns a tuple with the GroupName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventsPerWorkflowStep) GetGroupNameOk() (*string, bool) {
+	if o == nil || IsNil(o.GroupName) {
+		return nil, false
+	}
+	return o.GroupName, true
+}
+
+// HasGroupName returns a boolean if a field has been set.
+func (o *EventsPerWorkflowStep) HasGroupName() bool {
+	if o != nil && !IsNil(o.GroupName) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupName gets a reference to the given string and assigns it to the GroupName field.
+func (o *EventsPerWorkflowStep) SetGroupName(v string) {
+	o.GroupName = &v
+}
+
 // GetStepName returns the StepName field value
 func (o *EventsPerWorkflowStep) GetStepName() string {
 	if o == nil {
@@ -143,6 +177,9 @@ func (o EventsPerWorkflowStep) ToMap() (map[string]interface{}, error) {
 		toSerialize["checkpointSummary"] = o.CheckpointSummary
 	}
 	toSerialize["events"] = o.Events
+	if !IsNil(o.GroupName) {
+		toSerialize["groupName"] = o.GroupName
+	}
 	toSerialize["stepName"] = o.StepName
 
 	for key, value := range o.AdditionalProperties {
@@ -190,6 +227,7 @@ func (o *EventsPerWorkflowStep) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "checkpointSummary")
 		delete(additionalProperties, "events")
+		delete(additionalProperties, "groupName")
 		delete(additionalProperties, "stepName")
 		o.AdditionalProperties = additionalProperties
 	}

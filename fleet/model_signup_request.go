@@ -20,7 +20,7 @@ var _ MappedNullable = &SignupRequest{}
 
 // SignupRequest struct for SignupRequest
 type SignupRequest struct {
-	// Additional attributes for the user signup
+	// Additional attributes for the user signup.  The optional `source` attribute records how the user heard about Omnistrate. The signup form offers the following values:  - `LINKEDIN`: LinkedIn - `KUBECON_BOOTH`: KubeCon booth - `FRIEND_COLLEAGUE_REFERRAL`: Friend or colleague referral - `GOOGLE_SEARCH`: Google search - `YOUTUBE`: YouTube - `EMAIL_NEWSLETTER`: Email or newsletter - `PARTNER_REFERRAL`: Partner referral or referral code - `OTHER`: Other  For `PARTNER_REFERRAL`, the signup form also sends `affiliateCode`; for `OTHER`, it also sends `otherSourceDetails`.
 	Attributes *map[string]string `json:"attributes,omitempty"`
 	CompanyDescription *string `json:"companyDescription,omitempty"`
 	CompanyUrl *string `json:"companyUrl,omitempty"`

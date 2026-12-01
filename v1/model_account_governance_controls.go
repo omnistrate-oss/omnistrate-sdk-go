@@ -25,6 +25,8 @@ type AccountGovernanceControls struct {
 	DebugAccessEnabled *bool `json:"debugAccessEnabled,omitempty"`
 	// Whether the dataplane agent may change cloud infrastructure. Defaults to true for AWS requested settings; omitted for other cloud providers unless explicitly configured.
 	InfrastructureMutationEnabled *bool `json:"infrastructureMutationEnabled,omitempty"`
+	// Whether the bootstrap role for an AWS non-BYOA account configuration may publish managed Helm charts and container images to private Amazon ECR repositories. This setting is not supported for BYOA accounts.
+	PrivateArtifactPublicationEnabled *bool `json:"privateArtifactPublicationEnabled,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -116,6 +118,29 @@ func (o *AccountGovernanceControls) SetInfrastructureMutationEnabled(v bool) {
 	o.InfrastructureMutationEnabled = &v
 }
 
+// GetPrivateArtifactPublicationEnabled returns the PrivateArtifactPublicationEnabled field value if set, zero value otherwise.
+func (o *AccountGovernanceControls) GetPrivateArtifactPublicationEnabled() bool {
+	if o == nil || IsNil(o.PrivateArtifactPublicationEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.PrivateArtifactPublicationEnabled
+}
+
+// GetPrivateArtifactPublicationEnabledOk returns a tuple with the PrivateArtifactPublicationEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountGovernanceControls) GetPrivateArtifactPublicationEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.PrivateArtifactPublicationEnabled) {
+		return nil, false
+	}
+	return o.PrivateArtifactPublicationEnabled, true
+}
+
+// SetPrivateArtifactPublicationEnabled gets a reference to the given bool and assigns it to the PrivateArtifactPublicationEnabled field.
+func (o *AccountGovernanceControls) SetPrivateArtifactPublicationEnabled(v bool) {
+	o.PrivateArtifactPublicationEnabled = &v
+}
+
 func (o AccountGovernanceControls) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -134,6 +159,9 @@ func (o AccountGovernanceControls) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.InfrastructureMutationEnabled) {
 		toSerialize["infrastructureMutationEnabled"] = o.InfrastructureMutationEnabled
+	}
+	if !IsNil(o.PrivateArtifactPublicationEnabled) {
+		toSerialize["privateArtifactPublicationEnabled"] = o.PrivateArtifactPublicationEnabled
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -160,6 +188,7 @@ func (o *AccountGovernanceControls) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "connected")
 		delete(additionalProperties, "debugAccessEnabled")
 		delete(additionalProperties, "infrastructureMutationEnabled")
+		delete(additionalProperties, "privateArtifactPublicationEnabled")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -20,6 +20,8 @@ var _ MappedNullable = &UpdateResourceInstanceRequest{}
 
 // UpdateResourceInstanceRequest struct for UpdateResourceInstanceRequest
 type UpdateResourceInstanceRequest struct {
+	// CIDR ranges allowed to access public or private load balancers
+	AllowedIpRanges []string `json:"allowed_ip_ranges,omitempty"`
 	// The custom tag for the resource instance
 	CustomTags []CustomTag `json:"customTags,omitempty"`
 	// The instance ID
@@ -75,6 +77,38 @@ func NewUpdateResourceInstanceRequest(id string, productTierKey string, resource
 func NewUpdateResourceInstanceRequestWithDefaults() *UpdateResourceInstanceRequest {
 	this := UpdateResourceInstanceRequest{}
 	return &this
+}
+
+// GetAllowedIpRanges returns the AllowedIpRanges field value if set, zero value otherwise.
+func (o *UpdateResourceInstanceRequest) GetAllowedIpRanges() []string {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIpRanges
+}
+
+// GetAllowedIpRangesOk returns a tuple with the AllowedIpRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateResourceInstanceRequest) GetAllowedIpRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		return nil, false
+	}
+	return o.AllowedIpRanges, true
+}
+
+// HasAllowedIpRanges returns a boolean if a field has been set.
+func (o *UpdateResourceInstanceRequest) HasAllowedIpRanges() bool {
+	if o != nil && !IsNil(o.AllowedIpRanges) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedIpRanges gets a reference to the given []string and assigns it to the AllowedIpRanges field.
+func (o *UpdateResourceInstanceRequest) SetAllowedIpRanges(v []string) {
+	o.AllowedIpRanges = v
 }
 
 // GetCustomTags returns the CustomTags field value if set, zero value otherwise.
@@ -432,6 +466,9 @@ func (o UpdateResourceInstanceRequest) MarshalJSON() ([]byte, error) {
 
 func (o UpdateResourceInstanceRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIpRanges) {
+		toSerialize["allowed_ip_ranges"] = o.AllowedIpRanges
+	}
 	if !IsNil(o.CustomTags) {
 		toSerialize["customTags"] = o.CustomTags
 	}
@@ -504,6 +541,7 @@ func (o *UpdateResourceInstanceRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowed_ip_ranges")
 		delete(additionalProperties, "customTags")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "network_type")

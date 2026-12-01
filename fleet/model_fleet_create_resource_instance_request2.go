@@ -19,6 +19,8 @@ var _ MappedNullable = &FleetCreateResourceInstanceRequest2{}
 
 // FleetCreateResourceInstanceRequest2 struct for FleetCreateResourceInstanceRequest2
 type FleetCreateResourceInstanceRequest2 struct {
+	// CIDR ranges allowed to access public or private load balancers
+	AllowedIpRanges []string `json:"allowed_ip_ranges,omitempty"`
 	// The cloud provider name
 	CloudProvider *string `json:"cloud_provider,omitempty"`
 	// Custom network for resource
@@ -63,6 +65,38 @@ func NewFleetCreateResourceInstanceRequest2() *FleetCreateResourceInstanceReques
 func NewFleetCreateResourceInstanceRequest2WithDefaults() *FleetCreateResourceInstanceRequest2 {
 	this := FleetCreateResourceInstanceRequest2{}
 	return &this
+}
+
+// GetAllowedIpRanges returns the AllowedIpRanges field value if set, zero value otherwise.
+func (o *FleetCreateResourceInstanceRequest2) GetAllowedIpRanges() []string {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIpRanges
+}
+
+// GetAllowedIpRangesOk returns a tuple with the AllowedIpRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FleetCreateResourceInstanceRequest2) GetAllowedIpRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		return nil, false
+	}
+	return o.AllowedIpRanges, true
+}
+
+// HasAllowedIpRanges returns a boolean if a field has been set.
+func (o *FleetCreateResourceInstanceRequest2) HasAllowedIpRanges() bool {
+	if o != nil && !IsNil(o.AllowedIpRanges) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedIpRanges gets a reference to the given []string and assigns it to the AllowedIpRanges field.
+func (o *FleetCreateResourceInstanceRequest2) SetAllowedIpRanges(v []string) {
+	o.AllowedIpRanges = v
 }
 
 // GetCloudProvider returns the CloudProvider field value if set, zero value otherwise.
@@ -460,6 +494,9 @@ func (o FleetCreateResourceInstanceRequest2) MarshalJSON() ([]byte, error) {
 
 func (o FleetCreateResourceInstanceRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIpRanges) {
+		toSerialize["allowed_ip_ranges"] = o.AllowedIpRanges
+	}
 	if !IsNil(o.CloudProvider) {
 		toSerialize["cloud_provider"] = o.CloudProvider
 	}
@@ -518,6 +555,7 @@ func (o *FleetCreateResourceInstanceRequest2) UnmarshalJSON(data []byte) (err er
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowed_ip_ranges")
 		delete(additionalProperties, "cloud_provider")
 		delete(additionalProperties, "custom_network_id")
 		delete(additionalProperties, "customTags")

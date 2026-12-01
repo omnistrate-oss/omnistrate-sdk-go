@@ -32,7 +32,7 @@ import (
 
 func main() {
 	bundleVersion := "r0000020" // string | 
-	includeArtifacts := true // bool |  (optional) (default to true)
+	includeArtifacts := false // bool |  (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -101,9 +101,9 @@ import (
 )
 
 func main() {
-	organizationId := "mcj" // string | 
-	provisionerTargetId := "e4" // string | 
-	bundleRevisionId := "oabr-8J" // string | 
+	organizationId := "x" // string | 
+	provisionerTargetId := "j" // string | 
+	bundleRevisionId := "oabr-5k" // string | 
 	includeArtifactResults := true // bool |  (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
@@ -179,7 +179,7 @@ import (
 func main() {
 	status := "AVAILABLE" // string |  (optional)
 	releaseComponent := "bootstrap-service" // string |  (optional)
-	limit := int64(47) // int64 |  (optional) (default to 20)
+	limit := int64(99) // int64 |  (optional) (default to 20)
 	includeArtifacts := true // bool |  (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
@@ -247,8 +247,8 @@ import (
 )
 
 func main() {
-	organizationId := "ke6" // string | 
-	provisionerTargetId := "hp" // string | 
+	organizationId := "dmv" // string | 
+	provisionerTargetId := "vs" // string | 
 	status := "AVAILABLE" // string |  (optional)
 	includeArtifactResults := true // bool |  (optional) (default to false)
 
@@ -322,7 +322,7 @@ import (
 )
 
 func main() {
-	publishManagedReleaseRequest2 := *openapiclient.NewPublishManagedReleaseRequest2([]openapiclient.ManagedReleaseArtifact2{*openapiclient.NewManagedReleaseArtifact2("container-image/dataplane-agent", []string{"bootstrap"}, "bootstrap-service", "s", "4", "container-image")}, "bootstrap-service", "6a8", "uhw", "wmb") // PublishManagedReleaseRequest2 | 
+	publishManagedReleaseRequest2 := *openapiclient.NewPublishManagedReleaseRequest2([]openapiclient.ManagedReleaseArtifact2{*openapiclient.NewManagedReleaseArtifact2("container-image/dataplane-agent", []string{"bootstrap"}, "bootstrap-service", "y", "71v", "container-image")}, "bootstrap-service", "6", "h", "iw9") // PublishManagedReleaseRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

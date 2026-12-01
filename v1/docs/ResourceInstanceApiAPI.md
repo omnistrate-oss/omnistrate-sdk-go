@@ -401,7 +401,7 @@ Name | Type | Description  | Notes
 
 ## ResourceInstanceApiDeleteResourceInstance
 
-> ResourceInstanceApiDeleteResourceInstance(ctx, serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey, productTierKey, resourceKey, id).SubscriptionId(subscriptionId).SkipFinalSnapshot(skipFinalSnapshot).Execute()
+> ResourceInstanceApiDeleteResourceInstance(ctx, serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey, productTierKey, resourceKey, id).SubscriptionId(subscriptionId).SkipFinalSnapshot(skipFinalSnapshot).Force(force).Execute()
 
 DeleteResourceInstance resource-instance-api
 
@@ -427,11 +427,12 @@ func main() {
 	resourceKey := "mysql" // string | The resource key
 	id := "instance-abcd1234" // string | The instance ID
 	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
-	skipFinalSnapshot := false // bool | Skip taking final snapshot before deletion. If false (default), a final snapshot will be taken before deletion if snapshot-before-deletion is enabled on the plan. (optional) (default to false)
+	skipFinalSnapshot := true // bool | Skip taking final snapshot before deletion. If false (default), a final snapshot will be taken before deletion if snapshot-before-deletion is enabled on the plan. (optional) (default to false)
+	force := true // bool | Continue control-plane finalization after bounded infrastructure cleanup attempts fail. If false (default), use regular deletion behavior. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ResourceInstanceApiAPI.ResourceInstanceApiDeleteResourceInstance(context.Background(), serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey, productTierKey, resourceKey, id).SubscriptionId(subscriptionId).SkipFinalSnapshot(skipFinalSnapshot).Execute()
+	r, err := apiClient.ResourceInstanceApiAPI.ResourceInstanceApiDeleteResourceInstance(context.Background(), serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey, productTierKey, resourceKey, id).SubscriptionId(subscriptionId).SkipFinalSnapshot(skipFinalSnapshot).Force(force).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ResourceInstanceApiAPI.ResourceInstanceApiDeleteResourceInstance``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -471,6 +472,7 @@ Name | Type | Description  | Notes
 
  **subscriptionId** | **string** | Subscription Id | 
  **skipFinalSnapshot** | **bool** | Skip taking final snapshot before deletion. If false (default), a final snapshot will be taken before deletion if snapshot-before-deletion is enabled on the plan. | [default to false]
+ **force** | **bool** | Continue control-plane finalization after bounded infrastructure cleanup attempts fail. If false (default), use regular deletion behavior. | [default to false]
 
 ### Return type
 
@@ -612,8 +614,8 @@ func main() {
 	resourceKey := "mysql" // string | The resource key
 	id := "instance-abcd1234" // string | The instance ID
 	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
-	limit := int64(304) // int64 | Maximum number of changes to return in one page (optional) (default to 100)
-	nextPageToken := "nq9" // string | Continuation token bound to the provider, instance, and requested period (optional)
+	limit := int64(167) // int64 | Maximum number of changes to return in one page (optional) (default to 100)
+	nextPageToken := "cwg" // string | Continuation token bound to the provider, instance, and requested period (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2164,7 +2166,7 @@ import (
 
 func main() {
 	id := "instance-abcd1234" // string | The instance ID
-	upgradeResourceInstanceVersionRequest2 := *openapiclient.NewUpgradeResourceInstanceVersionRequest2("premium", "mysql", "v1", "dev", "service-orchestration", "hosted", "Enim atque molestiae earum explicabo ducimus dolorum.") // UpgradeResourceInstanceVersionRequest2 | 
+	upgradeResourceInstanceVersionRequest2 := *openapiclient.NewUpgradeResourceInstanceVersionRequest2("premium", "mysql", "v1", "dev", "service-orchestration", "hosted", "Similique similique.") // UpgradeResourceInstanceVersionRequest2 | 
 	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
 
 	configuration := openapiclient.NewConfiguration()

@@ -17,7 +17,7 @@ import (
 // checks if the AccountConfigSettings type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AccountConfigSettings{}
 
-// AccountConfigSettings Account-wide settings for a BYOA Private account. Requested settings use cloud-provider defaults for omitted properties; applied settings contain only verified or last-observed values.
+// AccountConfigSettings Account-wide settings. Connectivity, debug, and infrastructure governance controls apply to BYOA accounts. privateArtifactPublicationEnabled applies to AWS non-BYOA account configurations. Requested settings use cloud-provider defaults for omitted properties; applied settings contain only verified or last-observed values.
 type AccountConfigSettings struct {
 	AccountGovernanceControls *AccountGovernanceControls `json:"accountGovernanceControls,omitempty"`
 	AdditionalProperties map[string]interface{}

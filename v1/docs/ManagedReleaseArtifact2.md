@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ArtifactKey** | **string** |  | 
 **Consumers** | **[]string** |  | 
+**Metadata** | Pointer to **map[string]interface{}** | Publisher-supplied artifact metadata. Well-known keys, such as amenityName for the managed amenity display name, use string values. | [optional] 
+**MirrorRef** | Pointer to **string** | Fetch-only Omnistrate mirror of sourceRef. sourceRef remains the canonical artifact identity. | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **OwnerComponent** | **string** |  | 
 **Platforms** | Pointer to **[]string** |  | [optional] 
@@ -73,6 +75,56 @@ and a boolean to check if the value has been set.
 
 SetConsumers sets Consumers field to given value.
 
+
+### GetMetadata
+
+`func (o *ManagedReleaseArtifact2) GetMetadata() map[string]interface{}`
+
+GetMetadata returns the Metadata field if non-nil, zero value otherwise.
+
+### GetMetadataOk
+
+`func (o *ManagedReleaseArtifact2) GetMetadataOk() (*map[string]interface{}, bool)`
+
+GetMetadataOk returns a tuple with the Metadata field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetadata
+
+`func (o *ManagedReleaseArtifact2) SetMetadata(v map[string]interface{})`
+
+SetMetadata sets Metadata field to given value.
+
+### HasMetadata
+
+`func (o *ManagedReleaseArtifact2) HasMetadata() bool`
+
+HasMetadata returns a boolean if a field has been set.
+
+### GetMirrorRef
+
+`func (o *ManagedReleaseArtifact2) GetMirrorRef() string`
+
+GetMirrorRef returns the MirrorRef field if non-nil, zero value otherwise.
+
+### GetMirrorRefOk
+
+`func (o *ManagedReleaseArtifact2) GetMirrorRefOk() (*string, bool)`
+
+GetMirrorRefOk returns a tuple with the MirrorRef field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMirrorRef
+
+`func (o *ManagedReleaseArtifact2) SetMirrorRef(v string)`
+
+SetMirrorRef sets MirrorRef field to given value.
+
+### HasMirrorRef
+
+`func (o *ManagedReleaseArtifact2) HasMirrorRef() bool`
+
+HasMirrorRef returns a boolean if a field has been set.
 
 ### GetName
 

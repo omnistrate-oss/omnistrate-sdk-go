@@ -20,7 +20,7 @@ var _ MappedNullable = &ReassignMarketplaceFulfillmentRequest2{}
 
 // ReassignMarketplaceFulfillmentRequest2 struct for ReassignMarketplaceFulfillmentRequest2
 type ReassignMarketplaceFulfillmentRequest2 struct {
-	// The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and metering activation state are preserved. A repeat request for the same organization is idempotent
+	// The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and reporting gate are preserved. A repeat request for the same organization is idempotent
 	OrgId string `json:"orgId"`
 	AdditionalProperties map[string]interface{}
 }

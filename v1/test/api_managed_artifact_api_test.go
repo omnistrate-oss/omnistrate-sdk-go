@@ -89,6 +89,34 @@ func Test_v1_ManagedArtifactApiAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ManagedArtifactApiAPIService ManagedArtifactApiReconcileManagedArtifactSync", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.ManagedArtifactApiAPI.ManagedArtifactApiReconcileManagedArtifactSync(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ManagedArtifactApiAPIService ManagedArtifactApiRefreshManagedArtifactSyncStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.ManagedArtifactApiAPI.ManagedArtifactApiRefreshManagedArtifactSyncStatus(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ManagedArtifactApiAPIService ManagedArtifactApiUpdateManagedArtifactReleasePolicy", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

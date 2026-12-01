@@ -9,6 +9,8 @@ Method | HTTP request | Description
 [**ManagedArtifactApiDescribeManagedArtifactSync**](ManagedArtifactApiAPI.md#ManagedArtifactApiDescribeManagedArtifactSync) | **Get** /2022-09-01-00/managed-artifact/syncs/{id} | DescribeManagedArtifactSync managed-artifact-api
 [**ManagedArtifactApiListManagedArtifactReleases**](ManagedArtifactApiAPI.md#ManagedArtifactApiListManagedArtifactReleases) | **Get** /2022-09-01-00/managed-artifact/releases | ListManagedArtifactReleases managed-artifact-api
 [**ManagedArtifactApiListManagedArtifactSyncs**](ManagedArtifactApiAPI.md#ManagedArtifactApiListManagedArtifactSyncs) | **Get** /2022-09-01-00/managed-artifact/syncs | ListManagedArtifactSyncs managed-artifact-api
+[**ManagedArtifactApiReconcileManagedArtifactSync**](ManagedArtifactApiAPI.md#ManagedArtifactApiReconcileManagedArtifactSync) | **Post** /2022-09-01-00/managed-artifact/syncs/{id}:reconcile | ReconcileManagedArtifactSync managed-artifact-api
+[**ManagedArtifactApiRefreshManagedArtifactSyncStatus**](ManagedArtifactApiAPI.md#ManagedArtifactApiRefreshManagedArtifactSyncStatus) | **Post** /2022-09-01-00/managed-artifact/syncs/{id}:refresh-status | RefreshManagedArtifactSyncStatus managed-artifact-api
 [**ManagedArtifactApiUpdateManagedArtifactReleasePolicy**](ManagedArtifactApiAPI.md#ManagedArtifactApiUpdateManagedArtifactReleasePolicy) | **Put** /2022-09-01-00/managed-artifact/release-policy/{environmentType}/{cloudProvider} | UpdateManagedArtifactReleasePolicy managed-artifact-api
 
 
@@ -177,7 +179,7 @@ import (
 )
 
 func main() {
-	id := "sppap-9" // string | 
+	id := "spabs-O" // string | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -248,11 +250,11 @@ import (
 )
 
 func main() {
-	bundleVersion := "r7272713" // string |  (optional)
+	bundleVersion := "r6729953" // string |  (optional)
 	releasedAfter := time.Now() // time.Time |  (optional)
 	releasedBefore := time.Now() // time.Time |  (optional)
-	limit := int64(27) // int64 |  (optional) (default to 20)
-	nextPageToken := "glh" // string | Opaque token returned by the previous list response. (optional)
+	limit := int64(7) // int64 |  (optional) (default to 20)
+	nextPageToken := "blj" // string | Opaque token returned by the previous list response. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -324,14 +326,14 @@ import (
 
 func main() {
 	registryType := "PRIVATE_ECR|PUBLIC_ECR" // string | Registry kind to list; omitted selects PRIVATE_ECR for existing clients. (optional)
-	destinationAccountId := "265030318314" // string | Optional destination AWS account filter for PRIVATE_ECR or PUBLIC_ECR; not an execution host-cluster ID. Combined with targetId, both filters must match. (optional)
-	bundleVersion := "r6146499" // string |  (optional)
-	status := "PENDING|IN_PROGRESS|READY|FAILED|SKIPPED" // string |  (optional)
-	targetId := "3" // string |  (optional)
+	destinationAccountId := "919250130825" // string | Optional destination AWS account filter for PRIVATE_ECR or PUBLIC_ECR; not an execution host-cluster ID. Combined with targetId, both filters must match. (optional)
+	bundleVersion := "r3076035" // string |  (optional)
+	status := "PENDING|IN_PROGRESS|READY|FAILED|SKIPPED|MANUAL" // string |  (optional)
+	targetId := "r" // string |  (optional)
 	updatedAfter := time.Now() // time.Time |  (optional)
 	updatedBefore := time.Now() // time.Time |  (optional)
-	limit := int64(90) // int64 |  (optional) (default to 20)
-	nextPageToken := "e60" // string | Opaque token returned by the previous list response. (optional)
+	limit := int64(9) // int64 |  (optional) (default to 20)
+	nextPageToken := "lak" // string | Opaque token returned by the previous list response. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -369,6 +371,146 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ListManagedArtifactSyncsResult**](ListManagedArtifactSyncsResult.md)
+
+### Authorization
+
+[api_key_header_Authorization](../README.md#api_key_header_Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/vnd.goa.error
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ManagedArtifactApiReconcileManagedArtifactSync
+
+> ManagedArtifactSync ManagedArtifactApiReconcileManagedArtifactSync(ctx, id).Execute()
+
+ReconcileManagedArtifactSync managed-artifact-api
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/omnistrate-oss/omnistrate-sdk-go/v1"
+)
+
+func main() {
+	id := "spabs-l" // string | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ManagedArtifactApiAPI.ManagedArtifactApiReconcileManagedArtifactSync(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedArtifactApiAPI.ManagedArtifactApiReconcileManagedArtifactSync``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ManagedArtifactApiReconcileManagedArtifactSync`: ManagedArtifactSync
+	fmt.Fprintf(os.Stdout, "Response from `ManagedArtifactApiAPI.ManagedArtifactApiReconcileManagedArtifactSync`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target&#39;s applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiManagedArtifactApiReconcileManagedArtifactSyncRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ManagedArtifactSync**](ManagedArtifactSync.md)
+
+### Authorization
+
+[api_key_header_Authorization](../README.md#api_key_header_Authorization)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/vnd.goa.error
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ManagedArtifactApiRefreshManagedArtifactSyncStatus
+
+> ManagedArtifactSync ManagedArtifactApiRefreshManagedArtifactSyncStatus(ctx, id).Execute()
+
+RefreshManagedArtifactSyncStatus managed-artifact-api
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/omnistrate-oss/omnistrate-sdk-go/v1"
+)
+
+func main() {
+	id := "spabs-9" // string | Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ManagedArtifactApiAPI.ManagedArtifactApiRefreshManagedArtifactSyncStatus(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedArtifactApiAPI.ManagedArtifactApiRefreshManagedArtifactSyncStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ManagedArtifactApiRefreshManagedArtifactSyncStatus`: ManagedArtifactSync
+	fmt.Fprintf(os.Stdout, "Response from `ManagedArtifactApiAPI.ManagedArtifactApiRefreshManagedArtifactSyncStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ManagedArtifactSync**](ManagedArtifactSync.md)
 
 ### Authorization
 

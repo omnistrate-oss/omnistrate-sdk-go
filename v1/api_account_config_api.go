@@ -265,7 +265,7 @@ type AccountConfigApiAPI interface {
 	/*
 	AccountConfigApiUpdateAccountConfig UpdateAccountConfig account-config-api
 
-	Update account metadata or BYOA Private settings as an authorized service provider or end-customer Root/Admin user. Settings changes apply account-wide and are verified asynchronously after the customer updates account setup.
+	Update account metadata or account settings as an authorized service provider or end-customer Root/Admin user. BYOA accounts support connectivity, debug, and infrastructure governance controls. AWS non-BYOA account configurations support privateArtifactPublicationEnabled. Settings changes apply account-wide and are verified asynchronously after the customer updates account setup.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id Account Config ID to operate on
@@ -3056,7 +3056,7 @@ func (r ApiAccountConfigApiUpdateAccountConfigRequest) Execute() (string, *http.
 /*
 AccountConfigApiUpdateAccountConfig UpdateAccountConfig account-config-api
 
-Update account metadata or BYOA Private settings as an authorized service provider or end-customer Root/Admin user. Settings changes apply account-wide and are verified asynchronously after the customer updates account setup.
+Update account metadata or account settings as an authorized service provider or end-customer Root/Admin user. BYOA accounts support connectivity, debug, and infrastructure governance controls. AWS non-BYOA account configurations support privateArtifactPublicationEnabled. Settings changes apply account-wide and are verified asynchronously after the customer updates account setup.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Account Config ID to operate on

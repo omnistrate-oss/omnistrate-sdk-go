@@ -20,6 +20,8 @@ var _ MappedNullable = &DescribeNetworkConfigResult{}
 
 // DescribeNetworkConfigResult struct for DescribeNetworkConfigResult
 type DescribeNetworkConfigResult struct {
+	// Default CIDR ranges allowed to access public or internal load balancers for deployments using this network config
+	AllowedIPRanges []string `json:"allowedIPRanges,omitempty"`
 	// A brief description of the network config
 	Description string `json:"description"`
 	// Generates a DNS endpoint per-replica for this network config
@@ -75,6 +77,29 @@ func NewDescribeNetworkConfigResult(description string, endpointPerReplica bool,
 func NewDescribeNetworkConfigResultWithDefaults() *DescribeNetworkConfigResult {
 	this := DescribeNetworkConfigResult{}
 	return &this
+}
+
+// GetAllowedIPRanges returns the AllowedIPRanges field value if set, zero value otherwise.
+func (o *DescribeNetworkConfigResult) GetAllowedIPRanges() []string {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIPRanges
+}
+
+// GetAllowedIPRangesOk returns a tuple with the AllowedIPRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeNetworkConfigResult) GetAllowedIPRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		return nil, false
+	}
+	return o.AllowedIPRanges, true
+}
+
+// SetAllowedIPRanges gets a reference to the given []string and assigns it to the AllowedIPRanges field.
+func (o *DescribeNetworkConfigResult) SetAllowedIPRanges(v []string) {
+	o.AllowedIPRanges = v
 }
 
 // GetDescription returns the Description field value
@@ -418,6 +443,9 @@ func (o DescribeNetworkConfigResult) MarshalJSON() ([]byte, error) {
 
 func (o DescribeNetworkConfigResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIPRanges) {
+		toSerialize["allowedIPRanges"] = o.AllowedIPRanges
+	}
 	toSerialize["description"] = o.Description
 	toSerialize["endpointPerReplica"] = o.EndpointPerReplica
 	toSerialize["id"] = o.Id
@@ -493,6 +521,7 @@ func (o *DescribeNetworkConfigResult) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowedIPRanges")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "endpointPerReplica")
 		delete(additionalProperties, "id")

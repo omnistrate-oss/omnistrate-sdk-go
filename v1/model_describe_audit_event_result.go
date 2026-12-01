@@ -20,6 +20,7 @@ var _ MappedNullable = &DescribeAuditEventResult{}
 
 // DescribeAuditEventResult struct for DescribeAuditEventResult
 type DescribeAuditEventResult struct {
+	AccessRequest *CustomerJITAccessRequestAuditDetails `json:"accessRequest,omitempty"`
 	// The authentication method used by the caller for the request that produced the event. One of PASSWORD or API_KEY. Empty for events not originated by an authenticated user (e.g. internal sweeper actions).
 	AuthMethod *string `json:"authMethod,omitempty"`
 	// The billing provider on the instance's subscription at the time of the event. Empty when no subscription is linked.
@@ -28,7 +29,7 @@ type DescribeAuditEventResult struct {
 	BillingProviderId *string `json:"billingProviderId,omitempty"`
 	// The cloud provider name where the instance is deployed. Derived from the instance's region; may be empty if unavailable.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
-	// The cloud provider account ID associated with the instance at the time of the event. Derived from the instance's subscription; may be empty if the instance has no subscription or the subscription has been hard-deleted.
+	// The real customer cloud account identifier, such as an AWS account number, GCP project ID, Azure subscription ID, OCI tenancy ID, or Nebius project ID. Internal account configuration IDs are never returned.
 	CloudProviderAccountId *string `json:"cloudProviderAccountId,omitempty"`
 	// ID of a Service Environment
 	EnvironmentId *string `json:"environmentId,omitempty"`
@@ -104,6 +105,29 @@ func NewDescribeAuditEventResult(id string, message string, resourceInstanceId s
 func NewDescribeAuditEventResultWithDefaults() *DescribeAuditEventResult {
 	this := DescribeAuditEventResult{}
 	return &this
+}
+
+// GetAccessRequest returns the AccessRequest field value if set, zero value otherwise.
+func (o *DescribeAuditEventResult) GetAccessRequest() CustomerJITAccessRequestAuditDetails {
+	if o == nil || IsNil(o.AccessRequest) {
+		var ret CustomerJITAccessRequestAuditDetails
+		return ret
+	}
+	return *o.AccessRequest
+}
+
+// GetAccessRequestOk returns a tuple with the AccessRequest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeAuditEventResult) GetAccessRequestOk() (*CustomerJITAccessRequestAuditDetails, bool) {
+	if o == nil || IsNil(o.AccessRequest) {
+		return nil, false
+	}
+	return o.AccessRequest, true
+}
+
+// SetAccessRequest gets a reference to the given CustomerJITAccessRequestAuditDetails and assigns it to the AccessRequest field.
+func (o *DescribeAuditEventResult) SetAccessRequest(v CustomerJITAccessRequestAuditDetails) {
+	o.AccessRequest = &v
 }
 
 // GetAuthMethod returns the AuthMethod field value if set, zero value otherwise.
@@ -789,6 +813,9 @@ func (o DescribeAuditEventResult) MarshalJSON() ([]byte, error) {
 
 func (o DescribeAuditEventResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccessRequest) {
+		toSerialize["accessRequest"] = o.AccessRequest
+	}
 	if !IsNil(o.AuthMethod) {
 		toSerialize["authMethod"] = o.AuthMethod
 	}
@@ -912,6 +939,7 @@ func (o *DescribeAuditEventResult) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accessRequest")
 		delete(additionalProperties, "authMethod")
 		delete(additionalProperties, "billingProvider")
 		delete(additionalProperties, "billingProviderId")

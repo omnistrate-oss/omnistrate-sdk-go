@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoUpgrade** | **bool** | Enable automatic adoption of the newest published release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. | 
-**PreferredBundleVersion** | Pointer to **string** | Published release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing preferred release or pins the current effective release if no preference exists. | [optional] 
+**AutoUpgrade** | **bool** | Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY. | 
+**PreferredBundleVersion** | Pointer to **string** | READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists. | [optional] 
 
 ## Methods
 

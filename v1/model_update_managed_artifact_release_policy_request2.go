@@ -20,9 +20,9 @@ var _ MappedNullable = &UpdateManagedArtifactReleasePolicyRequest2{}
 
 // UpdateManagedArtifactReleasePolicyRequest2 struct for UpdateManagedArtifactReleasePolicyRequest2
 type UpdateManagedArtifactReleasePolicyRequest2 struct {
-	// Enable automatic adoption of the newest published release. When true, preferredBundleVersion must be omitted and any stored pin is cleared.
+	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY.
 	AutoUpgrade bool `json:"autoUpgrade"`
-	// Published release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing preferred release or pins the current effective release if no preference exists.
+	// READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	AdditionalProperties map[string]interface{}
 }

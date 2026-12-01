@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Connected** | Pointer to **bool** | Whether dataplane connectivity to the control plane is requested. Defaults to true for requested settings. Disconnect overrides the effective debug and infrastructure permissions without discarding those preferences. | [optional] 
 **DebugAccessEnabled** | Pointer to **bool** | Whether Kubernetes debug access is requested. Defaults to false for AWS requested settings; omitted for other cloud providers unless explicitly configured. | [optional] 
 **InfrastructureMutationEnabled** | Pointer to **bool** | Whether the dataplane agent may change cloud infrastructure. Defaults to true for AWS requested settings; omitted for other cloud providers unless explicitly configured. | [optional] 
+**PrivateArtifactPublicationEnabled** | Pointer to **bool** | Whether the bootstrap role for an AWS non-BYOA account configuration may publish managed Helm charts and container images to private Amazon ECR repositories. This setting is not supported for BYOA accounts. | [optional] 
 
 ## Methods
 
@@ -101,6 +102,31 @@ SetInfrastructureMutationEnabled sets InfrastructureMutationEnabled field to giv
 `func (o *AccountGovernanceControls) HasInfrastructureMutationEnabled() bool`
 
 HasInfrastructureMutationEnabled returns a boolean if a field has been set.
+
+### GetPrivateArtifactPublicationEnabled
+
+`func (o *AccountGovernanceControls) GetPrivateArtifactPublicationEnabled() bool`
+
+GetPrivateArtifactPublicationEnabled returns the PrivateArtifactPublicationEnabled field if non-nil, zero value otherwise.
+
+### GetPrivateArtifactPublicationEnabledOk
+
+`func (o *AccountGovernanceControls) GetPrivateArtifactPublicationEnabledOk() (*bool, bool)`
+
+GetPrivateArtifactPublicationEnabledOk returns a tuple with the PrivateArtifactPublicationEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateArtifactPublicationEnabled
+
+`func (o *AccountGovernanceControls) SetPrivateArtifactPublicationEnabled(v bool)`
+
+SetPrivateArtifactPublicationEnabled sets PrivateArtifactPublicationEnabled field to given value.
+
+### HasPrivateArtifactPublicationEnabled
+
+`func (o *AccountGovernanceControls) HasPrivateArtifactPublicationEnabled() bool`
+
+HasPrivateArtifactPublicationEnabled returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

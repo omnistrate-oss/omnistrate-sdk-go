@@ -20,6 +20,8 @@ var _ MappedNullable = &FleetDeleteResourceInstanceRequest2{}
 
 // FleetDeleteResourceInstanceRequest2 struct for FleetDeleteResourceInstanceRequest2
 type FleetDeleteResourceInstanceRequest2 struct {
+	// If true, continue control-plane finalization after bounded infrastructure cleanup attempts fail. Omission defaults to regular deletion behavior.
+	Force *bool `json:"force,omitempty"`
 	// The resource ID.
 	ResourceId string `json:"resourceId"`
 	// If true, skip the automatic final snapshot before deletion even if snapshotBeforeDeletion is enabled for the resource.
@@ -35,6 +37,8 @@ type _FleetDeleteResourceInstanceRequest2 FleetDeleteResourceInstanceRequest2
 // will change when the set of required properties is changed
 func NewFleetDeleteResourceInstanceRequest2(resourceId string) *FleetDeleteResourceInstanceRequest2 {
 	this := FleetDeleteResourceInstanceRequest2{}
+	var force bool = false
+	this.Force = &force
 	this.ResourceId = resourceId
 	var skipFinalSnapshot bool = false
 	this.SkipFinalSnapshot = &skipFinalSnapshot
@@ -46,9 +50,43 @@ func NewFleetDeleteResourceInstanceRequest2(resourceId string) *FleetDeleteResou
 // but it doesn't guarantee that properties required by API are set
 func NewFleetDeleteResourceInstanceRequest2WithDefaults() *FleetDeleteResourceInstanceRequest2 {
 	this := FleetDeleteResourceInstanceRequest2{}
+	var force bool = false
+	this.Force = &force
 	var skipFinalSnapshot bool = false
 	this.SkipFinalSnapshot = &skipFinalSnapshot
 	return &this
+}
+
+// GetForce returns the Force field value if set, zero value otherwise.
+func (o *FleetDeleteResourceInstanceRequest2) GetForce() bool {
+	if o == nil || IsNil(o.Force) {
+		var ret bool
+		return ret
+	}
+	return *o.Force
+}
+
+// GetForceOk returns a tuple with the Force field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FleetDeleteResourceInstanceRequest2) GetForceOk() (*bool, bool) {
+	if o == nil || IsNil(o.Force) {
+		return nil, false
+	}
+	return o.Force, true
+}
+
+// HasForce returns a boolean if a field has been set.
+func (o *FleetDeleteResourceInstanceRequest2) HasForce() bool {
+	if o != nil && !IsNil(o.Force) {
+		return true
+	}
+
+	return false
+}
+
+// SetForce gets a reference to the given bool and assigns it to the Force field.
+func (o *FleetDeleteResourceInstanceRequest2) SetForce(v bool) {
+	o.Force = &v
 }
 
 // GetResourceId returns the ResourceId field value
@@ -117,6 +155,9 @@ func (o FleetDeleteResourceInstanceRequest2) MarshalJSON() ([]byte, error) {
 
 func (o FleetDeleteResourceInstanceRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Force) {
+		toSerialize["force"] = o.Force
+	}
 	toSerialize["resourceId"] = o.ResourceId
 	if !IsNil(o.SkipFinalSnapshot) {
 		toSerialize["skipFinalSnapshot"] = o.SkipFinalSnapshot
@@ -164,6 +205,7 @@ func (o *FleetDeleteResourceInstanceRequest2) UnmarshalJSON(data []byte) (err er
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "force")
 		delete(additionalProperties, "resourceId")
 		delete(additionalProperties, "skipFinalSnapshot")
 		o.AdditionalProperties = additionalProperties

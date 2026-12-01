@@ -163,6 +163,10 @@ docs/ContainerImage.md
 docs/ContainerImageRegistryCredentials.md
 docs/ContainerImagesRegistry.md
 docs/ContainerImagesRegistryCopyConfiguration.md
+docs/ControlPlaneAPIOperation.md
+docs/ControlPlaneAPIPlacement.md
+docs/ControlPlaneAPITXTChallenge.md
+docs/ControlPlaneAPITrafficDNS.md
 docs/CopyInstanceSnapshotRequest.md
 docs/CopyInstanceSnapshotRequest2.md
 docs/CopyProductTierRequest.md
@@ -221,6 +225,7 @@ docs/CreateServiceFromComposeSpecRequest.md
 docs/CreateServiceFromComposeSpecRequest2.md
 docs/CreateServiceModelRequest.md
 docs/CreateServiceModelRequest2.md
+docs/CreateServiceProviderControlPlaneAPIRequest.md
 docs/CreateServiceRequest.md
 docs/CreateServiceRequest2.md
 docs/CreateServicesOrchestrationRequest.md
@@ -259,6 +264,7 @@ docs/CustomerBillingProvider.md
 docs/CustomerDeleteUserRequest.md
 docs/CustomerInviteUserRequest.md
 docs/CustomerInviteUserRequest2.md
+docs/CustomerJITAccessRequestAuditDetails.md
 docs/CustomerListTierVersionSetsRequest.md
 docs/CustomerListTierVersionSetsResult.md
 docs/CustomerLoginWithIdentityProviderRequest.md
@@ -298,6 +304,7 @@ docs/DeleteSecretRequest.md
 docs/DeleteServiceAPIRequest.md
 docs/DeleteServiceEnvironmentRequest.md
 docs/DeleteServiceModelRequest.md
+docs/DeleteServiceProviderControlPlaneAPIRequest.md
 docs/DeleteServiceRequest.md
 docs/DeleteServicesOrchestrationRequest.md
 docs/DeleteStorageConfigRequest.md
@@ -494,6 +501,7 @@ docs/GetCloudProviderByNameRequest.md
 docs/GetConsumptionStripeConfigRequest.md
 docs/GetConsumptionUsageRequest.md
 docs/GetConsumptionUsageResult.md
+docs/GetControlPlaneAPIOperationRequest.md
 docs/GetCurrentConsumptionUsageRequest.md
 docs/GetCurrentUsageRequest.md
 docs/GetCustomMetricsEndpointRequest.md
@@ -506,6 +514,7 @@ docs/GetServicePlanRequest.md
 docs/GetServicePlanResult.md
 docs/GetServiceProviderConfigurationForEnvironmentRequest.md
 docs/GetServiceProviderConfigurationForEnvironmentResult.md
+docs/GetServiceProviderControlPlaneAPIRequest.md
 docs/GetTenantBillingStatusRequest.md
 docs/GetTenantBillingStatusResult.md
 docs/GetTierVersionSetSpecRequest.md
@@ -697,6 +706,8 @@ docs/LoginWithIdentityProviderResult.md
 docs/LogoutRequest.md
 docs/ManagedArtifactApiAPI.md
 docs/ManagedArtifactDestination.md
+docs/ManagedArtifactManualCopyArtifact.md
+docs/ManagedArtifactManualCopyPlan.md
 docs/ManagedArtifactRelease.md
 docs/ManagedArtifactReleaseArtifact.md
 docs/ManagedArtifactReleasePolicy.md
@@ -769,6 +780,8 @@ docs/PublishManagedReleaseRequest.md
 docs/PublishManagedReleaseRequest2.md
 docs/PublishManagedReleaseResult.md
 docs/RecentDeploymentFailureStatus.md
+docs/ReconcileManagedArtifactSyncRequest.md
+docs/RefreshManagedArtifactSyncStatusRequest.md
 docs/RefreshTokenRequest.md
 docs/RefreshTokenResult.md
 docs/RegenerateTokenRequest.md
@@ -871,6 +884,7 @@ docs/ServiceOffering.md
 docs/ServiceOfferingApiAPI.md
 docs/ServicePlan.md
 docs/ServicePlanApiAPI.md
+docs/ServiceProviderControlPlaneAPI.md
 docs/ServiceProviderEnvironmentConfiguration.md
 docs/ServiceProviderEvent.md
 docs/ServiceProviderEventSummary.md
@@ -1094,6 +1108,10 @@ model_container_image.go
 model_container_image_registry_credentials.go
 model_container_images_registry.go
 model_container_images_registry_copy_configuration.go
+model_control_plane_api_operation.go
+model_control_plane_api_placement.go
+model_control_plane_api_traffic_dns.go
+model_control_plane_apitxt_challenge.go
 model_copy_instance_snapshot_request.go
 model_copy_instance_snapshot_request2.go
 model_copy_product_tier_request.go
@@ -1152,6 +1170,7 @@ model_create_service_from_compose_spec_request.go
 model_create_service_from_compose_spec_request2.go
 model_create_service_model_request.go
 model_create_service_model_request2.go
+model_create_service_provider_control_plane_api_request.go
 model_create_service_request.go
 model_create_service_request2.go
 model_create_services_orchestration_request.go
@@ -1187,6 +1206,7 @@ model_customer_billing_provider.go
 model_customer_delete_user_request.go
 model_customer_invite_user_request.go
 model_customer_invite_user_request2.go
+model_customer_jit_access_request_audit_details.go
 model_customer_list_tier_version_sets_request.go
 model_customer_list_tier_version_sets_result.go
 model_customer_login_with_identity_provider_request.go
@@ -1226,6 +1246,7 @@ model_delete_secret_request.go
 model_delete_service_api_request.go
 model_delete_service_environment_request.go
 model_delete_service_model_request.go
+model_delete_service_provider_control_plane_api_request.go
 model_delete_service_request.go
 model_delete_services_orchestration_request.go
 model_delete_storage_config_request.go
@@ -1418,6 +1439,7 @@ model_get_cloud_provider_by_name_request.go
 model_get_consumption_stripe_config_request.go
 model_get_consumption_usage_request.go
 model_get_consumption_usage_result.go
+model_get_control_plane_api_operation_request.go
 model_get_current_consumption_usage_request.go
 model_get_current_usage_request.go
 model_get_custom_metrics_endpoint_request.go
@@ -1430,6 +1452,7 @@ model_get_service_plan_request.go
 model_get_service_plan_result.go
 model_get_service_provider_configuration_for_environment_request.go
 model_get_service_provider_configuration_for_environment_result.go
+model_get_service_provider_control_plane_api_request.go
 model_get_tenant_billing_status_request.go
 model_get_tenant_billing_status_result.go
 model_get_tier_version_set_spec_request.go
@@ -1610,6 +1633,8 @@ model_login_with_identity_provider_request.go
 model_login_with_identity_provider_result.go
 model_logout_request.go
 model_managed_artifact_destination.go
+model_managed_artifact_manual_copy_artifact.go
+model_managed_artifact_manual_copy_plan.go
 model_managed_artifact_release.go
 model_managed_artifact_release_artifact.go
 model_managed_artifact_release_policy.go
@@ -1677,6 +1702,8 @@ model_publish_managed_release_request.go
 model_publish_managed_release_request2.go
 model_publish_managed_release_result.go
 model_recent_deployment_failure_status.go
+model_reconcile_managed_artifact_sync_request.go
+model_refresh_managed_artifact_sync_status_request.go
 model_refresh_token_request.go
 model_refresh_token_result.go
 model_regenerate_token_request.go
@@ -1767,6 +1794,7 @@ model_service_health_summary.go
 model_service_model_feature_detail.go
 model_service_offering.go
 model_service_plan.go
+model_service_provider_control_plane_api.go
 model_service_provider_environment_configuration.go
 model_service_provider_event.go
 model_service_provider_event_summary.go

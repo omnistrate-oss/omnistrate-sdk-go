@@ -22,6 +22,10 @@ var _ MappedNullable = &ManagedReleaseArtifact{}
 type ManagedReleaseArtifact struct {
 	ArtifactKey string `json:"artifactKey"`
 	Consumers []string `json:"consumers"`
+	// Publisher-supplied artifact metadata. Well-known keys, such as amenityName for the managed amenity display name, use string values.
+	Metadata map[string]interface{} `json:"metadata,omitempty"`
+	// Fetch-only Omnistrate mirror of sourceRef. sourceRef remains the canonical artifact identity.
+	MirrorRef *string `json:"mirrorRef,omitempty"`
 	Name *string `json:"name,omitempty"`
 	// Component pipeline that owns a managed artifact subset.
 	OwnerComponent string `json:"ownerComponent"`
@@ -105,6 +109,52 @@ func (o *ManagedReleaseArtifact) GetConsumersOk() ([]string, bool) {
 // SetConsumers sets field value
 func (o *ManagedReleaseArtifact) SetConsumers(v []string) {
 	o.Consumers = v
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *ManagedReleaseArtifact) GetMetadata() map[string]interface{} {
+	if o == nil || IsNil(o.Metadata) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedReleaseArtifact) GetMetadataOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Metadata) {
+		return map[string]interface{}{}, false
+	}
+	return o.Metadata, true
+}
+
+// SetMetadata gets a reference to the given map[string]interface{} and assigns it to the Metadata field.
+func (o *ManagedReleaseArtifact) SetMetadata(v map[string]interface{}) {
+	o.Metadata = v
+}
+
+// GetMirrorRef returns the MirrorRef field value if set, zero value otherwise.
+func (o *ManagedReleaseArtifact) GetMirrorRef() string {
+	if o == nil || IsNil(o.MirrorRef) {
+		var ret string
+		return ret
+	}
+	return *o.MirrorRef
+}
+
+// GetMirrorRefOk returns a tuple with the MirrorRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedReleaseArtifact) GetMirrorRefOk() (*string, bool) {
+	if o == nil || IsNil(o.MirrorRef) {
+		return nil, false
+	}
+	return o.MirrorRef, true
+}
+
+// SetMirrorRef gets a reference to the given string and assigns it to the MirrorRef field.
+func (o *ManagedReleaseArtifact) SetMirrorRef(v string) {
+	o.MirrorRef = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -307,6 +357,12 @@ func (o ManagedReleaseArtifact) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["artifactKey"] = o.ArtifactKey
 	toSerialize["consumers"] = o.Consumers
+	if !IsNil(o.Metadata) {
+		toSerialize["metadata"] = o.Metadata
+	}
+	if !IsNil(o.MirrorRef) {
+		toSerialize["mirrorRef"] = o.MirrorRef
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -373,6 +429,8 @@ func (o *ManagedReleaseArtifact) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "artifactKey")
 		delete(additionalProperties, "consumers")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "mirrorRef")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "ownerComponent")
 		delete(additionalProperties, "platforms")

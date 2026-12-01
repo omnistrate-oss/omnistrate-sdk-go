@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AccountRole** | Pointer to **string** | The workloads this account may host. BYOC/BYOA accounts accept DATA_PLANE only. For other accounts, omission defaults to CONTROL_PLANE_AND_DATA_PLANE. | [optional] 
 **AwsAccessKey** | Pointer to **string** | The AWS access key | [optional] 
 **AwsAccountID** | Pointer to **string** | The AWS account ID | [optional] 
 **AwsBootstrapRoleARN** | Pointer to **string** | The security role ARN or service account ARN that grants access to operate the infra | [optional] 
@@ -42,6 +43,31 @@ will change when the set of required properties is changed
 NewCreateAccountConfigRequest2WithDefaults instantiates a new CreateAccountConfigRequest2 object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAccountRole
+
+`func (o *CreateAccountConfigRequest2) GetAccountRole() string`
+
+GetAccountRole returns the AccountRole field if non-nil, zero value otherwise.
+
+### GetAccountRoleOk
+
+`func (o *CreateAccountConfigRequest2) GetAccountRoleOk() (*string, bool)`
+
+GetAccountRoleOk returns a tuple with the AccountRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountRole
+
+`func (o *CreateAccountConfigRequest2) SetAccountRole(v string)`
+
+SetAccountRole sets AccountRole field to given value.
+
+### HasAccountRole
+
+`func (o *CreateAccountConfigRequest2) HasAccountRole() bool`
+
+HasAccountRole returns a boolean if a field has been set.
 
 ### GetAwsAccessKey
 

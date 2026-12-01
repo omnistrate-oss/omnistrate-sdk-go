@@ -22,6 +22,8 @@ var _ MappedNullable = &ManagedArtifactTargetStatusSummary{}
 type ManagedArtifactTargetStatusSummary struct {
 	FailedTargetCount int64 `json:"failedTargetCount"`
 	InProgressTargetCount int64 `json:"inProgressTargetCount"`
+	// Number of targets waiting for customer-managed artifact copy.
+	ManualTargetCount *int64 `json:"manualTargetCount,omitempty"`
 	PendingTargetCount int64 `json:"pendingTargetCount"`
 	ReadyTargetCount int64 `json:"readyTargetCount"`
 	SkippedTargetCount int64 `json:"skippedTargetCount"`
@@ -100,6 +102,29 @@ func (o *ManagedArtifactTargetStatusSummary) GetInProgressTargetCountOk() (*int6
 // SetInProgressTargetCount sets field value
 func (o *ManagedArtifactTargetStatusSummary) SetInProgressTargetCount(v int64) {
 	o.InProgressTargetCount = v
+}
+
+// GetManualTargetCount returns the ManualTargetCount field value if set, zero value otherwise.
+func (o *ManagedArtifactTargetStatusSummary) GetManualTargetCount() int64 {
+	if o == nil || IsNil(o.ManualTargetCount) {
+		var ret int64
+		return ret
+	}
+	return *o.ManualTargetCount
+}
+
+// GetManualTargetCountOk returns a tuple with the ManualTargetCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedArtifactTargetStatusSummary) GetManualTargetCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.ManualTargetCount) {
+		return nil, false
+	}
+	return o.ManualTargetCount, true
+}
+
+// SetManualTargetCount gets a reference to the given int64 and assigns it to the ManualTargetCount field.
+func (o *ManagedArtifactTargetStatusSummary) SetManualTargetCount(v int64) {
+	o.ManualTargetCount = &v
 }
 
 // GetPendingTargetCount returns the PendingTargetCount field value
@@ -210,6 +235,9 @@ func (o ManagedArtifactTargetStatusSummary) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["failedTargetCount"] = o.FailedTargetCount
 	toSerialize["inProgressTargetCount"] = o.InProgressTargetCount
+	if !IsNil(o.ManualTargetCount) {
+		toSerialize["manualTargetCount"] = o.ManualTargetCount
+	}
 	toSerialize["pendingTargetCount"] = o.PendingTargetCount
 	toSerialize["readyTargetCount"] = o.ReadyTargetCount
 	toSerialize["skippedTargetCount"] = o.SkippedTargetCount
@@ -264,6 +292,7 @@ func (o *ManagedArtifactTargetStatusSummary) UnmarshalJSON(data []byte) (err err
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "failedTargetCount")
 		delete(additionalProperties, "inProgressTargetCount")
+		delete(additionalProperties, "manualTargetCount")
 		delete(additionalProperties, "pendingTargetCount")
 		delete(additionalProperties, "readyTargetCount")
 		delete(additionalProperties, "skippedTargetCount")

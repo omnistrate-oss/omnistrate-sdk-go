@@ -19,6 +19,8 @@ var _ MappedNullable = &UpdateAccountConfigRequest2{}
 
 // UpdateAccountConfigRequest2 struct for UpdateAccountConfigRequest2
 type UpdateAccountConfigRequest2 struct {
+	// The updated workloads this account may host. Omission preserves the current value. BYOC/BYOA accounts accept DATA_PLANE only.
+	AccountRole *string `json:"accountRole,omitempty"`
 	// Full replacement set of custom tags for the account configuration
 	CustomTags []CustomTag `json:"customTags,omitempty"`
 	// The updated description for the account
@@ -48,6 +50,29 @@ func NewUpdateAccountConfigRequest2() *UpdateAccountConfigRequest2 {
 func NewUpdateAccountConfigRequest2WithDefaults() *UpdateAccountConfigRequest2 {
 	this := UpdateAccountConfigRequest2{}
 	return &this
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *UpdateAccountConfigRequest2) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountConfigRequest2) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *UpdateAccountConfigRequest2) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetCustomTags returns the CustomTags field value if set, zero value otherwise.
@@ -175,6 +200,9 @@ func (o UpdateAccountConfigRequest2) MarshalJSON() ([]byte, error) {
 
 func (o UpdateAccountConfigRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	if !IsNil(o.CustomTags) {
 		toSerialize["customTags"] = o.CustomTags
 	}
@@ -212,6 +240,7 @@ func (o *UpdateAccountConfigRequest2) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "customTags")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "name")

@@ -20,6 +20,8 @@ var _ MappedNullable = &DeleteResourceInstanceRequest{}
 
 // DeleteResourceInstanceRequest struct for DeleteResourceInstanceRequest
 type DeleteResourceInstanceRequest struct {
+	// Continue control-plane finalization after bounded infrastructure cleanup attempts fail. If false (default), use regular deletion behavior.
+	Force *bool `json:"force,omitempty"`
 	// The instance ID
 	Id string `json:"id"`
 	// The product tier name
@@ -53,6 +55,8 @@ type _DeleteResourceInstanceRequest DeleteResourceInstanceRequest
 // will change when the set of required properties is changed
 func NewDeleteResourceInstanceRequest(id string, productTierKey string, resourceKey string, serviceAPIVersion string, serviceEnvironmentKey string, serviceKey string, serviceModelKey string, serviceProviderId string, token string) *DeleteResourceInstanceRequest {
 	this := DeleteResourceInstanceRequest{}
+	var force bool = false
+	this.Force = &force
 	this.Id = id
 	this.ProductTierKey = productTierKey
 	this.ResourceKey = resourceKey
@@ -72,9 +76,43 @@ func NewDeleteResourceInstanceRequest(id string, productTierKey string, resource
 // but it doesn't guarantee that properties required by API are set
 func NewDeleteResourceInstanceRequestWithDefaults() *DeleteResourceInstanceRequest {
 	this := DeleteResourceInstanceRequest{}
+	var force bool = false
+	this.Force = &force
 	var skipFinalSnapshot bool = false
 	this.SkipFinalSnapshot = &skipFinalSnapshot
 	return &this
+}
+
+// GetForce returns the Force field value if set, zero value otherwise.
+func (o *DeleteResourceInstanceRequest) GetForce() bool {
+	if o == nil || IsNil(o.Force) {
+		var ret bool
+		return ret
+	}
+	return *o.Force
+}
+
+// GetForceOk returns a tuple with the Force field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeleteResourceInstanceRequest) GetForceOk() (*bool, bool) {
+	if o == nil || IsNil(o.Force) {
+		return nil, false
+	}
+	return o.Force, true
+}
+
+// HasForce returns a boolean if a field has been set.
+func (o *DeleteResourceInstanceRequest) HasForce() bool {
+	if o != nil && !IsNil(o.Force) {
+		return true
+	}
+
+	return false
+}
+
+// SetForce gets a reference to the given bool and assigns it to the Force field.
+func (o *DeleteResourceInstanceRequest) SetForce(v bool) {
+	o.Force = &v
 }
 
 // GetId returns the Id field value
@@ -367,6 +405,9 @@ func (o DeleteResourceInstanceRequest) MarshalJSON() ([]byte, error) {
 
 func (o DeleteResourceInstanceRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Force) {
+		toSerialize["force"] = o.Force
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["productTierKey"] = o.ProductTierKey
 	toSerialize["resourceKey"] = o.ResourceKey
@@ -433,6 +474,7 @@ func (o *DeleteResourceInstanceRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "force")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "productTierKey")
 		delete(additionalProperties, "resourceKey")

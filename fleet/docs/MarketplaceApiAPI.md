@@ -327,7 +327,7 @@ import (
 func main() {
 	id := "mkc-4t8w2qbnz1lp" // string | The Omnistrate contract identifier
 	channel := "SUGER|SANDBOX" // string | With externalRef, resolves a contract from the marketplace identifier alone, which is what an ISV has to hand when the buyer contacts them (optional)
-	externalRef := "Odit et at in." // string |  (optional)
+	externalRef := "Sunt voluptatem." // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -791,7 +791,7 @@ import (
 
 func main() {
 	channel := "SUGER|SANDBOX" // string | Filter to one channel (optional)
-	marketplaceContractId := "Optio cumque aliquid corrupti est." // string | Filter to one contract, which is how a contract detail view scopes its own trail (optional)
+	marketplaceContractId := "Exercitationem facere repudiandae beatae sit et autem." // string | Filter to one contract, which is how a contract detail view scopes its own trail (optional)
 	direction := "OUTBOUND|INBOUND|CHANNEL_INBOUND|CHANNEL_OUTBOUND" // string |  (optional)
 	status := "PENDING|DELIVERED|FAILED|BLOCKED" // string |  (optional)
 	eventType := "contract.discovered|entitlement.updated|contract.suspended|contract.cancelled|fulfillment.failed" // string |  (optional)
@@ -939,10 +939,10 @@ import (
 
 func main() {
 	subscriptionId := "sub-1g0j3q4k5" // string | The Omnistrate subscription identifier
-	usageReportRecordId := "Sint et architecto minus nemo." // string | Filter to one usage report idempotency key (optional)
-	billingChannel := "Sunt ut quo rerum ex velit exercitationem." // string | Filter to one downstream billing channel (optional)
+	usageReportRecordId := "Libero reprehenderit nihil unde dignissimos laboriosam ut." // string | Filter to one usage report idempotency key (optional)
+	billingChannel := "Cumque aliquid corrupti est eos iusto necessitatibus." // string | Filter to one downstream billing channel (optional)
 	status := "PENDING|ACCEPTED|ACCEPTED_BY_DEDUPE|REJECTED_TERMINAL|UNMAPPED" // string |  (optional)
-	dimension := "Eveniet optio minima eos." // string |  (optional)
+	dimension := "Corporis quo et non magni." // string |  (optional)
 	failuresOnly := false // bool |  (optional)
 	attemptedAtFrom := time.Now() // time.Time | Only attempts at or after this RFC3339 instant. Defaults to seven days ago (optional)
 	attemptedAtTo := time.Now() // time.Time | Only attempts at or before this RFC3339 instant. Defaults to now (optional)
@@ -1099,7 +1099,7 @@ func main() {
 	serviceProviderOrgId := "org-8Hn2Kq4Vd1" // string | Which ISV organization's listing was purchased. A SELECTOR for whose stored channel credentials perform the server-side readback, not a credential: it grants nothing, and substituting another organization's id resolves the token against an account where it does not exist
 	sugerEntitlementId := "ent_01J9Q7VZ3K8MTRQ2X4W6H0N5PD" // string | Suger's entitlement identifier, appended by Suger's signup redirect. A pointer to be read back, never believed (optional)
 	partner := "aws|azure|gcp" // string | Which cloud the purchase originated on, as Suger reports it. Recorded for audit; the authoritative value comes from the readback (optional)
-	offerType := "Unde dignissimos laboriosam ut soluta numquam." // string | Suger's offer type for the purchase. Recorded for audit only (optional)
+	offerType := "Vitae et quisquam quae omnis sequi sit." // string | Suger's offer type for the purchase. Recorded for audit only (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1306,7 +1306,7 @@ import (
 )
 
 func main() {
-	deliveryId := "Voluptatum vel natus id dolorum ipsa." // string | Which delivery to send again. Must be an outbound one: there is nothing to redeliver about a call the ISV made. The redelivery carries the SAME eventId, so a receiver that already processed this event correctly treats it as a duplicate and does nothing
+	deliveryId := "Molestiae et dolores." // string | Which delivery to send again. Must be an outbound one: there is nothing to redeliver about a call the ISV made. The redelivery carries the SAME eventId, so a receiver that already processed this event correctly treats it as a duplicate and does nothing
 	redeliverMarketplaceDeliveryRequest2 := *openapiclient.NewRedeliverMarketplaceDeliveryRequest2() // RedeliverMarketplaceDeliveryRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()

@@ -22,7 +22,7 @@ var _ MappedNullable = &ReassignMarketplaceFulfillmentRequest{}
 type ReassignMarketplaceFulfillmentRequest struct {
 	// The confirmed Omnistrate contract identifier
 	Id string `json:"id" validate:"regexp=^(?P<entitytype>mkc)-(?P<entityid>[a-zA-Z0-9][a-zA-Z0-9]*)$"`
-	// The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and metering activation state are preserved. A repeat request for the same organization is idempotent
+	// The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and reporting gate are preserved. A repeat request for the same organization is idempotent
 	OrgId string `json:"orgId"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`

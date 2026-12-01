@@ -23,8 +23,8 @@ type ServiceProviderEnvironmentConfiguration struct {
 	AccountConfigs []AccountConfigSummary `json:"accountConfigs,omitempty"`
 	// The amenities configured for deployment cells in this environment.
 	Amenities []Amenity `json:"amenities,omitempty"`
-	// Optional immutable managed artifact bundle version for this environment and cloud provider. On update, omit it to leave the selection unchanged or send an empty string to clear the pin; an unpinned template uses the READY bundle with the greatest release sequence.
-	ManagedReleaseVersion *string `json:"managedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$"`
+	// Managed artifact release selection for this environment and cloud provider: autoUpgrade for automatic release selection, or the pinned bundle version.
+	ManagedReleaseVersion *string `json:"managedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$|^[aA][uU][tT][oO][uU][pP][gG][rR][aA][dD][eE]$"`
 	// The managed workload identities available in the deployment cell.
 	WorkloadIdentities []ManagedWorkloadIdentity `json:"workloadIdentities,omitempty"`
 	// The account configuration IDs grouped by managed workload identity identifier and workload identity status.

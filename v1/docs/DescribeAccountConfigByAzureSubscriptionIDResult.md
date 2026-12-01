@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation. | [optional] 
 **AzureSubscriptionID** | **string** | The Azure subscription ID | 
 **AzureTenantID** | **string** | The Azure tenant ID | 
 **ByoaInstanceIDs** | Pointer to **[]string** | The BYOA instance IDs that this account config is tied to | [optional] 
@@ -32,6 +33,31 @@ will change when the set of required properties is changed
 NewDescribeAccountConfigByAzureSubscriptionIDResultWithDefaults instantiates a new DescribeAccountConfigByAzureSubscriptionIDResult object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAccountRole
+
+`func (o *DescribeAccountConfigByAzureSubscriptionIDResult) GetAccountRole() string`
+
+GetAccountRole returns the AccountRole field if non-nil, zero value otherwise.
+
+### GetAccountRoleOk
+
+`func (o *DescribeAccountConfigByAzureSubscriptionIDResult) GetAccountRoleOk() (*string, bool)`
+
+GetAccountRoleOk returns a tuple with the AccountRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountRole
+
+`func (o *DescribeAccountConfigByAzureSubscriptionIDResult) SetAccountRole(v string)`
+
+SetAccountRole sets AccountRole field to given value.
+
+### HasAccountRole
+
+`func (o *DescribeAccountConfigByAzureSubscriptionIDResult) HasAccountRole() bool`
+
+HasAccountRole returns a boolean if a field has been set.
 
 ### GetAzureSubscriptionID
 

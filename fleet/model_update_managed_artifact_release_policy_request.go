@@ -20,13 +20,13 @@ var _ MappedNullable = &UpdateManagedArtifactReleasePolicyRequest{}
 
 // UpdateManagedArtifactReleasePolicyRequest struct for UpdateManagedArtifactReleasePolicyRequest
 type UpdateManagedArtifactReleasePolicyRequest struct {
-	// Enable automatic adoption of the newest published release. When true, preferredBundleVersion must be omitted and any stored pin is cleared.
+	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY.
 	AutoUpgrade bool `json:"autoUpgrade"`
 	// Name of the Infra Provider
 	CloudProvider string `json:"cloudProvider"`
 	// The type of service environment
 	EnvironmentType string `json:"environmentType"`
-	// Published release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing preferred release or pins the current effective release if no preference exists.
+	// READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
