@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Overridable** | **bool** | False everywhere today. Exists so a channel that genuinely permits a choice can say so, rather than every consumer assuming none ever will | 
 **Provider** | **string** | Deprecated: use providers for supported concrete billing providers. Every marketplace channel reports MARKETPLACE; it does not identify one cloud marketplace | 
-**Providers** | Pointer to **[]string** | The cloud marketplace billing providers supported by this channel. Each listing and contract identifies one provider | [optional] 
+**Providers** | Pointer to **[]string** | The concrete cloud marketplace billing providers supported by this channel. Empty for simulated channels; each real listing and contract identifies one provider | [optional] 
 **Settlement** | **string** | Which marketplace channel a contract came from. SUGER reaches AWS, Azure and GCP buyers through one listing. SANDBOX is the simulated channel, and is a real member of this set rather than a test mode | 
 **SharesCredentials** | **bool** | True when the credential that reads contracts is also the credential that reports usage | 
 

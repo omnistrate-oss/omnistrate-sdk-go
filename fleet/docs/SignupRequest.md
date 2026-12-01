@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Attributes** | Pointer to **map[string]string** | Additional attributes for the user signup | [optional] 
+**Attributes** | Pointer to **map[string]string** | Additional attributes for the user signup.  The optional &#x60;source&#x60; attribute records how the user heard about Omnistrate. The signup form offers the following values:  - &#x60;LINKEDIN&#x60;: LinkedIn - &#x60;KUBECON_BOOTH&#x60;: KubeCon booth - &#x60;FRIEND_COLLEAGUE_REFERRAL&#x60;: Friend or colleague referral - &#x60;GOOGLE_SEARCH&#x60;: Google search - &#x60;YOUTUBE&#x60;: YouTube - &#x60;EMAIL_NEWSLETTER&#x60;: Email or newsletter - &#x60;PARTNER_REFERRAL&#x60;: Partner referral or referral code - &#x60;OTHER&#x60;: Other  For &#x60;PARTNER_REFERRAL&#x60;, the signup form also sends &#x60;affiliateCode&#x60;; for &#x60;OTHER&#x60;, it also sends &#x60;otherSourceDetails&#x60;. | [optional] 
 **CompanyDescription** | Pointer to **string** |  | [optional] 
 **CompanyUrl** | Pointer to **string** |  | [optional] 
 **Email** | **string** |  | 

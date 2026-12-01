@@ -861,6 +861,8 @@ type ApiAuditEventsApiListAllAuditEventsRequest struct {
 	environmentType *string
 	eventSourceTypes *[]string
 	instanceID *string
+	clusterName *string
+	userID *string
 	startDate *time.Time
 	endDate *time.Time
 }
@@ -895,6 +897,18 @@ func (r ApiAuditEventsApiListAllAuditEventsRequest) EventSourceTypes(eventSource
 // The instance ID to list events for
 func (r ApiAuditEventsApiListAllAuditEventsRequest) InstanceID(instanceID string) ApiAuditEventsApiListAllAuditEventsRequest {
 	r.instanceID = &instanceID
+	return r
+}
+
+// The customer-visible Kubernetes cluster name
+func (r ApiAuditEventsApiListAllAuditEventsRequest) ClusterName(clusterName string) ApiAuditEventsApiListAllAuditEventsRequest {
+	r.clusterName = &clusterName
+	return r
+}
+
+// The service-provider user ID that performed the event
+func (r ApiAuditEventsApiListAllAuditEventsRequest) UserID(userID string) ApiAuditEventsApiListAllAuditEventsRequest {
+	r.userID = &userID
 	return r
 }
 
@@ -973,6 +987,12 @@ func (a *AuditEventsApiAPIService) AuditEventsApiListAllAuditEventsExecute(r Api
 	}
 	if r.instanceID != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "instanceID", r.instanceID, "form", "")
+	}
+	if r.clusterName != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "clusterName", r.clusterName, "form", "")
+	}
+	if r.userID != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "userID", r.userID, "form", "")
 	}
 	if r.startDate != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "startDate", r.startDate, "form", "")

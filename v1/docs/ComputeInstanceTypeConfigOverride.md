@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AcceleratorConfiguration** | Pointer to [**AcceleratorConfiguration**](AcceleratorConfiguration.md) |  | [optional] 
+**DiskType** | Pointer to **string** | Boot disk type for the GCP application node pool. Changing this value creates a new node pool. | [optional] 
 **EphemeralStorageLocalSsdConfig** | Pointer to [**EphemeralStorageLocalSsdConfig**](EphemeralStorageLocalSsdConfig.md) |  | [optional] 
 **GpuClusterID** | Pointer to **string** | GPU cluster attachment identifier for providers that support explicit GPU cluster placement (for example Nebius) | [optional] 
 **InstanceLifeCycleType** | Pointer to **string** | The instance life cycle type for this compute instance type config | [optional] 
@@ -12,7 +13,7 @@ Name | Type | Description | Notes
 **LocalNvmeSsdBlockConfig** | Pointer to [**LocalNvmeSsdBlockConfig**](LocalNvmeSsdBlockConfig.md) |  | [optional] 
 **MaxNumberOfNodes** | Pointer to **int64** | Maximum number of nodes in the node pool. Supported for AWS, GCP, and Azure. Must be greater than minNumberOfNodes, at most 450, and cannot be combined with warmPoolConfiguration. | [optional] 
 **MigProfile** | Pointer to **string** | MIG profile to apply to this compute instance type config for providers that support per-node-pool GPU partitioning | [optional] 
-**MinNumberOfNodes** | Pointer to **int64** | Minimum number of nodes in the node pool. Supported for AWS, GCP, and Azure. Must be less than maxNumberOfNodes and cannot be combined with warmPoolConfiguration. | [optional] 
+**MinNumberOfNodes** | Pointer to **int64** | Minimum number of nodes in the node pool. Supported for AWS, GCP, and Azure. Use this instead of the deprecated warmPoolConfiguration field. Must be less than maxNumberOfNodes and cannot be combined with warmPoolConfiguration. | [optional] 
 **OsFamily** | Pointer to **string** | Operating system family for AWS instance type override (supported only for AWS) | [optional] 
 **Platform** | Pointer to **string** | First-class platform selector for cloud providers that require more than a single instance type string (for example Nebius) | [optional] 
 **RootVolumeSizeGi** | Pointer to **int64** | Size of the root volume in Gi | [optional] 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 **TimeSlicingReplicas** | Pointer to **int64** | Number of time-sliced GPU replicas to expose from each physical GPU for providers that support per-node-pool GPU time slicing | [optional] 
 **TimeSlicingReplicasAPIParam** | Pointer to **string** | Input parameter reference for the number of time-sliced GPU replicas per physical GPU. Mutually exclusive with timeSlicingReplicas. The resolved value must be an unsigned integer greater than or equal to 2. | [optional] 
 **WarmPoolConfiguration** | Pointer to [**WarmPoolConfiguration**](WarmPoolConfiguration.md) |  | [optional] 
-**ZonePlacementPolicy** | Pointer to **string** | Per-instance-type policy for node-pool creation within the Resource&#39;s selected availability zones. Known values: strict and bestEffort. strict requires this instance type to be available in every selected Resource zone and creates pools in every selected zone. bestEffort creates pools only in selected Resource zones where this instance type is available, permitting a single zone. If this instance type is unavailable in every selected zone, bestEffort creates no pools for it; another instance type must provide pools in those zones. Applies to multi-zone and single-zone configurations, including customer-provided zones. This policy does not change Resource placement or fall back to a different zone. An omitted policy means strict. An omitted response value also means strict. | [optional] 
+**ZonePlacementPolicy** | Pointer to **string** | Policy for node-pool creation within the Resource&#39;s selected availability zones. strict requires this instance type in every selected zone. strictGroup requires every selected zone to contain at least one instance type with the same labels. atLeastOneZone requires this instance type in at least one selected zone. atLeastOneZoneGroup requires at least one instance type with the same labels in at least one selected zone. anyZone and anyZoneGroup create pools wherever the type or group is available and permit zero pools. Group policies use identical labels as the group key; empty labels identify the default group. The legacy bestEffort value remains supported: AZ selection treats it as anyZone, while provisioning requires success in at least one selected zone. The policy does not select fallback zones outside the Resource&#39;s selected zones. An omitted policy or response value means strict. | [optional] 
 
 ## Methods
 
@@ -66,6 +67,31 @@ SetAcceleratorConfiguration sets AcceleratorConfiguration field to given value.
 `func (o *ComputeInstanceTypeConfigOverride) HasAcceleratorConfiguration() bool`
 
 HasAcceleratorConfiguration returns a boolean if a field has been set.
+
+### GetDiskType
+
+`func (o *ComputeInstanceTypeConfigOverride) GetDiskType() string`
+
+GetDiskType returns the DiskType field if non-nil, zero value otherwise.
+
+### GetDiskTypeOk
+
+`func (o *ComputeInstanceTypeConfigOverride) GetDiskTypeOk() (*string, bool)`
+
+GetDiskTypeOk returns a tuple with the DiskType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDiskType
+
+`func (o *ComputeInstanceTypeConfigOverride) SetDiskType(v string)`
+
+SetDiskType sets DiskType field to given value.
+
+### HasDiskType
+
+`func (o *ComputeInstanceTypeConfigOverride) HasDiskType() bool`
+
+HasDiskType returns a boolean if a field has been set.
 
 ### GetEphemeralStorageLocalSsdConfig
 

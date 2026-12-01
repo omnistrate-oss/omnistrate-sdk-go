@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation. | [optional] 
 **CustomTags** | Pointer to [**[]CustomTag**](CustomTag.md) | Full replacement set of custom tags for the account configuration | [optional] 
 **Description** | Pointer to **string** | The updated description for the account | [optional] 
 **Id** | **string** | ID of an Account Config | 
@@ -30,6 +31,31 @@ will change when the set of required properties is changed
 NewUpdateAccountConfigRequestWithDefaults instantiates a new UpdateAccountConfigRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAccountRole
+
+`func (o *UpdateAccountConfigRequest) GetAccountRole() string`
+
+GetAccountRole returns the AccountRole field if non-nil, zero value otherwise.
+
+### GetAccountRoleOk
+
+`func (o *UpdateAccountConfigRequest) GetAccountRoleOk() (*string, bool)`
+
+GetAccountRoleOk returns a tuple with the AccountRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountRole
+
+`func (o *UpdateAccountConfigRequest) SetAccountRole(v string)`
+
+SetAccountRole sets AccountRole field to given value.
+
+### HasAccountRole
+
+`func (o *UpdateAccountConfigRequest) HasAccountRole() bool`
+
+HasAccountRole returns a boolean if a field has been set.
 
 ### GetCustomTags
 

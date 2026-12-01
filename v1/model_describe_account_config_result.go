@@ -21,6 +21,8 @@ var _ MappedNullable = &DescribeAccountConfigResult{}
 // DescribeAccountConfigResult Account configuration including the role required to access
 type DescribeAccountConfigResult struct {
 	AccountOnboardingDetails *AccountOnboardingDetails `json:"accountOnboardingDetails,omitempty"`
+	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	AccountRole *string `json:"accountRole,omitempty"`
 	AppliedSettings *AccountConfigSettings `json:"appliedSettings,omitempty"`
 	// The AWS account ID
 	AwsAccountID *string `json:"awsAccountID,omitempty"`
@@ -134,6 +136,29 @@ func (o *DescribeAccountConfigResult) GetAccountOnboardingDetailsOk() (*AccountO
 // SetAccountOnboardingDetails gets a reference to the given AccountOnboardingDetails and assigns it to the AccountOnboardingDetails field.
 func (o *DescribeAccountConfigResult) SetAccountOnboardingDetails(v AccountOnboardingDetails) {
 	o.AccountOnboardingDetails = &v
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *DescribeAccountConfigResult) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeAccountConfigResult) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *DescribeAccountConfigResult) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetAppliedSettings returns the AppliedSettings field value if set, zero value otherwise.
@@ -914,6 +939,9 @@ func (o DescribeAccountConfigResult) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccountOnboardingDetails) {
 		toSerialize["accountOnboardingDetails"] = o.AccountOnboardingDetails
 	}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	if !IsNil(o.AppliedSettings) {
 		toSerialize["appliedSettings"] = o.AppliedSettings
 	}
@@ -1050,6 +1078,7 @@ func (o *DescribeAccountConfigResult) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "accountOnboardingDetails")
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "appliedSettings")
 		delete(additionalProperties, "awsAccountID")
 		delete(additionalProperties, "awsBootstrapRoleARN")

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | The confirmed Omnistrate contract identifier | 
-**OrgId** | **string** | The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and metering activation state are preserved. A repeat request for the same organization is idempotent | 
+**OrgId** | **string** | The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and reporting gate are preserved. A repeat request for the same organization is idempotent | 
 **Token** | **string** | JWT token used to perform authorization | 
 
 ## Methods

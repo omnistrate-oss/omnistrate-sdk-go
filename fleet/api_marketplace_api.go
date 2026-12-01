@@ -228,7 +228,7 @@ type MarketplaceApiAPI interface {
 	/*
 	MarketplaceApiReassignMarketplaceFulfillment ReassignMarketplaceFulfillment marketplace-api
 
-	Transfer a confirmed contract and its own subscription to an existing customer organization, preserving the subscription id, deployments and metering activation state. Success means the requested ownership association has committed; meteringState indicates whether metering activation is pending or complete, not report delivery
+	Transfer a confirmed contract and its own subscription to an existing customer organization, preserving the subscription id, deployments and reporting gate. Success means the requested ownership association has committed; meteringState indicates whether existing reporting readiness permits metering, not report delivery
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The confirmed Omnistrate contract identifier
@@ -3121,7 +3121,7 @@ func (r ApiMarketplaceApiReassignMarketplaceFulfillmentRequest) Execute() (*Mark
 /*
 MarketplaceApiReassignMarketplaceFulfillment ReassignMarketplaceFulfillment marketplace-api
 
-Transfer a confirmed contract and its own subscription to an existing customer organization, preserving the subscription id, deployments and metering activation state. Success means the requested ownership association has committed; meteringState indicates whether metering activation is pending or complete, not report delivery
+Transfer a confirmed contract and its own subscription to an existing customer organization, preserving the subscription id, deployments and reporting gate. Success means the requested ownership association has committed; meteringState indicates whether existing reporting readiness permits metering, not report delivery
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The confirmed Omnistrate contract identifier

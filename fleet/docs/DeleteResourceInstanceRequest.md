@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Force** | Pointer to **bool** | Continue control-plane finalization after bounded infrastructure cleanup attempts fail. If false (default), use regular deletion behavior. | [optional] [default to false]
 **Id** | **string** | The instance ID | 
 **ProductTierKey** | **string** | The product tier name | 
 **ResourceKey** | **string** | The resource key | 
@@ -34,6 +35,31 @@ will change when the set of required properties is changed
 NewDeleteResourceInstanceRequestWithDefaults instantiates a new DeleteResourceInstanceRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetForce
+
+`func (o *DeleteResourceInstanceRequest) GetForce() bool`
+
+GetForce returns the Force field if non-nil, zero value otherwise.
+
+### GetForceOk
+
+`func (o *DeleteResourceInstanceRequest) GetForceOk() (*bool, bool)`
+
+GetForceOk returns a tuple with the Force field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetForce
+
+`func (o *DeleteResourceInstanceRequest) SetForce(v bool)`
+
+SetForce sets Force field to given value.
+
+### HasForce
+
+`func (o *DeleteResourceInstanceRequest) HasForce() bool`
+
+HasForce returns a boolean if a field has been set.
 
 ### GetId
 

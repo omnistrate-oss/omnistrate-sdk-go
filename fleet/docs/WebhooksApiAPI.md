@@ -27,8 +27,8 @@ import (
 )
 
 func main() {
-	id := "Et tenetur qui quaerat." // string | The unique id per producer.
-	body := "Aliquam est possimus eaque aut." // string | The event data
+	id := "Harum tempora repellendus et voluptatibus vel illo." // string | The unique id per producer.
+	body := "Omnis quis." // string | The event data
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

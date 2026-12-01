@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AllowedIPRanges** | Pointer to **[]string** | Default CIDR ranges allowed to access public or internal load balancers for deployments using this network config | [optional] 
 **Description** | Pointer to **string** | A brief description of the network config | [optional] 
 **EndpointPerReplica** | Pointer to **bool** | Generates a DNS endpoint per-replica for this network config | [optional] 
 **Id** | **string** | ID of a Network Config | 
@@ -37,6 +38,31 @@ will change when the set of required properties is changed
 NewUpdateNetworkConfigRequestWithDefaults instantiates a new UpdateNetworkConfigRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAllowedIPRanges
+
+`func (o *UpdateNetworkConfigRequest) GetAllowedIPRanges() []string`
+
+GetAllowedIPRanges returns the AllowedIPRanges field if non-nil, zero value otherwise.
+
+### GetAllowedIPRangesOk
+
+`func (o *UpdateNetworkConfigRequest) GetAllowedIPRangesOk() (*[]string, bool)`
+
+GetAllowedIPRangesOk returns a tuple with the AllowedIPRanges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowedIPRanges
+
+`func (o *UpdateNetworkConfigRequest) SetAllowedIPRanges(v []string)`
+
+SetAllowedIPRanges sets AllowedIPRanges field to given value.
+
+### HasAllowedIPRanges
+
+`func (o *UpdateNetworkConfigRequest) HasAllowedIPRanges() bool`
+
+HasAllowedIPRanges returns a boolean if a field has been set.
 
 ### GetDescription
 

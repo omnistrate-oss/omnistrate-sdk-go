@@ -19,6 +19,8 @@ var _ MappedNullable = &CreateResourceInstanceRequest2{}
 
 // CreateResourceInstanceRequest2 struct for CreateResourceInstanceRequest2
 type CreateResourceInstanceRequest2 struct {
+	// CIDR ranges allowed to access public or private load balancers
+	AllowedIpRanges []string `json:"allowed_ip_ranges,omitempty"`
 	// The cloud provider name
 	CloudProvider *string `json:"cloud_provider,omitempty"`
 	// Custom network for resource
@@ -57,6 +59,29 @@ func NewCreateResourceInstanceRequest2() *CreateResourceInstanceRequest2 {
 func NewCreateResourceInstanceRequest2WithDefaults() *CreateResourceInstanceRequest2 {
 	this := CreateResourceInstanceRequest2{}
 	return &this
+}
+
+// GetAllowedIpRanges returns the AllowedIpRanges field value if set, zero value otherwise.
+func (o *CreateResourceInstanceRequest2) GetAllowedIpRanges() []string {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIpRanges
+}
+
+// GetAllowedIpRangesOk returns a tuple with the AllowedIpRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateResourceInstanceRequest2) GetAllowedIpRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		return nil, false
+	}
+	return o.AllowedIpRanges, true
+}
+
+// SetAllowedIpRanges gets a reference to the given []string and assigns it to the AllowedIpRanges field.
+func (o *CreateResourceInstanceRequest2) SetAllowedIpRanges(v []string) {
+	o.AllowedIpRanges = v
 }
 
 // GetCloudProvider returns the CloudProvider field value if set, zero value otherwise.
@@ -277,6 +302,9 @@ func (o CreateResourceInstanceRequest2) MarshalJSON() ([]byte, error) {
 
 func (o CreateResourceInstanceRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIpRanges) {
+		toSerialize["allowed_ip_ranges"] = o.AllowedIpRanges
+	}
 	if !IsNil(o.CloudProvider) {
 		toSerialize["cloud_provider"] = o.CloudProvider
 	}
@@ -326,6 +354,7 @@ func (o *CreateResourceInstanceRequest2) UnmarshalJSON(data []byte) (err error) 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowed_ip_ranges")
 		delete(additionalProperties, "cloud_provider")
 		delete(additionalProperties, "custom_network_id")
 		delete(additionalProperties, "customTags")

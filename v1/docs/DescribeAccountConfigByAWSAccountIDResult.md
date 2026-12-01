@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountOnboardingDetails** | Pointer to [**AccountOnboardingDetails**](AccountOnboardingDetails.md) |  | [optional] 
+**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation. | [optional] 
 **AppliedSettings** | Pointer to [**AccountConfigSettings**](AccountConfigSettings.md) |  | [optional] 
 **AwsAccountID** | **string** | The AWS account ID | 
 **AwsBootstrapRoleARN** | **string** | The security role ARN or service account ARN that grants access to operate the infra | 
@@ -62,6 +63,31 @@ SetAccountOnboardingDetails sets AccountOnboardingDetails field to given value.
 `func (o *DescribeAccountConfigByAWSAccountIDResult) HasAccountOnboardingDetails() bool`
 
 HasAccountOnboardingDetails returns a boolean if a field has been set.
+
+### GetAccountRole
+
+`func (o *DescribeAccountConfigByAWSAccountIDResult) GetAccountRole() string`
+
+GetAccountRole returns the AccountRole field if non-nil, zero value otherwise.
+
+### GetAccountRoleOk
+
+`func (o *DescribeAccountConfigByAWSAccountIDResult) GetAccountRoleOk() (*string, bool)`
+
+GetAccountRoleOk returns a tuple with the AccountRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountRole
+
+`func (o *DescribeAccountConfigByAWSAccountIDResult) SetAccountRole(v string)`
+
+SetAccountRole sets AccountRole field to given value.
+
+### HasAccountRole
+
+`func (o *DescribeAccountConfigByAWSAccountIDResult) HasAccountRole() bool`
+
+HasAccountRole returns a boolean if a field has been set.
 
 ### GetAppliedSettings
 

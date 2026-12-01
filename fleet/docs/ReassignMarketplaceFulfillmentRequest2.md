@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OrgId** | **string** | The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and metering activation state are preserved. A repeat request for the same organization is idempotent | 
+**OrgId** | **string** | The existing customer organization to receive the confirmed contract and its own subscription. The subscription id, deployments and reporting gate are preserved. A repeat request for the same organization is idempotent | 
 
 ## Methods
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FailedTargetCount** | **int64** |  | 
 **InProgressTargetCount** | **int64** |  | 
+**ManualTargetCount** | Pointer to **int64** | Number of targets waiting for customer-managed artifact copy. | [optional] 
 **PendingTargetCount** | **int64** |  | 
 **ReadyTargetCount** | **int64** |  | 
 **SkippedTargetCount** | **int64** |  | 
@@ -69,6 +70,31 @@ and a boolean to check if the value has been set.
 
 SetInProgressTargetCount sets InProgressTargetCount field to given value.
 
+
+### GetManualTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) GetManualTargetCount() int64`
+
+GetManualTargetCount returns the ManualTargetCount field if non-nil, zero value otherwise.
+
+### GetManualTargetCountOk
+
+`func (o *ManagedArtifactTargetStatusSummary) GetManualTargetCountOk() (*int64, bool)`
+
+GetManualTargetCountOk returns a tuple with the ManualTargetCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManualTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) SetManualTargetCount(v int64)`
+
+SetManualTargetCount sets ManualTargetCount field to given value.
+
+### HasManualTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) HasManualTargetCount() bool`
+
+HasManualTargetCount returns a boolean if a field has been set.
 
 ### GetPendingTargetCount
 

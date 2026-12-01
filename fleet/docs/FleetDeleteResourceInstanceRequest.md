@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EnvironmentId** | **string** | ID of a Service Environment | 
+**Force** | Pointer to **bool** | If true, continue control-plane finalization after bounded infrastructure cleanup attempts fail. Omission defaults to regular deletion behavior. | [optional] [default to false]
 **InstanceId** | **string** | ID of a Resource Instance | 
 **ResourceId** | **string** | ID of a resource | 
 **ServiceId** | **string** | ID of a Service | 
@@ -49,6 +50,31 @@ and a boolean to check if the value has been set.
 
 SetEnvironmentId sets EnvironmentId field to given value.
 
+
+### GetForce
+
+`func (o *FleetDeleteResourceInstanceRequest) GetForce() bool`
+
+GetForce returns the Force field if non-nil, zero value otherwise.
+
+### GetForceOk
+
+`func (o *FleetDeleteResourceInstanceRequest) GetForceOk() (*bool, bool)`
+
+GetForceOk returns a tuple with the Force field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetForce
+
+`func (o *FleetDeleteResourceInstanceRequest) SetForce(v bool)`
+
+SetForce sets Force field to given value.
+
+### HasForce
+
+`func (o *FleetDeleteResourceInstanceRequest) HasForce() bool`
+
+HasForce returns a boolean if a field has been set.
 
 ### GetInstanceId
 

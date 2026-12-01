@@ -173,7 +173,7 @@ import (
 )
 
 func main() {
-	createAccessRequestRequest2 := *openapiclient.NewCreateAccessRequestRequest2("Sint similique est.", "cluster-reader|cluster-admin") // CreateAccessRequestRequest2 | 
+	createAccessRequestRequest2 := *openapiclient.NewCreateAccessRequestRequest2("Omnis temporibus nihil dolorem magni eos vitae.", "cluster-reader|cluster-admin") // CreateAccessRequestRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

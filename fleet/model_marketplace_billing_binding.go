@@ -18,13 +18,13 @@ import (
 // checks if the MarketplaceBillingBinding type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MarketplaceBillingBinding{}
 
-// MarketplaceBillingBinding How money is collected for contracts on this channel. Derived from the channel, never chosen by the ISV
+// MarketplaceBillingBinding How billing and settlement work for contracts on this channel. Derived from the channel, never chosen by the ISV. Simulated channels settle no money
 type MarketplaceBillingBinding struct {
 	// False everywhere today. Exists so a channel that genuinely permits a choice can say so, rather than every consumer assuming none ever will
 	Overridable bool `json:"overridable"`
 	// Deprecated: use providers for supported concrete billing providers. Every marketplace channel reports MARKETPLACE; it does not identify one cloud marketplace
 	Provider string `json:"provider"`
-	// The cloud marketplace billing providers supported by this channel. Each listing and contract identifies one provider
+	// The concrete cloud marketplace billing providers supported by this channel. Empty for simulated channels; each real listing and contract identifies one provider
 	Providers []string `json:"providers,omitempty"`
 	// Which marketplace channel a contract came from. SUGER reaches AWS, Azure and GCP buyers through one listing. SANDBOX is the simulated channel, and is a real member of this set rather than a test mode
 	Settlement string `json:"settlement"`

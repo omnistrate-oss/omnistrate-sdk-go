@@ -21,8 +21,8 @@ var _ MappedNullable = &DeploymentCellConfiguration{}
 type DeploymentCellConfiguration struct {
 	// The amenities available in the deployment cell.
 	Amenities []Amenity `json:"Amenities,omitempty"`
-	// Optional immutable managed artifact bundle version for this environment and cloud provider. On update, omit it to leave the selection unchanged or send an empty string to clear the pin; an unpinned template uses the READY bundle with the greatest release sequence.
-	ManagedReleaseVersion *string `json:"ManagedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$"`
+	// Managed artifact release selection for this environment and cloud provider. Send autoUpgrade (case-insensitive) for automatic release selection or a published bundle version to pin that release. An omitted, null, or empty value leaves the existing selection unchanged.
+	ManagedReleaseVersion *string `json:"ManagedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$|^[aA][uU][tT][oO][uU][pP][gG][rR][aA][dD][eE]$"`
 	// The managed workload identities available in the deployment cell.
 	WorkloadIdentities []ManagedWorkloadIdentity `json:"WorkloadIdentities,omitempty"`
 	AdditionalProperties map[string]interface{}

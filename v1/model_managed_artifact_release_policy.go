@@ -18,17 +18,17 @@ import (
 // checks if the ManagedArtifactReleasePolicy type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ManagedArtifactReleasePolicy{}
 
-// ManagedArtifactReleasePolicy Managed artifact release policy for one environment and cloud provider in the authenticated organization's Base Amenities template.
+// ManagedArtifactReleasePolicy Managed artifact release policy for one environment and cloud provider in the authenticated organization's Base Amenities template. A release is READY for the organization when at least one of the organization's private managed artifact syncs for that release is READY; readiness is not evaluated per provisioner target or region.
 type ManagedArtifactReleasePolicy struct {
-	// Whether the template automatically follows the newest published managed artifact release. The effective default is true when no policy has been stored.
+	// Whether the template automatically follows the newest READY managed artifact release. Newly published releases are not effective until their private sync is READY. The effective default is true when no policy has been stored.
 	AutoUpgrade bool `json:"autoUpgrade"`
 	// Name of the Infra Provider
 	CloudProvider string `json:"cloudProvider"`
-	// Release currently selected by the template. It is omitted only when no published release is available.
+	// READY release currently selected by the template. It is omitted when no READY release is available.
 	EffectiveBundleVersion *string `json:"effectiveBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	// The type of service environment
 	EnvironmentType string `json:"environmentType"`
-	// Pinned release selected while auto-upgrade is disabled. Omitted while auto-upgrade is enabled.
+	// READY release pinned while auto-upgrade is disabled. Omitted while auto-upgrade is enabled, and also omitted while the stored preference is not READY for the organization.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	AdditionalProperties map[string]interface{}
 }

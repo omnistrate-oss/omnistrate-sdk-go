@@ -20,6 +20,8 @@ var _ MappedNullable = &UpdateNetworkConfigRequest{}
 
 // UpdateNetworkConfigRequest struct for UpdateNetworkConfigRequest
 type UpdateNetworkConfigRequest struct {
+	// Default CIDR ranges allowed to access public or internal load balancers for deployments using this network config
+	AllowedIPRanges []string `json:"allowedIPRanges,omitempty"`
 	// A brief description of the network config
 	Description *string `json:"description,omitempty"`
 	// Generates a DNS endpoint per-replica for this network config
@@ -69,6 +71,29 @@ func NewUpdateNetworkConfigRequest(id string, serviceId string, token string) *U
 func NewUpdateNetworkConfigRequestWithDefaults() *UpdateNetworkConfigRequest {
 	this := UpdateNetworkConfigRequest{}
 	return &this
+}
+
+// GetAllowedIPRanges returns the AllowedIPRanges field value if set, zero value otherwise.
+func (o *UpdateNetworkConfigRequest) GetAllowedIPRanges() []string {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIPRanges
+}
+
+// GetAllowedIPRangesOk returns a tuple with the AllowedIPRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateNetworkConfigRequest) GetAllowedIPRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIPRanges) {
+		return nil, false
+	}
+	return o.AllowedIPRanges, true
+}
+
+// SetAllowedIPRanges gets a reference to the given []string and assigns it to the AllowedIPRanges field.
+func (o *UpdateNetworkConfigRequest) SetAllowedIPRanges(v []string) {
+	o.AllowedIPRanges = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -406,6 +431,9 @@ func (o UpdateNetworkConfigRequest) MarshalJSON() ([]byte, error) {
 
 func (o UpdateNetworkConfigRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIPRanges) {
+		toSerialize["allowedIPRanges"] = o.AllowedIPRanges
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
@@ -487,6 +515,7 @@ func (o *UpdateNetworkConfigRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowedIPRanges")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "endpointPerReplica")
 		delete(additionalProperties, "id")

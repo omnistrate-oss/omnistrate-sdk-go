@@ -29,11 +29,9 @@ type MarketplaceFulfillment struct {
 	FulfillmentState string `json:"fulfillmentState"`
 	LastRetryAt *time.Time `json:"lastRetryAt,omitempty"`
 	MarketplaceContractId string `json:"marketplaceContractId"`
-	// The recorded metering activation boundary in RFC3339 format. Present only when meteringState is ACTIVE and the boundary has been reached; omitted while PENDING
-	MeteringEffectiveAt *time.Time `json:"meteringEffectiveAt,omitempty"`
-	// Metering cutover readiness for the associated subscription. PENDING means the association is committed but metering activation is not yet recorded or its effective boundary has not been reached. ACTIVE requires both a recorded activation and a reached effective boundary; an open channel gate alone is insufficient. Absent before association. Report delivery remains asynchronous, and fulfillment suspension or cancellation controls usage eligibility independently of metering cutover
+	// Marketplace reporting readiness for the associated subscription. PENDING means existing reporting conditions are still outstanding. ACTIVE means the reporting gate is open and fulfillment permits metering; it does not mean a usage report has been delivered. Absent before association. Report delivery remains asynchronous, and suspension or cancellation restricts reporting eligibility
 	MeteringState *string `json:"meteringState,omitempty"`
-	// The organization owning the associated Omnistrate subscription. Absent before association
+	// The organization owning the associated Omnistrate subscription. Returned by confirm with orgId, reassign, and describe fulfillment once associated. Omitted from confirm without orgId
 	OrgId *string `json:"orgId,omitempty"`
 	// The plaintext handoff credential, on SIMULATED contracts only, so a rehearsal stalled at AWAITING_ISV can be resumed without arming a new purchase. Absent on every real contract, where the credential is stored only as a hash and exists once in the delivery that carried it
 	RehearsalHandoffToken *string `json:"rehearsalHandoffToken,omitempty" validate:"regexp=^hoff_[0-9A-HJKMNP-TV-Z]{26}$"`
@@ -47,7 +45,7 @@ type MarketplaceFulfillment struct {
 	StageTimeline []MarketplaceFulfillmentStageOccurrence `json:"stageTimeline,omitempty"`
 	// Every stage, in order, whether or not it has been reached. AT MOST ONE ENTRY PER STAGE, carrying the latest occurrence of it. Superseded by stageTimeline, which carries every occurrence: a contract suspended twice appears here once. Kept because a client built against it finds a stage by name and would take the first of several repeats
 	Stages []MarketplaceFulfillmentStage `json:"stages"`
-	// The associated Omnistrate subscription, once it exists. Confirm waits for subscription creation to complete and returns it, so there is no second call and no webhook to wait for. Repeat confirm returns the same id rather than approving twice. Reassign transfers ownership of this subscription without changing its id or deployments
+	// The associated Omnistrate subscription, once it exists. Confirm with orgId waits for subscription creation and association to complete. Confirm without orgId preserves its existing confirmation behavior and response fields; query fulfillment for association and reporting readiness. Repeat confirm returns the same id once created. Reassign transfers ownership of this subscription without changing its id or deployments
 	SubscriptionId *string `json:"subscriptionId,omitempty"`
 	// The Temporal workflow id, so an operator can open the same run in the Temporal UI rather than reasoning from this summary
 	WorkflowId *string `json:"workflowId,omitempty"`
@@ -219,38 +217,6 @@ func (o *MarketplaceFulfillment) GetMarketplaceContractIdOk() (*string, bool) {
 // SetMarketplaceContractId sets field value
 func (o *MarketplaceFulfillment) SetMarketplaceContractId(v string) {
 	o.MarketplaceContractId = v
-}
-
-// GetMeteringEffectiveAt returns the MeteringEffectiveAt field value if set, zero value otherwise.
-func (o *MarketplaceFulfillment) GetMeteringEffectiveAt() time.Time {
-	if o == nil || IsNil(o.MeteringEffectiveAt) {
-		var ret time.Time
-		return ret
-	}
-	return *o.MeteringEffectiveAt
-}
-
-// GetMeteringEffectiveAtOk returns a tuple with the MeteringEffectiveAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *MarketplaceFulfillment) GetMeteringEffectiveAtOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.MeteringEffectiveAt) {
-		return nil, false
-	}
-	return o.MeteringEffectiveAt, true
-}
-
-// HasMeteringEffectiveAt returns a boolean if a field has been set.
-func (o *MarketplaceFulfillment) HasMeteringEffectiveAt() bool {
-	if o != nil && !IsNil(o.MeteringEffectiveAt) {
-		return true
-	}
-
-	return false
-}
-
-// SetMeteringEffectiveAt gets a reference to the given time.Time and assigns it to the MeteringEffectiveAt field.
-func (o *MarketplaceFulfillment) SetMeteringEffectiveAt(v time.Time) {
-	o.MeteringEffectiveAt = &v
 }
 
 // GetMeteringState returns the MeteringState field value if set, zero value otherwise.
@@ -618,9 +584,6 @@ func (o MarketplaceFulfillment) ToMap() (map[string]interface{}, error) {
 		toSerialize["lastRetryAt"] = o.LastRetryAt
 	}
 	toSerialize["marketplaceContractId"] = o.MarketplaceContractId
-	if !IsNil(o.MeteringEffectiveAt) {
-		toSerialize["meteringEffectiveAt"] = o.MeteringEffectiveAt
-	}
 	if !IsNil(o.MeteringState) {
 		toSerialize["meteringState"] = o.MeteringState
 	}
@@ -702,7 +665,6 @@ func (o *MarketplaceFulfillment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "fulfillmentState")
 		delete(additionalProperties, "lastRetryAt")
 		delete(additionalProperties, "marketplaceContractId")
-		delete(additionalProperties, "meteringEffectiveAt")
 		delete(additionalProperties, "meteringState")
 		delete(additionalProperties, "orgId")
 		delete(additionalProperties, "rehearsalHandoffToken")

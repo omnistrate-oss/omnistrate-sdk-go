@@ -4,11 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AccessRequest** | Pointer to [**CustomerJITAccessRequestAuditDetails**](CustomerJITAccessRequestAuditDetails.md) |  | [optional] 
 **AuthMethod** | Pointer to **string** | The authentication method used by the caller for the request that produced the event. One of PASSWORD or API_KEY. Empty for events not originated by an authenticated user (e.g. internal sweeper actions). | [optional] 
 **BillingProvider** | Pointer to **string** | The billing provider on the instance&#39;s subscription at the time of the event. Empty when no subscription is linked. | [optional] 
 **BillingProviderId** | Pointer to **string** | The resolved billing-provider customer ID of the instance owner at the time of the event. Honors the instance owner-payer override when set; otherwise falls back to the subscription&#39;s external payer ID. Empty when no billing identity has been assigned. | [optional] 
 **CloudProvider** | Pointer to **string** | The cloud provider name where the instance is deployed. Derived from the instance&#39;s region; may be empty if unavailable. | [optional] 
-**CloudProviderAccountId** | Pointer to **string** | The cloud provider account ID associated with the instance at the time of the event. Derived from the instance&#39;s subscription; may be empty if the instance has no subscription or the subscription has been hard-deleted. | [optional] 
+**CloudProviderAccountId** | Pointer to **string** | The real customer cloud account identifier, such as an AWS account number, GCP project ID, Azure subscription ID, OCI tenancy ID, or Nebius project ID. Internal account configuration IDs are never returned. | [optional] 
 **EnvironmentId** | Pointer to **string** | ID of a Service Environment | [optional] 
 **EnvironmentType** | Pointer to **string** | The type of service environment | [optional] 
 **EventSource** | Pointer to **string** | The event source | [optional] 
@@ -52,6 +53,31 @@ will change when the set of required properties is changed
 NewDescribeAuditEventResultWithDefaults instantiates a new DescribeAuditEventResult object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAccessRequest
+
+`func (o *DescribeAuditEventResult) GetAccessRequest() CustomerJITAccessRequestAuditDetails`
+
+GetAccessRequest returns the AccessRequest field if non-nil, zero value otherwise.
+
+### GetAccessRequestOk
+
+`func (o *DescribeAuditEventResult) GetAccessRequestOk() (*CustomerJITAccessRequestAuditDetails, bool)`
+
+GetAccessRequestOk returns a tuple with the AccessRequest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessRequest
+
+`func (o *DescribeAuditEventResult) SetAccessRequest(v CustomerJITAccessRequestAuditDetails)`
+
+SetAccessRequest sets AccessRequest field to given value.
+
+### HasAccessRequest
+
+`func (o *DescribeAuditEventResult) HasAccessRequest() bool`
+
+HasAccessRequest returns a boolean if a field has been set.
 
 ### GetAuthMethod
 

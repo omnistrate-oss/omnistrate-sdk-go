@@ -15,8 +15,9 @@ Name | Type | Description | Notes
 **FailureMessage** | Pointer to **string** | Sanitized operator-facing failure summary. | [optional] 
 **Id** | **string** |  | 
 **LastTransitionTime** | Pointer to **time.Time** |  | [optional] 
+**ManualCopyPlan** | Pointer to [**ManagedArtifactManualCopyPlan**](ManagedArtifactManualCopyPlan.md) |  | [optional] 
 **RegistryType** | Pointer to **string** | Registry destination kind. Known values are PRIVATE_ECR for provisioner-target syncs and PUBLIC_ECR for account-scoped public publications. Clients must tolerate additional values; the service validates supported request kinds. | [optional] 
-**Status** | **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED and SKIPPED. Clients must tolerate additional values; the service validates supported status filters. | 
+**Status** | **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters. | 
 **Target** | Pointer to [**ManagedArtifactTarget**](ManagedArtifactTarget.md) |  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** |  | [optional] 
 
@@ -288,6 +289,31 @@ SetLastTransitionTime sets LastTransitionTime field to given value.
 `func (o *ManagedArtifactSync) HasLastTransitionTime() bool`
 
 HasLastTransitionTime returns a boolean if a field has been set.
+
+### GetManualCopyPlan
+
+`func (o *ManagedArtifactSync) GetManualCopyPlan() ManagedArtifactManualCopyPlan`
+
+GetManualCopyPlan returns the ManualCopyPlan field if non-nil, zero value otherwise.
+
+### GetManualCopyPlanOk
+
+`func (o *ManagedArtifactSync) GetManualCopyPlanOk() (*ManagedArtifactManualCopyPlan, bool)`
+
+GetManualCopyPlanOk returns a tuple with the ManualCopyPlan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManualCopyPlan
+
+`func (o *ManagedArtifactSync) SetManualCopyPlan(v ManagedArtifactManualCopyPlan)`
+
+SetManualCopyPlan sets ManualCopyPlan field to given value.
+
+### HasManualCopyPlan
+
+`func (o *ManagedArtifactSync) HasManualCopyPlan() bool`
+
+HasManualCopyPlan returns a boolean if a field has been set.
 
 ### GetRegistryType
 

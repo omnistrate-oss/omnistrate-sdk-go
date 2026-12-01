@@ -233,6 +233,8 @@ Class | Method | HTTP request | Description
 *ManagedArtifactApiAPI* | [**ManagedArtifactApiDescribeManagedArtifactSync**](docs/ManagedArtifactApiAPI.md#managedartifactapidescribemanagedartifactsync) | **Get** /2022-09-01-00/managed-artifact/syncs/{id} | DescribeManagedArtifactSync managed-artifact-api
 *ManagedArtifactApiAPI* | [**ManagedArtifactApiListManagedArtifactReleases**](docs/ManagedArtifactApiAPI.md#managedartifactapilistmanagedartifactreleases) | **Get** /2022-09-01-00/managed-artifact/releases | ListManagedArtifactReleases managed-artifact-api
 *ManagedArtifactApiAPI* | [**ManagedArtifactApiListManagedArtifactSyncs**](docs/ManagedArtifactApiAPI.md#managedartifactapilistmanagedartifactsyncs) | **Get** /2022-09-01-00/managed-artifact/syncs | ListManagedArtifactSyncs managed-artifact-api
+*ManagedArtifactApiAPI* | [**ManagedArtifactApiReconcileManagedArtifactSync**](docs/ManagedArtifactApiAPI.md#managedartifactapireconcilemanagedartifactsync) | **Post** /2022-09-01-00/managed-artifact/syncs/{id}:reconcile | ReconcileManagedArtifactSync managed-artifact-api
+*ManagedArtifactApiAPI* | [**ManagedArtifactApiRefreshManagedArtifactSyncStatus**](docs/ManagedArtifactApiAPI.md#managedartifactapirefreshmanagedartifactsyncstatus) | **Post** /2022-09-01-00/managed-artifact/syncs/{id}:refresh-status | RefreshManagedArtifactSyncStatus managed-artifact-api
 *ManagedArtifactApiAPI* | [**ManagedArtifactApiUpdateManagedArtifactReleasePolicy**](docs/ManagedArtifactApiAPI.md#managedartifactapiupdatemanagedartifactreleasepolicy) | **Put** /2022-09-01-00/managed-artifact/release-policy/{environmentType}/{cloudProvider} | UpdateManagedArtifactReleasePolicy managed-artifact-api
 *ManagedReleaseApiAPI* | [**ManagedReleaseApiDescribeManagedReleaseRevision**](docs/ManagedReleaseApiAPI.md#managedreleaseapidescribemanagedreleaserevision) | **Get** /2022-09-01-00/internal/v1/managed-release-revisions/{bundleVersion} | DescribeManagedReleaseRevision managed-release-api
 *ManagedReleaseApiAPI* | [**ManagedReleaseApiDescribeManagedReleaseSync**](docs/ManagedReleaseApiAPI.md#managedreleaseapidescribemanagedreleasesync) | **Get** /2022-09-01-00/internal/v1/organizations/{organizationId}/provisioner-targets/{provisionerTargetId}/managed-release-syncs/{bundleRevisionId} | DescribeManagedReleaseSync managed-release-api
@@ -537,6 +539,10 @@ Class | Method | HTTP request | Description
  - [ContainerImageRegistryCredentials](docs/ContainerImageRegistryCredentials.md)
  - [ContainerImagesRegistry](docs/ContainerImagesRegistry.md)
  - [ContainerImagesRegistryCopyConfiguration](docs/ContainerImagesRegistryCopyConfiguration.md)
+ - [ControlPlaneAPIOperation](docs/ControlPlaneAPIOperation.md)
+ - [ControlPlaneAPIPlacement](docs/ControlPlaneAPIPlacement.md)
+ - [ControlPlaneAPITXTChallenge](docs/ControlPlaneAPITXTChallenge.md)
+ - [ControlPlaneAPITrafficDNS](docs/ControlPlaneAPITrafficDNS.md)
  - [CopyInstanceSnapshotRequest](docs/CopyInstanceSnapshotRequest.md)
  - [CopyInstanceSnapshotRequest2](docs/CopyInstanceSnapshotRequest2.md)
  - [CopyProductTierRequest](docs/CopyProductTierRequest.md)
@@ -595,6 +601,7 @@ Class | Method | HTTP request | Description
  - [CreateServiceFromComposeSpecRequest2](docs/CreateServiceFromComposeSpecRequest2.md)
  - [CreateServiceModelRequest](docs/CreateServiceModelRequest.md)
  - [CreateServiceModelRequest2](docs/CreateServiceModelRequest2.md)
+ - [CreateServiceProviderControlPlaneAPIRequest](docs/CreateServiceProviderControlPlaneAPIRequest.md)
  - [CreateServiceRequest](docs/CreateServiceRequest.md)
  - [CreateServiceRequest2](docs/CreateServiceRequest2.md)
  - [CreateServicesOrchestrationRequest](docs/CreateServicesOrchestrationRequest.md)
@@ -630,6 +637,7 @@ Class | Method | HTTP request | Description
  - [CustomerDeleteUserRequest](docs/CustomerDeleteUserRequest.md)
  - [CustomerInviteUserRequest](docs/CustomerInviteUserRequest.md)
  - [CustomerInviteUserRequest2](docs/CustomerInviteUserRequest2.md)
+ - [CustomerJITAccessRequestAuditDetails](docs/CustomerJITAccessRequestAuditDetails.md)
  - [CustomerListTierVersionSetsRequest](docs/CustomerListTierVersionSetsRequest.md)
  - [CustomerListTierVersionSetsResult](docs/CustomerListTierVersionSetsResult.md)
  - [CustomerLoginWithIdentityProviderRequest](docs/CustomerLoginWithIdentityProviderRequest.md)
@@ -669,6 +677,7 @@ Class | Method | HTTP request | Description
  - [DeleteServiceAPIRequest](docs/DeleteServiceAPIRequest.md)
  - [DeleteServiceEnvironmentRequest](docs/DeleteServiceEnvironmentRequest.md)
  - [DeleteServiceModelRequest](docs/DeleteServiceModelRequest.md)
+ - [DeleteServiceProviderControlPlaneAPIRequest](docs/DeleteServiceProviderControlPlaneAPIRequest.md)
  - [DeleteServiceRequest](docs/DeleteServiceRequest.md)
  - [DeleteServicesOrchestrationRequest](docs/DeleteServicesOrchestrationRequest.md)
  - [DeleteStorageConfigRequest](docs/DeleteStorageConfigRequest.md)
@@ -861,6 +870,7 @@ Class | Method | HTTP request | Description
  - [GetConsumptionStripeConfigRequest](docs/GetConsumptionStripeConfigRequest.md)
  - [GetConsumptionUsageRequest](docs/GetConsumptionUsageRequest.md)
  - [GetConsumptionUsageResult](docs/GetConsumptionUsageResult.md)
+ - [GetControlPlaneAPIOperationRequest](docs/GetControlPlaneAPIOperationRequest.md)
  - [GetCurrentConsumptionUsageRequest](docs/GetCurrentConsumptionUsageRequest.md)
  - [GetCurrentUsageRequest](docs/GetCurrentUsageRequest.md)
  - [GetCustomMetricsEndpointRequest](docs/GetCustomMetricsEndpointRequest.md)
@@ -873,6 +883,7 @@ Class | Method | HTTP request | Description
  - [GetServicePlanResult](docs/GetServicePlanResult.md)
  - [GetServiceProviderConfigurationForEnvironmentRequest](docs/GetServiceProviderConfigurationForEnvironmentRequest.md)
  - [GetServiceProviderConfigurationForEnvironmentResult](docs/GetServiceProviderConfigurationForEnvironmentResult.md)
+ - [GetServiceProviderControlPlaneAPIRequest](docs/GetServiceProviderControlPlaneAPIRequest.md)
  - [GetTenantBillingStatusRequest](docs/GetTenantBillingStatusRequest.md)
  - [GetTenantBillingStatusResult](docs/GetTenantBillingStatusResult.md)
  - [GetTierVersionSetSpecRequest](docs/GetTierVersionSetSpecRequest.md)
@@ -1053,6 +1064,8 @@ Class | Method | HTTP request | Description
  - [LoginWithIdentityProviderResult](docs/LoginWithIdentityProviderResult.md)
  - [LogoutRequest](docs/LogoutRequest.md)
  - [ManagedArtifactDestination](docs/ManagedArtifactDestination.md)
+ - [ManagedArtifactManualCopyArtifact](docs/ManagedArtifactManualCopyArtifact.md)
+ - [ManagedArtifactManualCopyPlan](docs/ManagedArtifactManualCopyPlan.md)
  - [ManagedArtifactRelease](docs/ManagedArtifactRelease.md)
  - [ManagedArtifactReleaseArtifact](docs/ManagedArtifactReleaseArtifact.md)
  - [ManagedArtifactReleasePolicy](docs/ManagedArtifactReleasePolicy.md)
@@ -1120,6 +1133,8 @@ Class | Method | HTTP request | Description
  - [PublishManagedReleaseRequest2](docs/PublishManagedReleaseRequest2.md)
  - [PublishManagedReleaseResult](docs/PublishManagedReleaseResult.md)
  - [RecentDeploymentFailureStatus](docs/RecentDeploymentFailureStatus.md)
+ - [ReconcileManagedArtifactSyncRequest](docs/ReconcileManagedArtifactSyncRequest.md)
+ - [RefreshManagedArtifactSyncStatusRequest](docs/RefreshManagedArtifactSyncStatusRequest.md)
  - [RefreshTokenRequest](docs/RefreshTokenRequest.md)
  - [RefreshTokenResult](docs/RefreshTokenResult.md)
  - [RegenerateTokenRequest](docs/RegenerateTokenRequest.md)
@@ -1210,6 +1225,7 @@ Class | Method | HTTP request | Description
  - [ServiceModelFeatureDetail](docs/ServiceModelFeatureDetail.md)
  - [ServiceOffering](docs/ServiceOffering.md)
  - [ServicePlan](docs/ServicePlan.md)
+ - [ServiceProviderControlPlaneAPI](docs/ServiceProviderControlPlaneAPI.md)
  - [ServiceProviderEnvironmentConfiguration](docs/ServiceProviderEnvironmentConfiguration.md)
  - [ServiceProviderEvent](docs/ServiceProviderEvent.md)
  - [ServiceProviderEventSummary](docs/ServiceProviderEventSummary.md)

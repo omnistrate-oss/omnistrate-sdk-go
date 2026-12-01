@@ -19,6 +19,8 @@ var _ MappedNullable = &UpdateResourceInstanceRequest2{}
 
 // UpdateResourceInstanceRequest2 struct for UpdateResourceInstanceRequest2
 type UpdateResourceInstanceRequest2 struct {
+	// CIDR ranges allowed to access public or private load balancers
+	AllowedIpRanges []string `json:"allowed_ip_ranges,omitempty"`
 	// The custom tag for the resource instance
 	CustomTags []CustomTag `json:"customTags,omitempty"`
 	// The network type
@@ -45,6 +47,29 @@ func NewUpdateResourceInstanceRequest2() *UpdateResourceInstanceRequest2 {
 func NewUpdateResourceInstanceRequest2WithDefaults() *UpdateResourceInstanceRequest2 {
 	this := UpdateResourceInstanceRequest2{}
 	return &this
+}
+
+// GetAllowedIpRanges returns the AllowedIpRanges field value if set, zero value otherwise.
+func (o *UpdateResourceInstanceRequest2) GetAllowedIpRanges() []string {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedIpRanges
+}
+
+// GetAllowedIpRangesOk returns a tuple with the AllowedIpRanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateResourceInstanceRequest2) GetAllowedIpRangesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedIpRanges) {
+		return nil, false
+	}
+	return o.AllowedIpRanges, true
+}
+
+// SetAllowedIpRanges gets a reference to the given []string and assigns it to the AllowedIpRanges field.
+func (o *UpdateResourceInstanceRequest2) SetAllowedIpRanges(v []string) {
+	o.AllowedIpRanges = v
 }
 
 // GetCustomTags returns the CustomTags field value if set, zero value otherwise.
@@ -127,6 +152,9 @@ func (o UpdateResourceInstanceRequest2) MarshalJSON() ([]byte, error) {
 
 func (o UpdateResourceInstanceRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedIpRanges) {
+		toSerialize["allowed_ip_ranges"] = o.AllowedIpRanges
+	}
 	if !IsNil(o.CustomTags) {
 		toSerialize["customTags"] = o.CustomTags
 	}
@@ -158,6 +186,7 @@ func (o *UpdateResourceInstanceRequest2) UnmarshalJSON(data []byte) (err error) 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowed_ip_ranges")
 		delete(additionalProperties, "customTags")
 		delete(additionalProperties, "network_type")
 		delete(additionalProperties, "requestParams")
