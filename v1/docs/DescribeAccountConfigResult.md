@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountOnboardingDetails** | Pointer to [**AccountOnboardingDetails**](AccountOnboardingDetails.md) |  | [optional] 
-**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation. | [optional] 
+**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only. | [optional] 
 **AppliedSettings** | Pointer to [**AccountConfigSettings**](AccountConfigSettings.md) |  | [optional] 
 **AwsAccountID** | Pointer to **string** | The AWS account ID | [optional] 
 **AwsBootstrapRoleARN** | Pointer to **string** | The security role ARN or service account ARN that grants access to operate the infra | [optional] 
@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **GcpProjectNumber** | Pointer to **string** | The GCP project number | [optional] 
 **GcpServiceAccountEmail** | Pointer to **string** | The GCP service account email | [optional] 
 **Id** | **string** | ID of an Account Config | 
+**IsDeploymentReady** | Pointer to **bool** | Whether the account configuration can currently be used for host cluster deployments | [optional] 
 **Name** | **string** | The name of the account | 
 **NebiusBindings** | Pointer to [**[]NebiusAccountBindingResult**](NebiusAccountBindingResult.md) | The safe per-region Nebius bindings configured under this tenant account configuration | [optional] 
 **NebiusTenantID** | Pointer to **string** | The Nebius tenant ID for the tenant-scoped Nebius account configuration | [optional] 
@@ -643,6 +644,31 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+
+### GetIsDeploymentReady
+
+`func (o *DescribeAccountConfigResult) GetIsDeploymentReady() bool`
+
+GetIsDeploymentReady returns the IsDeploymentReady field if non-nil, zero value otherwise.
+
+### GetIsDeploymentReadyOk
+
+`func (o *DescribeAccountConfigResult) GetIsDeploymentReadyOk() (*bool, bool)`
+
+GetIsDeploymentReadyOk returns a tuple with the IsDeploymentReady field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDeploymentReady
+
+`func (o *DescribeAccountConfigResult) SetIsDeploymentReady(v bool)`
+
+SetIsDeploymentReady sets IsDeploymentReady field to given value.
+
+### HasIsDeploymentReady
+
+`func (o *DescribeAccountConfigResult) HasIsDeploymentReady() bool`
+
+HasIsDeploymentReady returns a boolean if a field has been set.
 
 ### GetName
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &DescribeAccountConfigResult{}
 // DescribeAccountConfigResult Account configuration including the role required to access
 type DescribeAccountConfigResult struct {
 	AccountOnboardingDetails *AccountOnboardingDetails `json:"accountOnboardingDetails,omitempty"`
-	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	// The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only.
 	AccountRole *string `json:"accountRole,omitempty"`
 	AppliedSettings *AccountConfigSettings `json:"appliedSettings,omitempty"`
 	// The AWS account ID
@@ -66,6 +66,8 @@ type DescribeAccountConfigResult struct {
 	GcpServiceAccountEmail *string `json:"gcpServiceAccountEmail,omitempty"`
 	// ID of an Account Config
 	Id string `json:"id"`
+	// Whether the account configuration can currently be used for host cluster deployments
+	IsDeploymentReady *bool `json:"isDeploymentReady,omitempty"`
 	// The name of the account
 	Name string `json:"name"`
 	// The safe per-region Nebius bindings configured under this tenant account configuration
@@ -670,6 +672,29 @@ func (o *DescribeAccountConfigResult) SetId(v string) {
 	o.Id = v
 }
 
+// GetIsDeploymentReady returns the IsDeploymentReady field value if set, zero value otherwise.
+func (o *DescribeAccountConfigResult) GetIsDeploymentReady() bool {
+	if o == nil || IsNil(o.IsDeploymentReady) {
+		var ret bool
+		return ret
+	}
+	return *o.IsDeploymentReady
+}
+
+// GetIsDeploymentReadyOk returns a tuple with the IsDeploymentReady field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DescribeAccountConfigResult) GetIsDeploymentReadyOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsDeploymentReady) {
+		return nil, false
+	}
+	return o.IsDeploymentReady, true
+}
+
+// SetIsDeploymentReady gets a reference to the given bool and assigns it to the IsDeploymentReady field.
+func (o *DescribeAccountConfigResult) SetIsDeploymentReady(v bool) {
+	o.IsDeploymentReady = &v
+}
+
 // GetName returns the Name field value
 func (o *DescribeAccountConfigResult) GetName() string {
 	if o == nil {
@@ -1002,6 +1027,9 @@ func (o DescribeAccountConfigResult) ToMap() (map[string]interface{}, error) {
 		toSerialize["gcpServiceAccountEmail"] = o.GcpServiceAccountEmail
 	}
 	toSerialize["id"] = o.Id
+	if !IsNil(o.IsDeploymentReady) {
+		toSerialize["isDeploymentReady"] = o.IsDeploymentReady
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.NebiusBindings) {
 		toSerialize["nebiusBindings"] = o.NebiusBindings
@@ -1101,6 +1129,7 @@ func (o *DescribeAccountConfigResult) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "gcpProjectNumber")
 		delete(additionalProperties, "gcpServiceAccountEmail")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "isDeploymentReady")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "nebiusBindings")
 		delete(additionalProperties, "nebiusTenantID")

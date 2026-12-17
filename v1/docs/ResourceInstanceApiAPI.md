@@ -19,7 +19,6 @@ Method | HTTP request | Description
 [**ResourceInstanceApiRemoveCapacityFromResourceInstance**](ResourceInstanceApiAPI.md#ResourceInstanceApiRemoveCapacityFromResourceInstance) | **Post** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/{id}/remove-capacity | RemoveCapacityFromResourceInstance resource-instance-api
 [**ResourceInstanceApiRemoveCustomDNSFromResourceInstance**](ResourceInstanceApiAPI.md#ResourceInstanceApiRemoveCustomDNSFromResourceInstance) | **Delete** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/{id}/custom-dns | RemoveCustomDNSFromResourceInstance resource-instance-api
 [**ResourceInstanceApiResourceInstanceCustomWorkflow**](ResourceInstanceApiAPI.md#ResourceInstanceApiResourceInstanceCustomWorkflow) | **Post** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/{id}/custom-workflow/{workflowId}/execute | ResourceInstanceCustomWorkflow resource-instance-api
-[**ResourceInstanceApiResourceInstanceProvisionerSetupKit**](ResourceInstanceApiAPI.md#ResourceInstanceApiResourceInstanceProvisionerSetupKit) | **Get** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/setup-kit | ResourceInstanceProvisionerSetupKit resource-instance-api
 [**ResourceInstanceApiRestartResourceInstance**](ResourceInstanceApiAPI.md#ResourceInstanceApiRestartResourceInstance) | **Post** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/{id}/restart | RestartResourceInstance resource-instance-api
 [**ResourceInstanceApiRestoreResourceInstance**](ResourceInstanceApiAPI.md#ResourceInstanceApiRestoreResourceInstance) | **Post** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/{id}/restore | RestoreResourceInstance resource-instance-api
 [**ResourceInstanceApiRestoreResourceInstanceFromSnapshot**](ResourceInstanceApiAPI.md#ResourceInstanceApiRestoreResourceInstanceFromSnapshot) | **Post** /2022-09-01-00/resource-instance/{serviceProviderId}/{serviceKey}/{serviceAPIVersion}/{serviceEnvironmentKey}/{serviceModelKey}/{productTierKey}/{resourceKey}/snapshot/{snapshotId}/restore | RestoreResourceInstanceFromSnapshot resource-instance-api
@@ -1357,86 +1356,6 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json
 - **Accept**: application/json, application/vnd.goa.error
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ResourceInstanceApiResourceInstanceProvisionerSetupKit
-
-> ResourceInstanceApiResourceInstanceProvisionerSetupKit(ctx, serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey).SubscriptionId(subscriptionId).Execute()
-
-ResourceInstanceProvisionerSetupKit resource-instance-api
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/omnistrate-oss/omnistrate-sdk-go/v1"
-)
-
-func main() {
-	serviceProviderId := "omnistrate" // string | The service provider ID
-	serviceKey := "service-orchestration" // string | The service name
-	serviceAPIVersion := "v1" // string | The service API version
-	serviceEnvironmentKey := "dev" // string | The service environment name
-	serviceModelKey := "hosted" // string | The service model name
-	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ResourceInstanceApiAPI.ResourceInstanceApiResourceInstanceProvisionerSetupKit(context.Background(), serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey).SubscriptionId(subscriptionId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ResourceInstanceApiAPI.ResourceInstanceApiResourceInstanceProvisionerSetupKit``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**serviceProviderId** | **string** | The service provider ID | 
-**serviceKey** | **string** | The service name | 
-**serviceAPIVersion** | **string** | The service API version | 
-**serviceEnvironmentKey** | **string** | The service environment name | 
-**serviceModelKey** | **string** | The service model name | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiResourceInstanceApiResourceInstanceProvisionerSetupKitRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-
- **subscriptionId** | **string** | Subscription Id | 
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[api_key_header_Authorization](../README.md#api_key_header_Authorization)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/vnd.goa.error
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

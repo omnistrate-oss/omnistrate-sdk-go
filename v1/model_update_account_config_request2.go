@@ -19,7 +19,7 @@ var _ MappedNullable = &UpdateAccountConfigRequest2{}
 
 // UpdateAccountConfigRequest2 struct for UpdateAccountConfigRequest2
 type UpdateAccountConfigRequest2 struct {
-	// The updated workloads this account may host. Omission preserves the current value. BYOC/BYOA accounts accept DATA_PLANE only.
+	// The updated workloads this account may host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are accepted only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers accept DATA_PLANE only. Omission preserves the current value.
 	AccountRole *string `json:"accountRole,omitempty"`
 	// Full replacement set of custom tags for the account configuration
 	CustomTags []CustomTag `json:"customTags,omitempty"`

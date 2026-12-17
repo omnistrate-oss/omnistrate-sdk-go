@@ -17,7 +17,7 @@ import (
 // checks if the ManagedArtifactManualCopyPlan type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ManagedArtifactManualCopyPlan{}
 
-// ManagedArtifactManualCopyPlan Customer-executable copy plan for a private MANUAL sync. The persisted repository prefix is authoritative, including the legacy prefix used by older targets.
+// ManagedArtifactManualCopyPlan Customer-executable copy plan for a private MANUAL or FAILED sync. The persisted repository prefix is authoritative, including the legacy prefix used by older targets.
 type ManagedArtifactManualCopyPlan struct {
 	Artifacts []ManagedArtifactManualCopyArtifact `json:"artifacts,omitempty"`
 	DestinationRegion *string `json:"destinationRegion,omitempty"`
