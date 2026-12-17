@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AccountRole** | Pointer to **string** | The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only. | [optional] 
 **AwsAccountID** | Pointer to **string** | The AWS account ID | [optional] 
 **AwsBootstrapRoleARN** | Pointer to **string** | The security role ARN or service account ARN that grants access to operate the infra | [optional] 
 **AwsBootstrapShellCommand** | Pointer to **string** | The AWS bootstrap shell command | [optional] 
@@ -60,6 +61,31 @@ will change when the set of required properties is changed
 NewFleetDescribeAccountConfigResultWithDefaults instantiates a new FleetDescribeAccountConfigResult object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAccountRole
+
+`func (o *FleetDescribeAccountConfigResult) GetAccountRole() string`
+
+GetAccountRole returns the AccountRole field if non-nil, zero value otherwise.
+
+### GetAccountRoleOk
+
+`func (o *FleetDescribeAccountConfigResult) GetAccountRoleOk() (*string, bool)`
+
+GetAccountRoleOk returns a tuple with the AccountRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountRole
+
+`func (o *FleetDescribeAccountConfigResult) SetAccountRole(v string)`
+
+SetAccountRole sets AccountRole field to given value.
+
+### HasAccountRole
+
+`func (o *FleetDescribeAccountConfigResult) HasAccountRole() bool`
+
+HasAccountRole returns a boolean if a field has been set.
 
 ### GetAwsAccountID
 

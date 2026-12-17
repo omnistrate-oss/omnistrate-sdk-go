@@ -20,13 +20,15 @@ var _ MappedNullable = &UpdateManagedArtifactReleasePolicyRequest{}
 
 // UpdateManagedArtifactReleasePolicyRequest struct for UpdateManagedArtifactReleasePolicyRequest
 type UpdateManagedArtifactReleasePolicyRequest struct {
-	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY.
+	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases are selected once they are READY for the organization.
 	AutoUpgrade bool `json:"autoUpgrade"`
 	// Name of the Infra Provider
 	CloudProvider string `json:"cloudProvider"`
 	// The type of service environment
 	EnvironmentType string `json:"environmentType"`
-	// READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists.
+	// Make private managed artifact syncs for this template's provisioner targets MANUAL instead of platform-copied. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. Omission preserves the stored value, which defaults to false. Requires autoUpgrade false: a request whose resulting manualSync (requested, else stored) is true with autoUpgrade true is rejected as a bad request. With autoUpgrade false and no READY release to pin, manual sync leaves the selection unpinned instead of failing. Applies to syncs claimed or created after the update; existing MANUAL syncs stay MANUAL until reconciled.
+	ManualSync *bool `json:"manualSync,omitempty"`
+	// Release to pin the template to. Allowed only with autoUpgrade false; an update with autoUpgrade true must omit it. The release must be published and READY for the organization, otherwise the request fails with invalid_state. When omitted with autoUpgrade false, the stored pin is kept and must still be READY; with no stored pin, the newest READY release is pinned. If no release is READY to pin, the request fails with invalid_state, except with manualSync, which leaves the template unpinned. The response reports the pin as effectiveBundleVersion.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
@@ -128,6 +130,38 @@ func (o *UpdateManagedArtifactReleasePolicyRequest) SetEnvironmentType(v string)
 	o.EnvironmentType = v
 }
 
+// GetManualSync returns the ManualSync field value if set, zero value otherwise.
+func (o *UpdateManagedArtifactReleasePolicyRequest) GetManualSync() bool {
+	if o == nil || IsNil(o.ManualSync) {
+		var ret bool
+		return ret
+	}
+	return *o.ManualSync
+}
+
+// GetManualSyncOk returns a tuple with the ManualSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateManagedArtifactReleasePolicyRequest) GetManualSyncOk() (*bool, bool) {
+	if o == nil || IsNil(o.ManualSync) {
+		return nil, false
+	}
+	return o.ManualSync, true
+}
+
+// HasManualSync returns a boolean if a field has been set.
+func (o *UpdateManagedArtifactReleasePolicyRequest) HasManualSync() bool {
+	if o != nil && !IsNil(o.ManualSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetManualSync gets a reference to the given bool and assigns it to the ManualSync field.
+func (o *UpdateManagedArtifactReleasePolicyRequest) SetManualSync(v bool) {
+	o.ManualSync = &v
+}
+
 // GetPreferredBundleVersion returns the PreferredBundleVersion field value if set, zero value otherwise.
 func (o *UpdateManagedArtifactReleasePolicyRequest) GetPreferredBundleVersion() string {
 	if o == nil || IsNil(o.PreferredBundleVersion) {
@@ -197,6 +231,9 @@ func (o UpdateManagedArtifactReleasePolicyRequest) ToMap() (map[string]interface
 	toSerialize["autoUpgrade"] = o.AutoUpgrade
 	toSerialize["cloudProvider"] = o.CloudProvider
 	toSerialize["environmentType"] = o.EnvironmentType
+	if !IsNil(o.ManualSync) {
+		toSerialize["manualSync"] = o.ManualSync
+	}
 	if !IsNil(o.PreferredBundleVersion) {
 		toSerialize["preferredBundleVersion"] = o.PreferredBundleVersion
 	}
@@ -250,6 +287,7 @@ func (o *UpdateManagedArtifactReleasePolicyRequest) UnmarshalJSON(data []byte) (
 		delete(additionalProperties, "autoUpgrade")
 		delete(additionalProperties, "cloudProvider")
 		delete(additionalProperties, "environmentType")
+		delete(additionalProperties, "manualSync")
 		delete(additionalProperties, "preferredBundleVersion")
 		delete(additionalProperties, "token")
 		o.AdditionalProperties = additionalProperties

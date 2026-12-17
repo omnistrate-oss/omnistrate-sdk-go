@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **ScheduledDate** | Pointer to **string** | The future date when the upgrade is planned to be executed. Empty for immediate upgrade. | [optional] 
 **SourceVersion** | **string** | The source version of the upgrade path. | 
 **TargetVersion** | **string** | The target version of the upgrade path. | 
+**UpgradeFailurePolicy** | Pointer to **string** | What happens to an instance whose upgrade fails: ManualRollForward or AutoRollback. Omitted means ManualRollForward. | [optional] 
 **UpgradeFilters** | **map[string][]string** | The filter to use to choose the instances to upgrade. | 
 
 ## Methods
@@ -170,6 +171,31 @@ and a boolean to check if the value has been set.
 
 SetTargetVersion sets TargetVersion field to given value.
 
+
+### GetUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest2) GetUpgradeFailurePolicy() string`
+
+GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field if non-nil, zero value otherwise.
+
+### GetUpgradeFailurePolicyOk
+
+`func (o *CreateUpgradePathRequest2) GetUpgradeFailurePolicyOk() (*string, bool)`
+
+GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest2) SetUpgradeFailurePolicy(v string)`
+
+SetUpgradeFailurePolicy sets UpgradeFailurePolicy field to given value.
+
+### HasUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest2) HasUpgradeFailurePolicy() bool`
+
+HasUpgradeFailurePolicy returns a boolean if a field has been set.
 
 ### GetUpgradeFilters
 

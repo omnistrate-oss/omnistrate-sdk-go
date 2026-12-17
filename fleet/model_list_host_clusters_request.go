@@ -24,6 +24,8 @@ type ListHostClustersRequest struct {
 	AccountConfigId *string `json:"accountConfigId,omitempty"`
 	// Email of the customer to filter host clusters by (optional)
 	CustomerEmail *string `json:"customerEmail,omitempty"`
+	// Exclude amenities from the response. When true, the amenities and pendingAmenities lists are omitted for each host cluster; summary fields such as hasPendingChanges and isInSyncWithOrgTemplate are still returned. Use DescribeHostCluster to fetch amenities for a single host cluster. Defaults to false, which returns amenities.
+	ExcludeAmenities *bool `json:"excludeAmenities,omitempty"`
 	// Explicitly include provisioner clusters in the response. Provisioner clusters may also be included automatically based on organization feature access.
 	IncludeProvisionerClusters *bool `json:"includeProvisionerClusters,omitempty"`
 	// ID of a Region
@@ -115,6 +117,38 @@ func (o *ListHostClustersRequest) HasCustomerEmail() bool {
 // SetCustomerEmail gets a reference to the given string and assigns it to the CustomerEmail field.
 func (o *ListHostClustersRequest) SetCustomerEmail(v string) {
 	o.CustomerEmail = &v
+}
+
+// GetExcludeAmenities returns the ExcludeAmenities field value if set, zero value otherwise.
+func (o *ListHostClustersRequest) GetExcludeAmenities() bool {
+	if o == nil || IsNil(o.ExcludeAmenities) {
+		var ret bool
+		return ret
+	}
+	return *o.ExcludeAmenities
+}
+
+// GetExcludeAmenitiesOk returns a tuple with the ExcludeAmenities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListHostClustersRequest) GetExcludeAmenitiesOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExcludeAmenities) {
+		return nil, false
+	}
+	return o.ExcludeAmenities, true
+}
+
+// HasExcludeAmenities returns a boolean if a field has been set.
+func (o *ListHostClustersRequest) HasExcludeAmenities() bool {
+	if o != nil && !IsNil(o.ExcludeAmenities) {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludeAmenities gets a reference to the given bool and assigns it to the ExcludeAmenities field.
+func (o *ListHostClustersRequest) SetExcludeAmenities(v bool) {
+	o.ExcludeAmenities = &v
 }
 
 // GetIncludeProvisionerClusters returns the IncludeProvisionerClusters field value if set, zero value otherwise.
@@ -221,6 +255,9 @@ func (o ListHostClustersRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CustomerEmail) {
 		toSerialize["customerEmail"] = o.CustomerEmail
 	}
+	if !IsNil(o.ExcludeAmenities) {
+		toSerialize["excludeAmenities"] = o.ExcludeAmenities
+	}
 	if !IsNil(o.IncludeProvisionerClusters) {
 		toSerialize["includeProvisionerClusters"] = o.IncludeProvisionerClusters
 	}
@@ -273,6 +310,7 @@ func (o *ListHostClustersRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "accountConfigId")
 		delete(additionalProperties, "customerEmail")
+		delete(additionalProperties, "excludeAmenities")
 		delete(additionalProperties, "includeProvisionerClusters")
 		delete(additionalProperties, "regionId")
 		delete(additionalProperties, "token")

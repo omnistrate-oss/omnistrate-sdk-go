@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoUpgrade** | **bool** | Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY. | 
+**AutoUpgrade** | **bool** | Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases are selected once they are READY for the organization. | 
 **CloudProvider** | **string** | Name of the Infra Provider | 
 **EnvironmentType** | **string** | The type of service environment | 
-**PreferredBundleVersion** | Pointer to **string** | READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists. | [optional] 
+**ManualSync** | Pointer to **bool** | Make private managed artifact syncs for this template&#39;s provisioner targets MANUAL instead of platform-copied. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. Omission preserves the stored value, which defaults to false. Requires autoUpgrade false: a request whose resulting manualSync (requested, else stored) is true with autoUpgrade true is rejected as a bad request. With autoUpgrade false and no READY release to pin, manual sync leaves the selection unpinned instead of failing. Applies to syncs claimed or created after the update; existing MANUAL syncs stay MANUAL until reconciled. | [optional] 
+**PreferredBundleVersion** | Pointer to **string** | Release to pin the template to. Allowed only with autoUpgrade false; an update with autoUpgrade true must omit it. The release must be published and READY for the organization, otherwise the request fails with invalid_state. When omitted with autoUpgrade false, the stored pin is kept and must still be READY; with no stored pin, the newest READY release is pinned. If no release is READY to pin, the request fails with invalid_state, except with manualSync, which leaves the template unpinned. The response reports the pin as effectiveBundleVersion. | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
 
 ## Methods
@@ -88,6 +89,31 @@ and a boolean to check if the value has been set.
 
 SetEnvironmentType sets EnvironmentType field to given value.
 
+
+### GetManualSync
+
+`func (o *UpdateManagedArtifactReleasePolicyRequest) GetManualSync() bool`
+
+GetManualSync returns the ManualSync field if non-nil, zero value otherwise.
+
+### GetManualSyncOk
+
+`func (o *UpdateManagedArtifactReleasePolicyRequest) GetManualSyncOk() (*bool, bool)`
+
+GetManualSyncOk returns a tuple with the ManualSync field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManualSync
+
+`func (o *UpdateManagedArtifactReleasePolicyRequest) SetManualSync(v bool)`
+
+SetManualSync sets ManualSync field to given value.
+
+### HasManualSync
+
+`func (o *UpdateManagedArtifactReleasePolicyRequest) HasManualSync() bool`
+
+HasManualSync returns a boolean if a field has been set.
 
 ### GetPreferredBundleVersion
 

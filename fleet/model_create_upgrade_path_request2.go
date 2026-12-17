@@ -32,6 +32,8 @@ type CreateUpgradePathRequest2 struct {
 	SourceVersion string `json:"sourceVersion"`
 	// The target version of the upgrade path.
 	TargetVersion string `json:"targetVersion"`
+	// What happens to an instance whose upgrade fails: ManualRollForward or AutoRollback. Omitted means ManualRollForward.
+	UpgradeFailurePolicy *string `json:"upgradeFailurePolicy,omitempty"`
 	// The filter to use to choose the instances to upgrade.
 	UpgradeFilters map[string][]string `json:"upgradeFilters"`
 	AdditionalProperties map[string]interface{}
@@ -235,6 +237,38 @@ func (o *CreateUpgradePathRequest2) SetTargetVersion(v string) {
 	o.TargetVersion = v
 }
 
+// GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field value if set, zero value otherwise.
+func (o *CreateUpgradePathRequest2) GetUpgradeFailurePolicy() string {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		var ret string
+		return ret
+	}
+	return *o.UpgradeFailurePolicy
+}
+
+// GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateUpgradePathRequest2) GetUpgradeFailurePolicyOk() (*string, bool) {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		return nil, false
+	}
+	return o.UpgradeFailurePolicy, true
+}
+
+// HasUpgradeFailurePolicy returns a boolean if a field has been set.
+func (o *CreateUpgradePathRequest2) HasUpgradeFailurePolicy() bool {
+	if o != nil && !IsNil(o.UpgradeFailurePolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpgradeFailurePolicy gets a reference to the given string and assigns it to the UpgradeFailurePolicy field.
+func (o *CreateUpgradePathRequest2) SetUpgradeFailurePolicy(v string) {
+	o.UpgradeFailurePolicy = &v
+}
+
 // GetUpgradeFilters returns the UpgradeFilters field value
 func (o *CreateUpgradePathRequest2) GetUpgradeFilters() map[string][]string {
 	if o == nil {
@@ -283,6 +317,9 @@ func (o CreateUpgradePathRequest2) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["sourceVersion"] = o.SourceVersion
 	toSerialize["targetVersion"] = o.TargetVersion
+	if !IsNil(o.UpgradeFailurePolicy) {
+		toSerialize["upgradeFailurePolicy"] = o.UpgradeFailurePolicy
+	}
 	toSerialize["upgradeFilters"] = o.UpgradeFilters
 
 	for key, value := range o.AdditionalProperties {
@@ -335,6 +372,7 @@ func (o *CreateUpgradePathRequest2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "scheduledDate")
 		delete(additionalProperties, "sourceVersion")
 		delete(additionalProperties, "targetVersion")
+		delete(additionalProperties, "upgradeFailurePolicy")
 		delete(additionalProperties, "upgradeFilters")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -20,7 +20,7 @@ var _ MappedNullable = &RefreshManagedArtifactSyncStatusRequest{}
 
 // RefreshManagedArtifactSyncStatusRequest struct for RefreshManagedArtifactSyncStatusRequest
 type RefreshManagedArtifactSyncStatusRequest struct {
-	// Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+	// Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
 	Id string `json:"id" validate:"regexp=^spabs-[a-zA-Z0-9-]+$"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`

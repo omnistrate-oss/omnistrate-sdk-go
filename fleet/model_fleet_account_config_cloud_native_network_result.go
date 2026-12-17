@@ -45,7 +45,7 @@ type FleetAccountConfigCloudNativeNetworkResult struct {
 	PrivateSubnets []SubnetDetail `json:"privateSubnets,omitempty"`
 	// Public subnets in this cloud native network
 	PublicSubnets []SubnetDetail `json:"publicSubnets,omitempty"`
-	// The cloud region where the network resides
+	// The deployment region represented by this registration. For GCP, a global VPC can have one registration per region, each containing that region's subnetworks and host clusters.
 	Region string `json:"region"`
 	// The validation status of a cloud native network registered under an account configuration
 	Status string `json:"status"`

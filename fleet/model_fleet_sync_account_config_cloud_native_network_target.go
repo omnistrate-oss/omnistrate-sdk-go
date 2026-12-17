@@ -18,13 +18,13 @@ import (
 // checks if the FleetSyncAccountConfigCloudNativeNetworkTarget type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FleetSyncAccountConfigCloudNativeNetworkTarget{}
 
-// FleetSyncAccountConfigCloudNativeNetworkTarget A targeted (region, cloudNativeNetworkId) pair that narrows a sync to specific networks.
+// FleetSyncAccountConfigCloudNativeNetworkTarget A targeted (region, cloudNativeNetworkId) pair that narrows a sync to a regional view of specific networks. The same global GCP VPC name can be targeted in multiple regions.
 type FleetSyncAccountConfigCloudNativeNetworkTarget struct {
 	// Optional provider-native network ID. When omitted, every supported network in the region is enumerated.
 	CloudNativeNetworkId *string `json:"cloudNativeNetworkId,omitempty"`
 	// Whether to load list of host clusters within the cloud provider network.
 	IncludeHostClusters *bool `json:"includeHostClusters,omitempty"`
-	// The cloud region where the network resides
+	// The deployment region whose subnetworks and host clusters should be discovered
 	Region string `json:"region"`
 	AdditionalProperties map[string]interface{}
 }

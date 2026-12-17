@@ -2718,6 +2718,7 @@ type ApiHostclusterApiListHostClustersRequest struct {
 	regionId *string
 	includeProvisionerClusters *bool
 	customerEmail *string
+	excludeAmenities *bool
 }
 
 // The account config ID of the host cluster
@@ -2741,6 +2742,12 @@ func (r ApiHostclusterApiListHostClustersRequest) IncludeProvisionerClusters(inc
 // The email of the customer to filter host clusters by
 func (r ApiHostclusterApiListHostClustersRequest) CustomerEmail(customerEmail string) ApiHostclusterApiListHostClustersRequest {
 	r.customerEmail = &customerEmail
+	return r
+}
+
+// Whether to exclude amenities from the response; defaults to false
+func (r ApiHostclusterApiListHostClustersRequest) ExcludeAmenities(excludeAmenities bool) ApiHostclusterApiListHostClustersRequest {
+	r.excludeAmenities = &excludeAmenities
 	return r
 }
 
@@ -2793,6 +2800,9 @@ func (a *HostclusterApiAPIService) HostclusterApiListHostClustersExecute(r ApiHo
 	}
 	if r.customerEmail != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "customerEmail", r.customerEmail, "form", "")
+	}
+	if r.excludeAmenities != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "excludeAmenities", r.excludeAmenities, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

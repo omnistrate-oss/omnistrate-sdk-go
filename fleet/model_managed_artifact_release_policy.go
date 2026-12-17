@@ -18,18 +18,22 @@ import (
 // checks if the ManagedArtifactReleasePolicy type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ManagedArtifactReleasePolicy{}
 
-// ManagedArtifactReleasePolicy Managed artifact release policy for one environment and cloud provider in the authenticated organization's Base Amenities template. A release is READY for the organization when at least one of the organization's private managed artifact syncs for that release is READY; readiness is not evaluated per provisioner target or region.
+// ManagedArtifactReleasePolicy Managed artifact release policy for one environment and cloud provider in the authenticated organization's Base Amenities template. effectiveBundleVersion is the release host clusters restart onto: the pinned release when one is pinned; otherwise the newest release READY for the organization; while no release is READY, the newest published release, pulled from Omnistrate's public managed artifact repositories, with usesPublicArtifacts true. A release is READY for the organization when every provisioner target of the organization that receives managed artifact syncs, other than PENDING targets, has a READY private sync for that release; with no such target, no release is READY. Each host cluster checks only its own provisioner target, so while syncs are in progress an unpinned host cluster can already use a newer release READY on its target, and a pinned host cluster waits until its own sync for the pin is READY. preferredBundleVersion is deprecated: it repeats the pin and, when set, equals effectiveBundleVersion.
 type ManagedArtifactReleasePolicy struct {
-	// Whether the template automatically follows the newest READY managed artifact release. Newly published releases are not effective until their private sync is READY. The effective default is true when no policy has been stored.
+	// Whether the template automatically follows the newest managed artifact release READY for the organization. While no release is READY, the template uses the newest published release from public managed artifacts. Defaults to true when no policy has been stored.
 	AutoUpgrade bool `json:"autoUpgrade"`
 	// Name of the Infra Provider
 	CloudProvider string `json:"cloudProvider"`
-	// READY release currently selected by the template. It is omitted when no READY release is available.
+	// Release host clusters restart onto; show this as the template's release. Read-only: set a pin with preferredBundleVersion in the update request. With a pin, it is the pinned release, whether or not that release is still READY for the organization. Without a pin, with autoUpgrade or with manualSync, it is the newest release READY for the organization and moves to newer releases as they become READY; while no release is READY, it is the newest published release, pulled from Omnistrate's public managed artifact repositories, and usesPublicArtifacts is true. Omitted only when no release has been published.
 	EffectiveBundleVersion *string `json:"effectiveBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	// The type of service environment
 	EnvironmentType string `json:"environmentType"`
-	// READY release pinned while auto-upgrade is disabled. Omitted while auto-upgrade is enabled, and also omitted while the stored preference is not READY for the organization.
+	// Whether private managed artifact syncs for this template's provisioner targets are MANUAL: the platform does not copy artifacts and the customer populates the destination from the manual copy plan. This is the only setting that makes a sync MANUAL. When false, a sync whose target account disables automatic private artifact publication, or whose copy is denied access, is FAILED. manualSync and autoUpgrade are never both true. With manualSync and no pinned release, the template behaves like any unpinned template: until a release is READY, effectiveBundleVersion is the newest published release, pulled from public managed artifacts, and usesPublicArtifacts is true; after that it is the newest release READY for the organization. A MANUAL sync becomes READY only once the customer copies and verifies it. Defaults to false.
+	ManualSync bool `json:"manualSync"`
+	// Deprecated: use effectiveBundleVersion, which reports the pinned release of a pinned template. Set only while a release is pinned, and then equal to effectiveBundleVersion; omitted while the template is unpinned. Pins are still set and cleared with preferredBundleVersion and autoUpgrade in the update request.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
+	// True when the template pins no release and no managed artifact release is READY for the organization, so host clusters pull effectiveBundleVersion, the newest published release, from Omnistrate's public managed artifact repositories until a release becomes READY. With manualSync, a release becomes READY once the customer copies and verifies it. False while a release is pinned.
+	UsesPublicArtifacts bool `json:"usesPublicArtifacts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,11 +43,13 @@ type _ManagedArtifactReleasePolicy ManagedArtifactReleasePolicy
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedArtifactReleasePolicy(autoUpgrade bool, cloudProvider string, environmentType string) *ManagedArtifactReleasePolicy {
+func NewManagedArtifactReleasePolicy(autoUpgrade bool, cloudProvider string, environmentType string, manualSync bool, usesPublicArtifacts bool) *ManagedArtifactReleasePolicy {
 	this := ManagedArtifactReleasePolicy{}
 	this.AutoUpgrade = autoUpgrade
 	this.CloudProvider = cloudProvider
 	this.EnvironmentType = environmentType
+	this.ManualSync = manualSync
+	this.UsesPublicArtifacts = usesPublicArtifacts
 	return &this
 }
 
@@ -159,6 +165,30 @@ func (o *ManagedArtifactReleasePolicy) SetEnvironmentType(v string) {
 	o.EnvironmentType = v
 }
 
+// GetManualSync returns the ManualSync field value
+func (o *ManagedArtifactReleasePolicy) GetManualSync() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ManualSync
+}
+
+// GetManualSyncOk returns a tuple with the ManualSync field value
+// and a boolean to check if the value has been set.
+func (o *ManagedArtifactReleasePolicy) GetManualSyncOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ManualSync, true
+}
+
+// SetManualSync sets field value
+func (o *ManagedArtifactReleasePolicy) SetManualSync(v bool) {
+	o.ManualSync = v
+}
+
 // GetPreferredBundleVersion returns the PreferredBundleVersion field value if set, zero value otherwise.
 func (o *ManagedArtifactReleasePolicy) GetPreferredBundleVersion() string {
 	if o == nil || IsNil(o.PreferredBundleVersion) {
@@ -191,6 +221,30 @@ func (o *ManagedArtifactReleasePolicy) SetPreferredBundleVersion(v string) {
 	o.PreferredBundleVersion = &v
 }
 
+// GetUsesPublicArtifacts returns the UsesPublicArtifacts field value
+func (o *ManagedArtifactReleasePolicy) GetUsesPublicArtifacts() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.UsesPublicArtifacts
+}
+
+// GetUsesPublicArtifactsOk returns a tuple with the UsesPublicArtifacts field value
+// and a boolean to check if the value has been set.
+func (o *ManagedArtifactReleasePolicy) GetUsesPublicArtifactsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UsesPublicArtifacts, true
+}
+
+// SetUsesPublicArtifacts sets field value
+func (o *ManagedArtifactReleasePolicy) SetUsesPublicArtifacts(v bool) {
+	o.UsesPublicArtifacts = v
+}
+
 func (o ManagedArtifactReleasePolicy) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -207,9 +261,11 @@ func (o ManagedArtifactReleasePolicy) ToMap() (map[string]interface{}, error) {
 		toSerialize["effectiveBundleVersion"] = o.EffectiveBundleVersion
 	}
 	toSerialize["environmentType"] = o.EnvironmentType
+	toSerialize["manualSync"] = o.ManualSync
 	if !IsNil(o.PreferredBundleVersion) {
 		toSerialize["preferredBundleVersion"] = o.PreferredBundleVersion
 	}
+	toSerialize["usesPublicArtifacts"] = o.UsesPublicArtifacts
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -226,6 +282,8 @@ func (o *ManagedArtifactReleasePolicy) UnmarshalJSON(data []byte) (err error) {
 		"autoUpgrade",
 		"cloudProvider",
 		"environmentType",
+		"manualSync",
+		"usesPublicArtifacts",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -259,7 +317,9 @@ func (o *ManagedArtifactReleasePolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cloudProvider")
 		delete(additionalProperties, "effectiveBundleVersion")
 		delete(additionalProperties, "environmentType")
+		delete(additionalProperties, "manualSync")
 		delete(additionalProperties, "preferredBundleVersion")
+		delete(additionalProperties, "usesPublicArtifacts")
 		o.AdditionalProperties = additionalProperties
 	}
 
