@@ -333,7 +333,7 @@ func main() {
 	pageSize := int64(10) // int64 |  (optional)
 	serviceID := "s-123456" // string | The service ID to list events for (optional)
 	environmentType := "PROD|PRIVATE|CANARY|STAGING|QA|DEV|GLOBAL" // string |  (optional)
-	eventSourceTypes := []string{"Possimus architecto."} // []string | The event types to filter by (optional)
+	eventSourceTypes := []string{"Quae asperiores beatae numquam."} // []string | The event types to filter by (optional)
 	instanceID := "instance-12345678" // string | The instance ID to list events for (optional)
 	clusterName := "Est est." // string | The customer-visible Kubernetes cluster name (optional)
 	userID := "Voluptatibus error minima accusantium aut." // string | The service-provider user ID that performed the event (optional)

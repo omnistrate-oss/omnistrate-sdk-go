@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccountRole** | Pointer to **string** | The updated workloads this account may host. Omission preserves the current value. BYOC/BYOA accounts accept DATA_PLANE only. | [optional] 
+**AccountRole** | Pointer to **string** | The updated workloads this account may host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are accepted only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers accept DATA_PLANE only. Omission preserves the current value. | [optional] 
 **CustomTags** | Pointer to [**[]CustomTag**](CustomTag.md) | Full replacement set of custom tags for the account configuration | [optional] 
 **Description** | Pointer to **string** | The updated description for the account | [optional] 
 **Name** | Pointer to **string** | The updated name of the account | [optional] 

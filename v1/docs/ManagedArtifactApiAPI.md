@@ -407,7 +407,7 @@ import (
 )
 
 func main() {
-	id := "spabs-l" // string | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+	id := "spabs-l" // string | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings, and the target's Base Amenities template must not request manualSync. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -427,7 +427,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target&#39;s applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure. | 
+**id** | **string** | Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target&#39;s applied account settings, and the target&#39;s Base Amenities template must not request manualSync. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure. | 
 
 ### Other Parameters
 
@@ -477,7 +477,7 @@ import (
 )
 
 func main() {
-	id := "spabs-9" // string | Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+	id := "spabs-9" // string | Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -497,7 +497,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy. | 
+**id** | **string** | Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy. | 
 
 ### Other Parameters
 

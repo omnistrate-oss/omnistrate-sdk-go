@@ -19,6 +19,8 @@ var _ MappedNullable = &InputParameterScope{}
 
 // InputParameterScope Scope of the input parameter
 type InputParameterScope struct {
+	// Restricts the input parameter to the listed API surfaces. The only supported value is fleet, which hides the parameter from the consumption API. Omission means available on all APIs.
+	Apis []string `json:"apis,omitempty"`
 	// List of cloud providers where the input parameter is applicable
 	CloudProviders []string `json:"cloudProviders,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -41,6 +43,29 @@ func NewInputParameterScope() *InputParameterScope {
 func NewInputParameterScopeWithDefaults() *InputParameterScope {
 	this := InputParameterScope{}
 	return &this
+}
+
+// GetApis returns the Apis field value if set, zero value otherwise.
+func (o *InputParameterScope) GetApis() []string {
+	if o == nil || IsNil(o.Apis) {
+		var ret []string
+		return ret
+	}
+	return o.Apis
+}
+
+// GetApisOk returns a tuple with the Apis field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InputParameterScope) GetApisOk() ([]string, bool) {
+	if o == nil || IsNil(o.Apis) {
+		return nil, false
+	}
+	return o.Apis, true
+}
+
+// SetApis gets a reference to the given []string and assigns it to the Apis field.
+func (o *InputParameterScope) SetApis(v []string) {
+	o.Apis = v
 }
 
 // GetCloudProviders returns the CloudProviders field value if set, zero value otherwise.
@@ -76,6 +101,9 @@ func (o InputParameterScope) MarshalJSON() ([]byte, error) {
 
 func (o InputParameterScope) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Apis) {
+		toSerialize["apis"] = o.Apis
+	}
 	if !IsNil(o.CloudProviders) {
 		toSerialize["cloudProviders"] = o.CloudProviders
 	}
@@ -101,6 +129,7 @@ func (o *InputParameterScope) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "apis")
 		delete(additionalProperties, "cloudProviders")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateAccountConfigRequest2{}
 
 // CreateAccountConfigRequest2 struct for CreateAccountConfigRequest2
 type CreateAccountConfigRequest2 struct {
-	// The workloads this account may host. BYOC/BYOA accounts accept DATA_PLANE only. For other accounts, omission defaults to CONTROL_PLANE_AND_DATA_PLANE.
+	// The workloads this account may host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are accepted only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers accept DATA_PLANE only. Omission uses the applicable default for the account type and cloud provider.
 	AccountRole *string `json:"accountRole,omitempty"`
 	// The AWS access key
 	AwsAccessKey *string `json:"awsAccessKey,omitempty"`

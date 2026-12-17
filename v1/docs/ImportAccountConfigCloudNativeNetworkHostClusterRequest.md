@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudNativeNetworkId** | **string** | The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import | 
+**CloudNativeNetworkId** | **string** | The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import | 
 **HostClusterName** | **string** | The cloud provider host cluster name to import from this cloud native network | 
 **Id** | **string** | ID of an Account Config | 
 **Region** | **string** | The deployment region where the host cluster resides | 

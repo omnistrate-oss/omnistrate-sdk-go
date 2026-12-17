@@ -23,10 +23,12 @@ type ControlPlaneAPIOperation struct {
 	CompletedAt *time.Time `json:"completedAt,omitempty"`
 	ControlPlaneApiId *string `json:"controlPlaneApiId,omitempty"`
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
-	// Sanitized actionable error message; excludes credentials and secret contents.
-	ErrorMessage *string `json:"errorMessage,omitempty"`
 	Id *string `json:"id,omitempty"`
-	// Current operation step or final result. There is no separate phase field. Unknown future values must be preserved and must not be interpreted as success.
+	// Sanitized message about the operation; excludes credentials and secret contents. messageLevel says whether it is information or an error.
+	Message *string `json:"message,omitempty"`
+	// INFO: what a running operation is waiting for; nothing needs fixing yet. WARNING: something may need the provider's attention, but the operation keeps waiting. ERROR: something the provider must fix, or why the operation failed. Unknown future values must be preserved.
+	MessageLevel *string `json:"messageLevel,omitempty"`
+	// Current operation step or final result. There is no separate phase field. COMPLETED and FAILED are final; a cancelled operation, such as a CREATE superseded by DELETE, reports FAILED with an ERROR message. RUNNING is reported before the first step is recorded. CREATE steps, in order: WAITING_FOR_OWNERSHIP, WAITING_FOR_PLACEMENT (WAITING_FOR_ACCOUNT while the provider has no AWS account that can host a control plane cluster), WAITING_FOR_HOST, DEPLOYING_RUNTIME, WAITING_FOR_DNS, WAITING_FOR_CERTIFICATE, ENDPOINT_READY. DELETE steps, in order: DELETING_RUNTIME, REVOKING_PROVIDER_KEY. UPGRADE reports the step of the underlying host-cluster workflow. Unknown future values must be preserved and must not be interpreted as success.
 	Status *string `json:"status,omitempty"`
 	// The managed operation type. CREATE tracks explicitly requested deployment with its custom domain, DELETE removes the complete control plane API, and UPGRADE tracks a Bootstrap-managed runtime upgrade. Known types include CREATE, DELETE and UPGRADE.
 	Type *string `json:"type,omitempty"`
@@ -123,29 +125,6 @@ func (o *ControlPlaneAPIOperation) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
-// GetErrorMessage returns the ErrorMessage field value if set, zero value otherwise.
-func (o *ControlPlaneAPIOperation) GetErrorMessage() string {
-	if o == nil || IsNil(o.ErrorMessage) {
-		var ret string
-		return ret
-	}
-	return *o.ErrorMessage
-}
-
-// GetErrorMessageOk returns a tuple with the ErrorMessage field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ControlPlaneAPIOperation) GetErrorMessageOk() (*string, bool) {
-	if o == nil || IsNil(o.ErrorMessage) {
-		return nil, false
-	}
-	return o.ErrorMessage, true
-}
-
-// SetErrorMessage gets a reference to the given string and assigns it to the ErrorMessage field.
-func (o *ControlPlaneAPIOperation) SetErrorMessage(v string) {
-	o.ErrorMessage = &v
-}
-
 // GetId returns the Id field value if set, zero value otherwise.
 func (o *ControlPlaneAPIOperation) GetId() string {
 	if o == nil || IsNil(o.Id) {
@@ -167,6 +146,52 @@ func (o *ControlPlaneAPIOperation) GetIdOk() (*string, bool) {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *ControlPlaneAPIOperation) SetId(v string) {
 	o.Id = &v
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise.
+func (o *ControlPlaneAPIOperation) GetMessage() string {
+	if o == nil || IsNil(o.Message) {
+		var ret string
+		return ret
+	}
+	return *o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControlPlaneAPIOperation) GetMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.Message) {
+		return nil, false
+	}
+	return o.Message, true
+}
+
+// SetMessage gets a reference to the given string and assigns it to the Message field.
+func (o *ControlPlaneAPIOperation) SetMessage(v string) {
+	o.Message = &v
+}
+
+// GetMessageLevel returns the MessageLevel field value if set, zero value otherwise.
+func (o *ControlPlaneAPIOperation) GetMessageLevel() string {
+	if o == nil || IsNil(o.MessageLevel) {
+		var ret string
+		return ret
+	}
+	return *o.MessageLevel
+}
+
+// GetMessageLevelOk returns a tuple with the MessageLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControlPlaneAPIOperation) GetMessageLevelOk() (*string, bool) {
+	if o == nil || IsNil(o.MessageLevel) {
+		return nil, false
+	}
+	return o.MessageLevel, true
+}
+
+// SetMessageLevel gets a reference to the given string and assigns it to the MessageLevel field.
+func (o *ControlPlaneAPIOperation) SetMessageLevel(v string) {
+	o.MessageLevel = &v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -280,11 +305,14 @@ func (o ControlPlaneAPIOperation) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
-	if !IsNil(o.ErrorMessage) {
-		toSerialize["errorMessage"] = o.ErrorMessage
-	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Message) {
+		toSerialize["message"] = o.Message
+	}
+	if !IsNil(o.MessageLevel) {
+		toSerialize["messageLevel"] = o.MessageLevel
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
@@ -323,8 +351,9 @@ func (o *ControlPlaneAPIOperation) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "completedAt")
 		delete(additionalProperties, "controlPlaneApiId")
 		delete(additionalProperties, "createdAt")
-		delete(additionalProperties, "errorMessage")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "messageLevel")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "updatedAt")

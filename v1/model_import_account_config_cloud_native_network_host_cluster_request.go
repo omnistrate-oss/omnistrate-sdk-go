@@ -20,7 +20,7 @@ var _ MappedNullable = &ImportAccountConfigCloudNativeNetworkHostClusterRequest{
 
 // ImportAccountConfigCloudNativeNetworkHostClusterRequest struct for ImportAccountConfigCloudNativeNetworkHostClusterRequest
 type ImportAccountConfigCloudNativeNetworkHostClusterRequest struct {
-	// The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import
+	// The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import
 	CloudNativeNetworkId string `json:"cloudNativeNetworkId"`
 	// The cloud provider host cluster name to import from this cloud native network
 	HostClusterName string `json:"hostClusterName"`

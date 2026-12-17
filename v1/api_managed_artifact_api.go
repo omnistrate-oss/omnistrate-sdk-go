@@ -41,7 +41,7 @@ type ManagedArtifactApiAPI interface {
 	/*
 	ManagedArtifactApiDescribeManagedArtifactReleasePolicy DescribeManagedArtifactReleasePolicy managed-artifact-api
 
-	Return the managed artifact release policy for one Base Amenities environment and cloud provider. Automatic policy rendering selects the newest release that is READY for the organization. A stored preference is returned only while it is READY for the organization; otherwise preferredBundleVersion and effectiveBundleVersion are omitted. The authenticated organization is the authorization boundary.
+	Return the managed artifact release policy for one Base Amenities environment and cloud provider. effectiveBundleVersion is the release host clusters restart onto: the pinned release when one is pinned; otherwise the newest release READY for the organization; while no release is READY, the newest published release, with usesPublicArtifacts true because it is pulled from public managed artifacts. preferredBundleVersion is deprecated and repeats the pin. The authenticated organization is the authorization boundary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param environmentType
@@ -103,7 +103,7 @@ type ManagedArtifactApiAPI interface {
 	Explicitly start one platform-managed copy and verification for a private managed artifact sync and its exact bundle version. The sync's provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings; otherwise, or when the sync changes state concurrently, the request fails with invalid_state. The request returns as soon as the attempt starts; poll DescribeManagedArtifactSync for the outcome. MANUAL, FAILED, and SKIPPED syncs are returned IN_PROGRESS; if the attempt fails, they return to their previous status with their previous artifact results and error. READY syncs are republished in the background and remain READY throughout: success refreshes their artifact results, failure leaves the record unchanged, and a repeated request while a republish is running joins that republish instead of starting another. Only the selected sync is affected; this operation never starts or retries other syncs or versions.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+	@param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings, and the target's Base Amenities template must not request manualSync. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
 	@return ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
 	*/
 	ManagedArtifactApiReconcileManagedArtifactSync(ctx context.Context, id string) ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
@@ -115,10 +115,10 @@ type ManagedArtifactApiAPI interface {
 	/*
 	ManagedArtifactApiRefreshManagedArtifactSyncStatus RefreshManagedArtifactSyncStatus managed-artifact-api
 
-	Refresh the persisted status of one private MANUAL managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY, while an incomplete destination remains MANUAL with per-artifact results.
+	Refresh the persisted status of one private MANUAL or FAILED managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY. An incomplete destination keeps the sync's status with updated per-artifact results; a FAILED sync also keeps its recorded failure.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+	@param id Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
 	@return ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
 	*/
 	ManagedArtifactApiRefreshManagedArtifactSyncStatus(ctx context.Context, id string) ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
@@ -130,7 +130,7 @@ type ManagedArtifactApiAPI interface {
 	/*
 	ManagedArtifactApiUpdateManagedArtifactReleasePolicy UpdateManagedArtifactReleasePolicy managed-artifact-api
 
-	Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning at least one of the organization's private syncs for that release is READY; otherwise the request fails with invalid_state. Enabling auto-upgrade clears the stored preference; newly published releases become effective only after a private sync for them is READY.
+	Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning every one of the organization's non-PENDING provisioner targets that receives managed artifact syncs has a READY private sync for that release; otherwise the request fails with invalid_state. A stored pin that is no longer READY, for example after a new target is added, also fails an update that keeps it, until its syncs are READY again or another release is pinned or autoUpgrade is enabled. Enabling auto-upgrade clears the stored pin; the template then uses the newest release READY for the organization, or, while none is READY, the newest published release from public managed artifacts. The response reports the selected release as effectiveBundleVersion.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param environmentType
@@ -318,7 +318,7 @@ func (r ApiManagedArtifactApiDescribeManagedArtifactReleasePolicyRequest) Execut
 /*
 ManagedArtifactApiDescribeManagedArtifactReleasePolicy DescribeManagedArtifactReleasePolicy managed-artifact-api
 
-Return the managed artifact release policy for one Base Amenities environment and cloud provider. Automatic policy rendering selects the newest release that is READY for the organization. A stored preference is returned only while it is READY for the organization; otherwise preferredBundleVersion and effectiveBundleVersion are omitted. The authenticated organization is the authorization boundary.
+Return the managed artifact release policy for one Base Amenities environment and cloud provider. effectiveBundleVersion is the release host clusters restart onto: the pinned release when one is pinned; otherwise the newest release READY for the organization; while no release is READY, the newest published release, with usesPublicArtifacts true because it is pulled from public managed artifacts. preferredBundleVersion is deprecated and repeats the pin. The authenticated organization is the authorization boundary.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param environmentType
@@ -1058,7 +1058,7 @@ ManagedArtifactApiReconcileManagedArtifactSync ReconcileManagedArtifactSync mana
 Explicitly start one platform-managed copy and verification for a private managed artifact sync and its exact bundle version. The sync's provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings; otherwise, or when the sync changes state concurrently, the request fails with invalid_state. The request returns as soon as the attempt starts; poll DescribeManagedArtifactSync for the outcome. MANUAL, FAILED, and SKIPPED syncs are returned IN_PROGRESS; if the attempt fails, they return to their previous status with their previous artifact results and error. READY syncs are republished in the background and remain READY throughout: success refreshes their artifact results, failure leaves the record unchanged, and a repeated request while a republish is running joins that republish instead of starting another. Only the selected sync is affected; this operation never starts or retries other syncs or versions.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+ @param id Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings, and the target's Base Amenities template must not request manualSync. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
  @return ApiManagedArtifactApiReconcileManagedArtifactSyncRequest
 */
 func (a *ManagedArtifactApiAPIService) ManagedArtifactApiReconcileManagedArtifactSync(ctx context.Context, id string) ApiManagedArtifactApiReconcileManagedArtifactSyncRequest {
@@ -1223,10 +1223,10 @@ func (r ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest) Execute() 
 /*
 ManagedArtifactApiRefreshManagedArtifactSyncStatus RefreshManagedArtifactSyncStatus managed-artifact-api
 
-Refresh the persisted status of one private MANUAL managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY, while an incomplete destination remains MANUAL with per-artifact results.
+Refresh the persisted status of one private MANUAL or FAILED managed artifact sync after the service provider copies artifacts into the destination. This operation only verifies the existing destination; it never starts a platform copy workflow. A complete destination transitions the sync to READY. An incomplete destination keeps the sync's status with updated per-artifact results; a FAILED sync also keeps its recorded failure.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
+ @param id Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy.
  @return ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest
 */
 func (a *ManagedArtifactApiAPIService) ManagedArtifactApiRefreshManagedArtifactSyncStatus(ctx context.Context, id string) ApiManagedArtifactApiRefreshManagedArtifactSyncStatusRequest {
@@ -1398,7 +1398,7 @@ func (r ApiManagedArtifactApiUpdateManagedArtifactReleasePolicyRequest) Execute(
 /*
 ManagedArtifactApiUpdateManagedArtifactReleasePolicy UpdateManagedArtifactReleasePolicy managed-artifact-api
 
-Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning at least one of the organization's private syncs for that release is READY; otherwise the request fails with invalid_state. Enabling auto-upgrade clears the stored preference; newly published releases become effective only after a private sync for them is READY.
+Update automatic release adoption or the preferred managed artifact release for one Base Amenities environment and cloud provider. A preferred or frozen release must be READY for the authenticated organization, meaning every one of the organization's non-PENDING provisioner targets that receives managed artifact syncs has a READY private sync for that release; otherwise the request fails with invalid_state. A stored pin that is no longer READY, for example after a new target is added, also fails an update that keeps it, until its syncs are READY again or another release is pinned or autoUpgrade is enabled. Enabling auto-upgrade clears the stored pin; the template then uses the newest release READY for the organization, or, while none is READY, the newest published release from public managed artifacts. The response reports the selected release as effectiveBundleVersion.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param environmentType

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Apis** | Pointer to **[]string** | Restricts the input parameter to the listed API surfaces. The only supported value is fleet, which hides the parameter from the consumption API. Omission means available on all APIs. | [optional] 
 **CloudProviders** | Pointer to **[]string** | List of cloud providers where the input parameter is applicable | [optional] 
 
 ## Methods
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewInputParameterScopeWithDefaults instantiates a new InputParameterScope object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetApis
+
+`func (o *InputParameterScope) GetApis() []string`
+
+GetApis returns the Apis field if non-nil, zero value otherwise.
+
+### GetApisOk
+
+`func (o *InputParameterScope) GetApisOk() (*[]string, bool)`
+
+GetApisOk returns a tuple with the Apis field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApis
+
+`func (o *InputParameterScope) SetApis(v []string)`
+
+SetApis sets Apis field to given value.
+
+### HasApis
+
+`func (o *InputParameterScope) HasApis() bool`
+
+HasApis returns a boolean if a field has been set.
 
 ### GetCloudProviders
 

@@ -20,9 +20,11 @@ var _ MappedNullable = &UpdateManagedArtifactReleasePolicyRequest2{}
 
 // UpdateManagedArtifactReleasePolicyRequest2 struct for UpdateManagedArtifactReleasePolicyRequest2
 type UpdateManagedArtifactReleasePolicyRequest2 struct {
-	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases become effective after their private sync reaches READY.
+	// Enable automatic adoption of the newest READY release. When true, preferredBundleVersion must be omitted and any stored pin is cleared. Newly published releases are selected once they are READY for the organization.
 	AutoUpgrade bool `json:"autoUpgrade"`
-	// READY release to prefer while auto-upgrade is disabled. When disabling auto-upgrade, omission preserves an existing READY preference or pins the current effective READY release if no preference exists.
+	// Make private managed artifact syncs for this template's provisioner targets MANUAL instead of platform-copied. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. Omission preserves the stored value, which defaults to false. Requires autoUpgrade false: a request whose resulting manualSync (requested, else stored) is true with autoUpgrade true is rejected as a bad request. With autoUpgrade false and no READY release to pin, manual sync leaves the selection unpinned instead of failing. Applies to syncs claimed or created after the update; existing MANUAL syncs stay MANUAL until reconciled.
+	ManualSync *bool `json:"manualSync,omitempty"`
+	// Release to pin the template to. Allowed only with autoUpgrade false; an update with autoUpgrade true must omit it. The release must be published and READY for the organization, otherwise the request fails with invalid_state. When omitted with autoUpgrade false, the stored pin is kept and must still be READY; with no stored pin, the newest READY release is pinned. If no release is READY to pin, the request fails with invalid_state, except with manualSync, which leaves the template unpinned. The response reports the pin as effectiveBundleVersion.
 	PreferredBundleVersion *string `json:"preferredBundleVersion,omitempty" validate:"regexp=^r[0-9]{7,}$"`
 	AdditionalProperties map[string]interface{}
 }
@@ -71,6 +73,29 @@ func (o *UpdateManagedArtifactReleasePolicyRequest2) SetAutoUpgrade(v bool) {
 	o.AutoUpgrade = v
 }
 
+// GetManualSync returns the ManualSync field value if set, zero value otherwise.
+func (o *UpdateManagedArtifactReleasePolicyRequest2) GetManualSync() bool {
+	if o == nil || IsNil(o.ManualSync) {
+		var ret bool
+		return ret
+	}
+	return *o.ManualSync
+}
+
+// GetManualSyncOk returns a tuple with the ManualSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateManagedArtifactReleasePolicyRequest2) GetManualSyncOk() (*bool, bool) {
+	if o == nil || IsNil(o.ManualSync) {
+		return nil, false
+	}
+	return o.ManualSync, true
+}
+
+// SetManualSync gets a reference to the given bool and assigns it to the ManualSync field.
+func (o *UpdateManagedArtifactReleasePolicyRequest2) SetManualSync(v bool) {
+	o.ManualSync = &v
+}
+
 // GetPreferredBundleVersion returns the PreferredBundleVersion field value if set, zero value otherwise.
 func (o *UpdateManagedArtifactReleasePolicyRequest2) GetPreferredBundleVersion() string {
 	if o == nil || IsNil(o.PreferredBundleVersion) {
@@ -105,6 +130,9 @@ func (o UpdateManagedArtifactReleasePolicyRequest2) MarshalJSON() ([]byte, error
 func (o UpdateManagedArtifactReleasePolicyRequest2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["autoUpgrade"] = o.AutoUpgrade
+	if !IsNil(o.ManualSync) {
+		toSerialize["manualSync"] = o.ManualSync
+	}
 	if !IsNil(o.PreferredBundleVersion) {
 		toSerialize["preferredBundleVersion"] = o.PreferredBundleVersion
 	}
@@ -152,6 +180,7 @@ func (o *UpdateManagedArtifactReleasePolicyRequest2) UnmarshalJSON(data []byte) 
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "autoUpgrade")
+		delete(additionalProperties, "manualSync")
 		delete(additionalProperties, "preferredBundleVersion")
 		o.AdditionalProperties = additionalProperties
 	}

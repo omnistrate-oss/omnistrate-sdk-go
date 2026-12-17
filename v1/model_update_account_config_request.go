@@ -20,7 +20,7 @@ var _ MappedNullable = &UpdateAccountConfigRequest{}
 
 // UpdateAccountConfigRequest Update an existing account configuration. Authorized service provider and end-customer Root/Admin users may update settings for the entire account and its related entities.
 type UpdateAccountConfigRequest struct {
-	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	// The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only.
 	AccountRole *string `json:"accountRole,omitempty"`
 	// Full replacement set of custom tags for the account configuration
 	CustomTags []CustomTag `json:"customTags,omitempty"`

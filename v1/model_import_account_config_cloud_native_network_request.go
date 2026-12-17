@@ -24,7 +24,7 @@ type ImportAccountConfigCloudNativeNetworkRequest struct {
 	CloudNativeNetworkId string `json:"cloudNativeNetworkId"`
 	// ID of an Account Config
 	Id string `json:"id"`
-	// The deployment region whose validated subnetworks should be imported
+	// The deployment region whose validated subnetworks should be imported. Import the same GCP VPC name separately for each region that should become an Omnistrate deployment cell.
 	Region string `json:"region"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`

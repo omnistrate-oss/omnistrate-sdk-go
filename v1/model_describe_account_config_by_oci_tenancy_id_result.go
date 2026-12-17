@@ -20,7 +20,7 @@ var _ MappedNullable = &DescribeAccountConfigByOCITenancyIDResult{}
 
 // DescribeAccountConfigByOCITenancyIDResult Account configuration for OCI
 type DescribeAccountConfigByOCITenancyIDResult struct {
-	// The workloads that an account configuration is permitted to host. BYOC/BYOA accounts support DATA_PLANE only. Non-BYOC accounts default to CONTROL_PLANE_AND_DATA_PLANE when omitted during creation.
+	// The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only.
 	AccountRole *string `json:"accountRole,omitempty"`
 	// The BYOA instance IDs that this account config is tied to
 	ByoaInstanceIDs []string `json:"byoaInstanceIDs,omitempty"`

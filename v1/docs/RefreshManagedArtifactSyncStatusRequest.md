@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | Private MANUAL managed artifact sync whose customer-populated destination should be verified without starting a platform copy. | 
+**Id** | **string** | Private MANUAL or FAILED managed artifact sync whose customer-populated destination should be verified without starting a platform copy. | 
 **Token** | **string** | JWT token used to perform authorization | 
 
 ## Methods

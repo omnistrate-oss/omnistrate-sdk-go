@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccountRole** | Pointer to **string** | The workloads this account may host. BYOC/BYOA accounts accept DATA_PLANE only. For other accounts, omission defaults to CONTROL_PLANE_AND_DATA_PLANE. | [optional] 
+**AccountRole** | Pointer to **string** | The workloads this account may host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are accepted only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers accept DATA_PLANE only. Omission uses the applicable default for the account type and cloud provider. | [optional] 
 **AwsAccessKey** | Pointer to **string** | The AWS access key | [optional] 
 **AwsAccountID** | Pointer to **string** | The AWS account ID | [optional] 
 **AwsBootstrapRoleARN** | Pointer to **string** | The security role ARN or service account ARN that grants access to operate the infra | [optional] 
