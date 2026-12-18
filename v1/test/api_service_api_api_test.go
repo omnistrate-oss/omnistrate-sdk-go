@@ -130,9 +130,10 @@ func Test_v1_ServiceApiApiAPIService(t *testing.T) {
 		var serviceId string
 		var id string
 
-		httpRes, err := apiClient.ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI(context.Background(), serviceId, id).Execute()
+		resp, httpRes, err := apiClient.ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI(context.Background(), serviceId, id).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

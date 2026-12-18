@@ -209,7 +209,7 @@ import (
 
 func main() {
 	serviceId := "s-12345678" // string | The service ID that this API bundle belongs to
-	createResourceRequest2 := *openapiclient.NewCreateResourceRequest2("A resource to manage a hosted public SaaS offering of a multi-writer MySQL service", "Galera", "Quis et.") // CreateResourceRequest2 | 
+	createResourceRequest2 := *openapiclient.NewCreateResourceRequest2("A resource to manage a hosted public SaaS offering of a multi-writer MySQL service", "Galera", "Et et odio architecto non molestiae.") // CreateResourceRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -560,8 +560,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID that this API bundle belongs to
 	id := "r-12345678" // string | The ID of the resource
-	productTierVersion := "Sapiente natus accusantium voluptatem quia." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Et fuga aut aut itaque." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -635,8 +635,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID that this API bundle belongs to
 	id := "r-12345678" // string | The ID of the resource
-	productTierVersion := "Ex quia velit." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Ut maiores facere fuga id et." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1147,8 +1147,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID that this API bundle belongs to
 	id := "r-12345678" // string | The ID of the resource
-	productTierVersion := "Totam molestiae numquam." // string | Product tier version of the instance to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | Product tier id of the instance to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Esse aspernatur corporis qui quod ea repellat." // string | Product tier version of the instance to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | Product tier id of the instance to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1223,7 +1223,7 @@ func main() {
 	serviceId := "si-12345678" // string | The ID of the service to list resources for
 	productTierId := "pt-12345678" // string | The product tier ID
 	managed := false // bool | Is resource managed by omnistrate (optional)
-	productTierVersion := "Consequuntur qui." // string | Product tier version of the instance to describe. If not specified, the latest version is described. (optional)
+	productTierVersion := "Molestiae voluptas doloribus." // string | Product tier version of the instance to describe. If not specified, the latest version is described. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

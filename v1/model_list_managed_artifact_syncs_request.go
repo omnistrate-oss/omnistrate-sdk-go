@@ -34,7 +34,9 @@ type ListManagedArtifactSyncsRequest struct {
 	TargetId *string `json:"targetId,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
+	// Only syncs updated at or after this RFC3339 instant
 	UpdatedAfter *time.Time `json:"updatedAfter,omitempty"`
+	// Only syncs updated before this RFC3339 instant. Must be later than updatedAfter
 	UpdatedBefore *time.Time `json:"updatedBefore,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

@@ -322,7 +322,7 @@ import (
 )
 
 func main() {
-	publishManagedReleaseRequest2 := *openapiclient.NewPublishManagedReleaseRequest2([]openapiclient.ManagedReleaseArtifact2{*openapiclient.NewManagedReleaseArtifact2("container-image/dataplane-agent", []string{"bootstrap"}, "bootstrap-service", "y", "71v", "container-image")}, "bootstrap-service", "6", "h", "iw9") // PublishManagedReleaseRequest2 | 
+	publishManagedReleaseRequest2 := *openapiclient.NewPublishManagedReleaseRequest2([]openapiclient.ManagedReleaseArtifact2{*openapiclient.NewManagedReleaseArtifact2("container-image/dataplane-agent", []string{"bootstrap"}, "bootstrap-service", "38", "fq9", "container-image")}, "bootstrap-service", "0", "37b", "c22") // PublishManagedReleaseRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

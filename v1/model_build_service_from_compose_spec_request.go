@@ -46,6 +46,8 @@ type BuildServiceFromComposeSpecRequest struct {
 	Secrets *map[string]string `json:"secrets,omitempty"`
 	// The logo for the service
 	ServiceLogoURL *string `json:"serviceLogoURL,omitempty"`
+	// If set to true, the build fails when it finds a problem that it would otherwise return as a warning
+	Strict *bool `json:"strict,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
 	AdditionalProperties map[string]interface{}
@@ -61,6 +63,8 @@ func NewBuildServiceFromComposeSpecRequest(fileContent string, name string, toke
 	this := BuildServiceFromComposeSpecRequest{}
 	this.FileContent = fileContent
 	this.Name = name
+	var strict bool = false
+	this.Strict = &strict
 	this.Token = token
 	return &this
 }
@@ -70,6 +74,8 @@ func NewBuildServiceFromComposeSpecRequest(fileContent string, name string, toke
 // but it doesn't guarantee that properties required by API are set
 func NewBuildServiceFromComposeSpecRequestWithDefaults() *BuildServiceFromComposeSpecRequest {
 	this := BuildServiceFromComposeSpecRequest{}
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -374,6 +380,29 @@ func (o *BuildServiceFromComposeSpecRequest) SetServiceLogoURL(v string) {
 	o.ServiceLogoURL = &v
 }
 
+// GetStrict returns the Strict field value if set, zero value otherwise.
+func (o *BuildServiceFromComposeSpecRequest) GetStrict() bool {
+	if o == nil || IsNil(o.Strict) {
+		var ret bool
+		return ret
+	}
+	return *o.Strict
+}
+
+// GetStrictOk returns a tuple with the Strict field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BuildServiceFromComposeSpecRequest) GetStrictOk() (*bool, bool) {
+	if o == nil || IsNil(o.Strict) {
+		return nil, false
+	}
+	return o.Strict, true
+}
+
+// SetStrict gets a reference to the given bool and assigns it to the Strict field.
+func (o *BuildServiceFromComposeSpecRequest) SetStrict(v bool) {
+	o.Strict = &v
+}
+
 // GetToken returns the Token field value
 func (o *BuildServiceFromComposeSpecRequest) GetToken() string {
 	if o == nil {
@@ -443,6 +472,9 @@ func (o BuildServiceFromComposeSpecRequest) ToMap() (map[string]interface{}, err
 	if !IsNil(o.ServiceLogoURL) {
 		toSerialize["serviceLogoURL"] = o.ServiceLogoURL
 	}
+	if !IsNil(o.Strict) {
+		toSerialize["strict"] = o.Strict
+	}
 	toSerialize["token"] = o.Token
 
 	for key, value := range o.AdditionalProperties {
@@ -502,6 +534,7 @@ func (o *BuildServiceFromComposeSpecRequest) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "releaseVersionName")
 		delete(additionalProperties, "secrets")
 		delete(additionalProperties, "serviceLogoURL")
+		delete(additionalProperties, "strict")
 		delete(additionalProperties, "token")
 		o.AdditionalProperties = additionalProperties
 	}

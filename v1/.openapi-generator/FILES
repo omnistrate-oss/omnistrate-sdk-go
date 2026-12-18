@@ -127,6 +127,7 @@ docs/BuildServiceFromComposeSpecResult.md
 docs/BuildServiceFromServicePlanSpecRequest.md
 docs/BuildServiceFromServicePlanSpecRequest2.md
 docs/BuildServiceFromServicePlanSpecResult.md
+docs/BuildWarning.md
 docs/BulkImportAccountConfigCloudNativeNetworksRequest.md
 docs/BulkImportAccountConfigCloudNativeNetworksRequest2.md
 docs/CancelSubscriptionRequestRequest.md
@@ -797,6 +798,7 @@ docs/ReleaseInfraConfigRequest.md
 docs/ReleaseInfraConfigRequest2.md
 docs/ReleaseServiceAPIRequest.md
 docs/ReleaseServiceAPIRequest2.md
+docs/ReleaseServiceAPIResult.md
 docs/ReleaseServiceModelRequest.md
 docs/ReleaseServiceModelResult.md
 docs/ReleaseTierVersionSetRequest.md
@@ -1080,6 +1082,7 @@ model_build_service_from_compose_spec_result.go
 model_build_service_from_service_plan_spec_request.go
 model_build_service_from_service_plan_spec_request2.go
 model_build_service_from_service_plan_spec_result.go
+model_build_warning.go
 model_bulk_import_account_config_cloud_native_networks_request.go
 model_bulk_import_account_config_cloud_native_networks_request2.go
 model_cancel_subscription_request_request.go
@@ -1717,6 +1720,7 @@ model_release_infra_config_request.go
 model_release_infra_config_request2.go
 model_release_service_api_request.go
 model_release_service_api_request2.go
+model_release_service_api_result.go
 model_release_service_model_request.go
 model_release_service_model_result.go
 model_release_tier_version_set_request.go

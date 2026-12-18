@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ServiceEnvironmentID** | **string** | ID of a Service Environment | 
 **ServiceID** | **string** | ID of a Service | 
 **UndefinedResources** | Pointer to **map[string]string** | Resources that appear in the service plan but were not defined in the spec. These resources were not processed during the build. | [optional] 
+**Warnings** | Pointer to [**[]BuildWarning**](BuildWarning.md) | Problems that the build found and did not fail on. Each one would stop a workflow run. Set strict to fail the build on them. | [optional] 
 
 ## Methods
 
@@ -138,6 +139,31 @@ SetUndefinedResources sets UndefinedResources field to given value.
 `func (o *BuildServiceFromServicePlanSpecResult) HasUndefinedResources() bool`
 
 HasUndefinedResources returns a boolean if a field has been set.
+
+### GetWarnings
+
+`func (o *BuildServiceFromServicePlanSpecResult) GetWarnings() []BuildWarning`
+
+GetWarnings returns the Warnings field if non-nil, zero value otherwise.
+
+### GetWarningsOk
+
+`func (o *BuildServiceFromServicePlanSpecResult) GetWarningsOk() (*[]BuildWarning, bool)`
+
+GetWarningsOk returns a tuple with the Warnings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWarnings
+
+`func (o *BuildServiceFromServicePlanSpecResult) SetWarnings(v []BuildWarning)`
+
+SetWarnings sets Warnings field to given value.
+
+### HasWarnings
+
+`func (o *BuildServiceFromServicePlanSpecResult) HasWarnings() bool`
+
+HasWarnings returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

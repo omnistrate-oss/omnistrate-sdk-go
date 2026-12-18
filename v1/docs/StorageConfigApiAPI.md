@@ -248,8 +248,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID
 	id := "sc-12345678" // string | The storage config ID
-	productTierVersion := "Quisquam amet pariatur molestiae itaque." // string | Product tier version of the storage config to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the storage config to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Sunt aspernatur fuga aspernatur." // string | Product tier version of the storage config to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the storage config to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

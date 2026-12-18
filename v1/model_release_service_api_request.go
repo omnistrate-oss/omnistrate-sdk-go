@@ -32,6 +32,8 @@ type ReleaseServiceAPIRequest struct {
 	ProductTierId *string `json:"productTierId,omitempty"`
 	// ID of a Service
 	ServiceId string `json:"serviceId"`
+	// If set to true, the build fails when it finds a problem that it would otherwise return as a warning
+	Strict *bool `json:"strict,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
 	// The name of the version set to release
@@ -57,6 +59,8 @@ func NewReleaseServiceAPIRequest(id string, serviceId string, token string) *Rel
 	var isPreferred bool = false
 	this.IsPreferred = &isPreferred
 	this.ServiceId = serviceId
+	var strict bool = false
+	this.Strict = &strict
 	this.Token = token
 	return &this
 }
@@ -72,6 +76,8 @@ func NewReleaseServiceAPIRequestWithDefaults() *ReleaseServiceAPIRequest {
 	this.DryRun = &dryRun
 	var isPreferred bool = false
 	this.IsPreferred = &isPreferred
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -215,6 +221,29 @@ func (o *ReleaseServiceAPIRequest) SetServiceId(v string) {
 	o.ServiceId = v
 }
 
+// GetStrict returns the Strict field value if set, zero value otherwise.
+func (o *ReleaseServiceAPIRequest) GetStrict() bool {
+	if o == nil || IsNil(o.Strict) {
+		var ret bool
+		return ret
+	}
+	return *o.Strict
+}
+
+// GetStrictOk returns a tuple with the Strict field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReleaseServiceAPIRequest) GetStrictOk() (*bool, bool) {
+	if o == nil || IsNil(o.Strict) {
+		return nil, false
+	}
+	return o.Strict, true
+}
+
+// SetStrict gets a reference to the given bool and assigns it to the Strict field.
+func (o *ReleaseServiceAPIRequest) SetStrict(v bool) {
+	o.Strict = &v
+}
+
 // GetToken returns the Token field value
 func (o *ReleaseServiceAPIRequest) GetToken() string {
 	if o == nil {
@@ -309,6 +338,9 @@ func (o ReleaseServiceAPIRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["productTierId"] = o.ProductTierId
 	}
 	toSerialize["serviceId"] = o.ServiceId
+	if !IsNil(o.Strict) {
+		toSerialize["strict"] = o.Strict
+	}
 	toSerialize["token"] = o.Token
 	if !IsNil(o.VersionSetName) {
 		toSerialize["versionSetName"] = o.VersionSetName
@@ -367,6 +399,7 @@ func (o *ReleaseServiceAPIRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "isPreferred")
 		delete(additionalProperties, "productTierId")
 		delete(additionalProperties, "serviceId")
+		delete(additionalProperties, "strict")
 		delete(additionalProperties, "token")
 		delete(additionalProperties, "versionSetName")
 		delete(additionalProperties, "versionSetType")

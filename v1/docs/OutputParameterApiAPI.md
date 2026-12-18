@@ -32,7 +32,7 @@ import (
 
 func main() {
 	serviceId := "s-12345678" // string | The ID of the service that this output parameter belongs to
-	createOutputParameterRequest2 := *openapiclient.NewCreateOutputParameterRequest2("Username of the user created in the target system", "username", "Username", "Ipsa exercitationem possimus dolores.") // CreateOutputParameterRequest2 | 
+	createOutputParameterRequest2 := *openapiclient.NewCreateOutputParameterRequest2("Username of the user created in the target system", "username", "Username", "Corporis est quo aspernatur.") // CreateOutputParameterRequest2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -172,8 +172,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The ID of the service that this output parameter belongs to
 	id := "op-12345678" // string | The ID of the output parameter
-	productTierVersion := "Error illo animi." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Ad earum in ipsa id." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -247,8 +247,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The ID of the service that this output parameter belongs to
 	resourceId := "r-12345678" // string | The ID of the resource that this output parameter belongs to
-	productTierVersion := "Enim necessitatibus." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Nemo enim enim amet at cumque eligendi." // string | Product tier version of the resource to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the resource to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

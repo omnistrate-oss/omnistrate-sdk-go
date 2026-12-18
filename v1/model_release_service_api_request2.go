@@ -27,6 +27,8 @@ type ReleaseServiceAPIRequest2 struct {
 	IsPreferred *bool `json:"isPreferred,omitempty"`
 	// The product tier ID
 	ProductTierId *string `json:"productTierId,omitempty"`
+	// If set to true, the build fails when it finds a problem that it would otherwise return as a warning
+	Strict *bool `json:"strict,omitempty"`
 	// The name of the version set to release
 	VersionSetName *string `json:"versionSetName,omitempty"`
 	// The version-set type of the product-tier.
@@ -48,6 +50,8 @@ func NewReleaseServiceAPIRequest2() *ReleaseServiceAPIRequest2 {
 	this.DryRun = &dryRun
 	var isPreferred bool = false
 	this.IsPreferred = &isPreferred
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -62,6 +66,8 @@ func NewReleaseServiceAPIRequest2WithDefaults() *ReleaseServiceAPIRequest2 {
 	this.DryRun = &dryRun
 	var isPreferred bool = false
 	this.IsPreferred = &isPreferred
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -157,6 +163,29 @@ func (o *ReleaseServiceAPIRequest2) SetProductTierId(v string) {
 	o.ProductTierId = &v
 }
 
+// GetStrict returns the Strict field value if set, zero value otherwise.
+func (o *ReleaseServiceAPIRequest2) GetStrict() bool {
+	if o == nil || IsNil(o.Strict) {
+		var ret bool
+		return ret
+	}
+	return *o.Strict
+}
+
+// GetStrictOk returns a tuple with the Strict field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReleaseServiceAPIRequest2) GetStrictOk() (*bool, bool) {
+	if o == nil || IsNil(o.Strict) {
+		return nil, false
+	}
+	return o.Strict, true
+}
+
+// SetStrict gets a reference to the given bool and assigns it to the Strict field.
+func (o *ReleaseServiceAPIRequest2) SetStrict(v bool) {
+	o.Strict = &v
+}
+
 // GetVersionSetName returns the VersionSetName field value if set, zero value otherwise.
 func (o *ReleaseServiceAPIRequest2) GetVersionSetName() string {
 	if o == nil || IsNil(o.VersionSetName) {
@@ -225,6 +254,9 @@ func (o ReleaseServiceAPIRequest2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProductTierId) {
 		toSerialize["productTierId"] = o.ProductTierId
 	}
+	if !IsNil(o.Strict) {
+		toSerialize["strict"] = o.Strict
+	}
 	if !IsNil(o.VersionSetName) {
 		toSerialize["versionSetName"] = o.VersionSetName
 	}
@@ -257,6 +289,7 @@ func (o *ReleaseServiceAPIRequest2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "dryRun")
 		delete(additionalProperties, "isPreferred")
 		delete(additionalProperties, "productTierId")
+		delete(additionalProperties, "strict")
 		delete(additionalProperties, "versionSetName")
 		delete(additionalProperties, "versionSetType")
 		o.AdditionalProperties = additionalProperties
