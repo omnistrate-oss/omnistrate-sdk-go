@@ -692,7 +692,7 @@ type InventoryApiAPI interface {
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id Account Config ID to operate on
-	@param region The deployment region whose validated subnetworks should be imported
+	@param region The deployment region whose validated subnetworks should be imported. Import the same GCP VPC name separately for each region that should become an Omnistrate deployment cell.
 	@param cloudNativeNetworkId The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) to import for deployments
 	@return ApiInventoryApiImportAccountConfigCloudNativeNetworkRequest
 	*/
@@ -710,7 +710,7 @@ type InventoryApiAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id Account Config ID to operate on
 	@param region The deployment region where the host cluster resides
-	@param cloudNativeNetworkId The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import
+	@param cloudNativeNetworkId The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import
 	@param hostClusterName The cloud provider host cluster name to import from this cloud native network
 	@return ApiInventoryApiImportAccountConfigCloudNativeNetworkHostClusterRequest
 	*/
@@ -9508,7 +9508,7 @@ Import an available cloud native network for deployments (sets status to READY)
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Account Config ID to operate on
- @param region The deployment region whose validated subnetworks should be imported
+ @param region The deployment region whose validated subnetworks should be imported. Import the same GCP VPC name separately for each region that should become an Omnistrate deployment cell.
  @param cloudNativeNetworkId The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) to import for deployments
  @return ApiInventoryApiImportAccountConfigCloudNativeNetworkRequest
 */
@@ -9675,7 +9675,7 @@ Import a discovered host cluster from an imported cloud native network
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Account Config ID to operate on
  @param region The deployment region where the host cluster resides
- @param cloudNativeNetworkId The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import
+ @param cloudNativeNetworkId The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import
  @param hostClusterName The cloud provider host cluster name to import from this cloud native network
  @return ApiInventoryApiImportAccountConfigCloudNativeNetworkHostClusterRequest
 */

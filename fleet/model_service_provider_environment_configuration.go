@@ -25,6 +25,8 @@ type ServiceProviderEnvironmentConfiguration struct {
 	Amenities []Amenity `json:"amenities,omitempty"`
 	// Managed artifact release selection for this environment and cloud provider: autoUpgrade for automatic release selection, or the pinned bundle version.
 	ManagedReleaseVersion *string `json:"managedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$|^[aA][uU][tT][oO][uU][pP][gG][rR][aA][dD][eE]$"`
+	// Whether private managed artifact syncs for this environment and cloud provider are MANUAL. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. Manual sync cannot be combined with autoUpgrade. Like any unpinned template, an unpinned template with manual sync uses the newest published release from public managed artifacts until a release is READY, then the newest release READY for the organization.
+	ManualSync *bool `json:"manualSync,omitempty"`
 	// The managed workload identities available in the deployment cell.
 	WorkloadIdentities []ManagedWorkloadIdentity `json:"workloadIdentities,omitempty"`
 	// The account configuration IDs grouped by managed workload identity identifier and workload identity status.
@@ -147,6 +149,38 @@ func (o *ServiceProviderEnvironmentConfiguration) SetManagedReleaseVersion(v str
 	o.ManagedReleaseVersion = &v
 }
 
+// GetManualSync returns the ManualSync field value if set, zero value otherwise.
+func (o *ServiceProviderEnvironmentConfiguration) GetManualSync() bool {
+	if o == nil || IsNil(o.ManualSync) {
+		var ret bool
+		return ret
+	}
+	return *o.ManualSync
+}
+
+// GetManualSyncOk returns a tuple with the ManualSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceProviderEnvironmentConfiguration) GetManualSyncOk() (*bool, bool) {
+	if o == nil || IsNil(o.ManualSync) {
+		return nil, false
+	}
+	return o.ManualSync, true
+}
+
+// HasManualSync returns a boolean if a field has been set.
+func (o *ServiceProviderEnvironmentConfiguration) HasManualSync() bool {
+	if o != nil && !IsNil(o.ManualSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetManualSync gets a reference to the given bool and assigns it to the ManualSync field.
+func (o *ServiceProviderEnvironmentConfiguration) SetManualSync(v bool) {
+	o.ManualSync = &v
+}
+
 // GetWorkloadIdentities returns the WorkloadIdentities field value if set, zero value otherwise.
 func (o *ServiceProviderEnvironmentConfiguration) GetWorkloadIdentities() []ManagedWorkloadIdentity {
 	if o == nil || IsNil(o.WorkloadIdentities) {
@@ -230,6 +264,9 @@ func (o ServiceProviderEnvironmentConfiguration) ToMap() (map[string]interface{}
 	if !IsNil(o.ManagedReleaseVersion) {
 		toSerialize["managedReleaseVersion"] = o.ManagedReleaseVersion
 	}
+	if !IsNil(o.ManualSync) {
+		toSerialize["manualSync"] = o.ManualSync
+	}
 	if !IsNil(o.WorkloadIdentities) {
 		toSerialize["workloadIdentities"] = o.WorkloadIdentities
 	}
@@ -261,6 +298,7 @@ func (o *ServiceProviderEnvironmentConfiguration) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "accountConfigs")
 		delete(additionalProperties, "amenities")
 		delete(additionalProperties, "managedReleaseVersion")
+		delete(additionalProperties, "manualSync")
 		delete(additionalProperties, "workloadIdentities")
 		delete(additionalProperties, "workloadIdentitiesStatuses")
 		o.AdditionalProperties = additionalProperties

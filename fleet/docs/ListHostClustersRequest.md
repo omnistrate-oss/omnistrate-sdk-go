@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountConfigId** | Pointer to **string** | ID of an Account Config | [optional] 
 **CustomerEmail** | Pointer to **string** | Email of the customer to filter host clusters by (optional) | [optional] 
+**ExcludeAmenities** | Pointer to **bool** | Exclude amenities from the response. When true, the amenities and pendingAmenities lists are omitted for each host cluster; summary fields such as hasPendingChanges and isInSyncWithOrgTemplate are still returned. Use DescribeHostCluster to fetch amenities for a single host cluster. Defaults to false, which returns amenities. | [optional] 
 **IncludeProvisionerClusters** | Pointer to **bool** | Explicitly include provisioner clusters in the response. Provisioner clusters may also be included automatically based on organization feature access. | [optional] 
 **RegionId** | Pointer to **string** | ID of a Region | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
@@ -78,6 +79,31 @@ SetCustomerEmail sets CustomerEmail field to given value.
 `func (o *ListHostClustersRequest) HasCustomerEmail() bool`
 
 HasCustomerEmail returns a boolean if a field has been set.
+
+### GetExcludeAmenities
+
+`func (o *ListHostClustersRequest) GetExcludeAmenities() bool`
+
+GetExcludeAmenities returns the ExcludeAmenities field if non-nil, zero value otherwise.
+
+### GetExcludeAmenitiesOk
+
+`func (o *ListHostClustersRequest) GetExcludeAmenitiesOk() (*bool, bool)`
+
+GetExcludeAmenitiesOk returns a tuple with the ExcludeAmenities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExcludeAmenities
+
+`func (o *ListHostClustersRequest) SetExcludeAmenities(v bool)`
+
+SetExcludeAmenities sets ExcludeAmenities field to given value.
+
+### HasExcludeAmenities
+
+`func (o *ListHostClustersRequest) HasExcludeAmenities() bool`
+
+HasExcludeAmenities returns a boolean if a field has been set.
 
 ### GetIncludeProvisionerClusters
 

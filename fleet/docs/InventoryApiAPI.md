@@ -3476,7 +3476,7 @@ import (
 
 func main() {
 	id := "ac-12345678" // string | Account Config ID to operate on
-	region := "us-east-1" // string | The deployment region whose validated subnetworks should be imported
+	region := "us-east-1" // string | The deployment region whose validated subnetworks should be imported. Import the same GCP VPC name separately for each region that should become an Omnistrate deployment cell.
 	cloudNativeNetworkId := "/subscriptions/12345678-1234-1234-1234-123456789abc/resourceGroups/customer-rg/providers/Microsoft.Network/virtualNetworks/customer-vnet" // string | The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) to import for deployments
 
 	configuration := openapiclient.NewConfiguration()
@@ -3498,7 +3498,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **id** | **string** | Account Config ID to operate on | 
-**region** | **string** | The deployment region whose validated subnetworks should be imported | 
+**region** | **string** | The deployment region whose validated subnetworks should be imported. Import the same GCP VPC name separately for each region that should become an Omnistrate deployment cell. | 
 **cloudNativeNetworkId** | **string** | The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) to import for deployments | 
 
 ### Other Parameters
@@ -3553,7 +3553,7 @@ import (
 func main() {
 	id := "ac-12345678" // string | Account Config ID to operate on
 	region := "us-east-1" // string | The deployment region where the host cluster resides
-	cloudNativeNetworkId := "vpc-0abc123def456" // string | The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import
+	cloudNativeNetworkId := "vpc-0abc123def456" // string | The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import
 	hostClusterName := "existing-eks-cluster" // string | The cloud provider host cluster name to import from this cloud native network
 
 	configuration := openapiclient.NewConfiguration()
@@ -3576,7 +3576,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **id** | **string** | Account Config ID to operate on | 
 **region** | **string** | The deployment region where the host cluster resides | 
-**cloudNativeNetworkId** | **string** | The cloud provider network ID (e.g. AWS VPC ID) that contains the host cluster to import | 
+**cloudNativeNetworkId** | **string** | The provider-native network ID (for example, AWS VPC ID, GCP VPC name, or Azure VNet resource ID) that contains the host cluster to import | 
 **hostClusterName** | **string** | The cloud provider host cluster name to import from this cloud native network | 
 
 ### Other Parameters

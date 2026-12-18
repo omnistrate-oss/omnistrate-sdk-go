@@ -20,7 +20,7 @@ var _ MappedNullable = &ReconcileManagedArtifactSyncRequest{}
 
 // ReconcileManagedArtifactSyncRequest struct for ReconcileManagedArtifactSyncRequest
 type ReconcileManagedArtifactSyncRequest struct {
-	// Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
+	// Private MANUAL, FAILED, SKIPPED, or READY managed artifact sync to copy and verify through one explicit platform-managed attempt. Its provisioner target must be eligible and not pending, and automatic private publication must not be explicitly disabled in the target's applied account settings, and the target's Base Amenities template must not request manualSync. A failed MANUAL, FAILED, or SKIPPED attempt restores the previous status, artifact results, and error. READY remains READY throughout and is unchanged on failure.
 	Id string `json:"id" validate:"regexp=^spabs-[a-zA-Z0-9-]+$"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`

@@ -23,6 +23,8 @@ type DeploymentCellConfiguration struct {
 	Amenities []Amenity `json:"Amenities,omitempty"`
 	// Managed artifact release selection for this environment and cloud provider. Send autoUpgrade (case-insensitive) for automatic release selection or a published bundle version to pin that release. An omitted, null, or empty value leaves the existing selection unchanged.
 	ManagedReleaseVersion *string `json:"ManagedReleaseVersion,omitempty" validate:"regexp=^$|^r[0-9]{7,}$|^[aA][uU][tT][oO][uU][pP][gG][rR][aA][dD][eE]$"`
+	// Whether private managed artifact syncs for this environment and cloud provider are MANUAL: the platform does not copy artifacts and the customer populates the destination from the manual copy plan. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. On update, an omitted or null value leaves the existing setting unchanged. Manual sync cannot be combined with autoUpgrade: an update that switches a pinned ManagedReleaseVersion to autoUpgrade while the resulting ManualSync (requested, else stored) is true is rejected as a bad request. ManualSync on an unpinned template is valid; like any unpinned template, its host clusters use the newest published release from public managed artifacts until a release is READY, then the newest release READY for the organization. Defaults to false.
+	ManualSync *bool `json:"ManualSync,omitempty"`
 	// The managed workload identities available in the deployment cell.
 	WorkloadIdentities []ManagedWorkloadIdentity `json:"WorkloadIdentities,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -111,6 +113,38 @@ func (o *DeploymentCellConfiguration) SetManagedReleaseVersion(v string) {
 	o.ManagedReleaseVersion = &v
 }
 
+// GetManualSync returns the ManualSync field value if set, zero value otherwise.
+func (o *DeploymentCellConfiguration) GetManualSync() bool {
+	if o == nil || IsNil(o.ManualSync) {
+		var ret bool
+		return ret
+	}
+	return *o.ManualSync
+}
+
+// GetManualSyncOk returns a tuple with the ManualSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentCellConfiguration) GetManualSyncOk() (*bool, bool) {
+	if o == nil || IsNil(o.ManualSync) {
+		return nil, false
+	}
+	return o.ManualSync, true
+}
+
+// HasManualSync returns a boolean if a field has been set.
+func (o *DeploymentCellConfiguration) HasManualSync() bool {
+	if o != nil && !IsNil(o.ManualSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetManualSync gets a reference to the given bool and assigns it to the ManualSync field.
+func (o *DeploymentCellConfiguration) SetManualSync(v bool) {
+	o.ManualSync = &v
+}
+
 // GetWorkloadIdentities returns the WorkloadIdentities field value if set, zero value otherwise.
 func (o *DeploymentCellConfiguration) GetWorkloadIdentities() []ManagedWorkloadIdentity {
 	if o == nil || IsNil(o.WorkloadIdentities) {
@@ -159,6 +193,9 @@ func (o DeploymentCellConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ManagedReleaseVersion) {
 		toSerialize["ManagedReleaseVersion"] = o.ManagedReleaseVersion
 	}
+	if !IsNil(o.ManualSync) {
+		toSerialize["ManualSync"] = o.ManualSync
+	}
 	if !IsNil(o.WorkloadIdentities) {
 		toSerialize["WorkloadIdentities"] = o.WorkloadIdentities
 	}
@@ -186,6 +223,7 @@ func (o *DeploymentCellConfiguration) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "Amenities")
 		delete(additionalProperties, "ManagedReleaseVersion")
+		delete(additionalProperties, "ManualSync")
 		delete(additionalProperties, "WorkloadIdentities")
 		o.AdditionalProperties = additionalProperties
 	}

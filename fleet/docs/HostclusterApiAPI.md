@@ -1023,7 +1023,7 @@ Name | Type | Description  | Notes
 
 ## HostclusterApiListHostClusters
 
-> ListHostClustersResult HostclusterApiListHostClusters(ctx).AccountConfigId(accountConfigId).RegionId(regionId).IncludeProvisionerClusters(includeProvisionerClusters).CustomerEmail(customerEmail).Execute()
+> ListHostClustersResult HostclusterApiListHostClusters(ctx).AccountConfigId(accountConfigId).RegionId(regionId).IncludeProvisionerClusters(includeProvisionerClusters).CustomerEmail(customerEmail).ExcludeAmenities(excludeAmenities).Execute()
 
 ListHostClusters hostcluster-api
 
@@ -1044,10 +1044,11 @@ func main() {
 	regionId := "region-12345678" // string | The region ID of the host cluster (optional)
 	includeProvisionerClusters := true // bool | Whether to include provisioner clusters in the response; defaults to false (optional)
 	customerEmail := "admin@example.com" // string | The email of the customer to filter host clusters by (optional)
+	excludeAmenities := false // bool | Whether to exclude amenities from the response; defaults to false (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HostclusterApiAPI.HostclusterApiListHostClusters(context.Background()).AccountConfigId(accountConfigId).RegionId(regionId).IncludeProvisionerClusters(includeProvisionerClusters).CustomerEmail(customerEmail).Execute()
+	resp, r, err := apiClient.HostclusterApiAPI.HostclusterApiListHostClusters(context.Background()).AccountConfigId(accountConfigId).RegionId(regionId).IncludeProvisionerClusters(includeProvisionerClusters).CustomerEmail(customerEmail).ExcludeAmenities(excludeAmenities).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HostclusterApiAPI.HostclusterApiListHostClusters``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1072,6 +1073,7 @@ Name | Type | Description  | Notes
  **regionId** | **string** | The region ID of the host cluster | 
  **includeProvisionerClusters** | **bool** | Whether to include provisioner clusters in the response; defaults to false | 
  **customerEmail** | **string** | The email of the customer to filter host clusters by | 
+ **excludeAmenities** | **bool** | Whether to exclude amenities from the response; defaults to false | 
 
 ### Return type
 

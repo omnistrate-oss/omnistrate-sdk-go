@@ -7,9 +7,10 @@ Name | Type | Description | Notes
 **CompletedAt** | Pointer to **time.Time** |  | [optional] 
 **ControlPlaneApiId** | Pointer to **string** |  | [optional] 
 **CreatedAt** | Pointer to **time.Time** |  | [optional] 
-**ErrorMessage** | Pointer to **string** | Sanitized actionable error message; excludes credentials and secret contents. | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to **string** | Current operation step or final result. There is no separate phase field. Unknown future values must be preserved and must not be interpreted as success. | [optional] 
+**Message** | Pointer to **string** | Sanitized message about the operation; excludes credentials and secret contents. messageLevel says whether it is information or an error. | [optional] 
+**MessageLevel** | Pointer to **string** | INFO: what a running operation is waiting for; nothing needs fixing yet. WARNING: something may need the provider&#39;s attention, but the operation keeps waiting. ERROR: something the provider must fix, or why the operation failed. Unknown future values must be preserved. | [optional] 
+**Status** | Pointer to **string** | Current operation step or final result. There is no separate phase field. COMPLETED and FAILED are final; a cancelled operation, such as a CREATE superseded by DELETE, reports FAILED with an ERROR message. RUNNING is reported before the first step is recorded. CREATE steps, in order: WAITING_FOR_OWNERSHIP, WAITING_FOR_PLACEMENT (WAITING_FOR_ACCOUNT while the provider has no AWS account that can host a control plane cluster), WAITING_FOR_HOST, DEPLOYING_RUNTIME, WAITING_FOR_DNS, WAITING_FOR_CERTIFICATE, ENDPOINT_READY. DELETE steps, in order: DELETING_RUNTIME, REVOKING_PROVIDER_KEY. UPGRADE reports the step of the underlying host-cluster workflow. Unknown future values must be preserved and must not be interpreted as success. | [optional] 
 **Type** | Pointer to **string** | The managed operation type. CREATE tracks explicitly requested deployment with its custom domain, DELETE removes the complete control plane API, and UPGRADE tracks a Bootstrap-managed runtime upgrade. Known types include CREATE, DELETE and UPGRADE. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** |  | [optional] 
 **Version** | Pointer to **int64** |  | [optional] 
@@ -108,31 +109,6 @@ SetCreatedAt sets CreatedAt field to given value.
 
 HasCreatedAt returns a boolean if a field has been set.
 
-### GetErrorMessage
-
-`func (o *ControlPlaneAPIOperation) GetErrorMessage() string`
-
-GetErrorMessage returns the ErrorMessage field if non-nil, zero value otherwise.
-
-### GetErrorMessageOk
-
-`func (o *ControlPlaneAPIOperation) GetErrorMessageOk() (*string, bool)`
-
-GetErrorMessageOk returns a tuple with the ErrorMessage field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetErrorMessage
-
-`func (o *ControlPlaneAPIOperation) SetErrorMessage(v string)`
-
-SetErrorMessage sets ErrorMessage field to given value.
-
-### HasErrorMessage
-
-`func (o *ControlPlaneAPIOperation) HasErrorMessage() bool`
-
-HasErrorMessage returns a boolean if a field has been set.
-
 ### GetId
 
 `func (o *ControlPlaneAPIOperation) GetId() string`
@@ -157,6 +133,56 @@ SetId sets Id field to given value.
 `func (o *ControlPlaneAPIOperation) HasId() bool`
 
 HasId returns a boolean if a field has been set.
+
+### GetMessage
+
+`func (o *ControlPlaneAPIOperation) GetMessage() string`
+
+GetMessage returns the Message field if non-nil, zero value otherwise.
+
+### GetMessageOk
+
+`func (o *ControlPlaneAPIOperation) GetMessageOk() (*string, bool)`
+
+GetMessageOk returns a tuple with the Message field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMessage
+
+`func (o *ControlPlaneAPIOperation) SetMessage(v string)`
+
+SetMessage sets Message field to given value.
+
+### HasMessage
+
+`func (o *ControlPlaneAPIOperation) HasMessage() bool`
+
+HasMessage returns a boolean if a field has been set.
+
+### GetMessageLevel
+
+`func (o *ControlPlaneAPIOperation) GetMessageLevel() string`
+
+GetMessageLevel returns the MessageLevel field if non-nil, zero value otherwise.
+
+### GetMessageLevelOk
+
+`func (o *ControlPlaneAPIOperation) GetMessageLevelOk() (*string, bool)`
+
+GetMessageLevelOk returns a tuple with the MessageLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMessageLevel
+
+`func (o *ControlPlaneAPIOperation) SetMessageLevel(v string)`
+
+SetMessageLevel sets MessageLevel field to given value.
+
+### HasMessageLevel
+
+`func (o *ControlPlaneAPIOperation) HasMessageLevel() bool`
+
+HasMessageLevel returns a boolean if a field has been set.
 
 ### GetStatus
 

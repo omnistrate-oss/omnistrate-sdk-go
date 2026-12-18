@@ -50,6 +50,8 @@ type UpgradePath struct {
 	ProductTierId string `json:"productTierId"`
 	// The timestamp when the upgrade path was released.
 	ReleasedAt string `json:"releasedAt"`
+	// The number of instances rolled back to the source version after a failed upgrade. They are also counted in failedCount.
+	RolledBackCount *int64 `json:"rolledBackCount,omitempty"`
 	// The number of instances that are scheduled to upgrade.
 	ScheduledCount *int64 `json:"scheduledCount,omitempty"`
 	// ID of a Service
@@ -74,6 +76,8 @@ type UpgradePath struct {
 	Type string `json:"type"`
 	// The timestamp when the upgrade path was updated.
 	UpdatedAt string `json:"updatedAt"`
+	// What happens to an instance whose upgrade fails. ManualRollForward leaves the instance as the upgrade left it, so it can be fixed by upgrading again. AutoRollback redeploys the instance right away with the source version and the settings it had before the upgrade. Omitted means ManualRollForward.
+	UpgradeFailurePolicy *string `json:"upgradeFailurePolicy,omitempty"`
 	// ID of an Upgrade Path
 	UpgradePathId string `json:"upgradePathId"`
 	AdditionalProperties map[string]interface{}
@@ -540,6 +544,38 @@ func (o *UpgradePath) SetReleasedAt(v string) {
 	o.ReleasedAt = v
 }
 
+// GetRolledBackCount returns the RolledBackCount field value if set, zero value otherwise.
+func (o *UpgradePath) GetRolledBackCount() int64 {
+	if o == nil || IsNil(o.RolledBackCount) {
+		var ret int64
+		return ret
+	}
+	return *o.RolledBackCount
+}
+
+// GetRolledBackCountOk returns a tuple with the RolledBackCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpgradePath) GetRolledBackCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.RolledBackCount) {
+		return nil, false
+	}
+	return o.RolledBackCount, true
+}
+
+// HasRolledBackCount returns a boolean if a field has been set.
+func (o *UpgradePath) HasRolledBackCount() bool {
+	if o != nil && !IsNil(o.RolledBackCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetRolledBackCount gets a reference to the given int64 and assigns it to the RolledBackCount field.
+func (o *UpgradePath) SetRolledBackCount(v int64) {
+	o.RolledBackCount = &v
+}
+
 // GetScheduledCount returns the ScheduledCount field value if set, zero value otherwise.
 func (o *UpgradePath) GetScheduledCount() int64 {
 	if o == nil || IsNil(o.ScheduledCount) {
@@ -844,6 +880,38 @@ func (o *UpgradePath) SetUpdatedAt(v string) {
 	o.UpdatedAt = v
 }
 
+// GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field value if set, zero value otherwise.
+func (o *UpgradePath) GetUpgradeFailurePolicy() string {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		var ret string
+		return ret
+	}
+	return *o.UpgradeFailurePolicy
+}
+
+// GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpgradePath) GetUpgradeFailurePolicyOk() (*string, bool) {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		return nil, false
+	}
+	return o.UpgradeFailurePolicy, true
+}
+
+// HasUpgradeFailurePolicy returns a boolean if a field has been set.
+func (o *UpgradePath) HasUpgradeFailurePolicy() bool {
+	if o != nil && !IsNil(o.UpgradeFailurePolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpgradeFailurePolicy gets a reference to the given string and assigns it to the UpgradeFailurePolicy field.
+func (o *UpgradePath) SetUpgradeFailurePolicy(v string) {
+	o.UpgradeFailurePolicy = &v
+}
+
 // GetUpgradePathId returns the UpgradePathId field value
 func (o *UpgradePath) GetUpgradePathId() string {
 	if o == nil {
@@ -909,6 +977,9 @@ func (o UpgradePath) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["productTierId"] = o.ProductTierId
 	toSerialize["releasedAt"] = o.ReleasedAt
+	if !IsNil(o.RolledBackCount) {
+		toSerialize["rolledBackCount"] = o.RolledBackCount
+	}
 	if !IsNil(o.ScheduledCount) {
 		toSerialize["scheduledCount"] = o.ScheduledCount
 	}
@@ -925,6 +996,9 @@ func (o UpgradePath) ToMap() (map[string]interface{}, error) {
 	toSerialize["totalCount"] = o.TotalCount
 	toSerialize["type"] = o.Type
 	toSerialize["updatedAt"] = o.UpdatedAt
+	if !IsNil(o.UpgradeFailurePolicy) {
+		toSerialize["upgradeFailurePolicy"] = o.UpgradeFailurePolicy
+	}
 	toSerialize["upgradePathId"] = o.UpgradePathId
 
 	for key, value := range o.AdditionalProperties {
@@ -1001,6 +1075,7 @@ func (o *UpgradePath) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "plannedExecutionDate")
 		delete(additionalProperties, "productTierId")
 		delete(additionalProperties, "releasedAt")
+		delete(additionalProperties, "rolledBackCount")
 		delete(additionalProperties, "scheduledCount")
 		delete(additionalProperties, "serviceId")
 		delete(additionalProperties, "skippedCount")
@@ -1013,6 +1088,7 @@ func (o *UpgradePath) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "totalCount")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "upgradeFailurePolicy")
 		delete(additionalProperties, "upgradePathId")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -38,6 +38,8 @@ type CreateUpgradePathRequest struct {
 	TargetVersion string `json:"targetVersion"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
+	// What happens to an instance whose upgrade fails. ManualRollForward leaves the instance as the upgrade left it, so it can be fixed by upgrading again. AutoRollback redeploys the instance right away with the source version and the settings it had before the upgrade. Omitted means ManualRollForward.
+	UpgradeFailurePolicy *string `json:"upgradeFailurePolicy,omitempty"`
 	// The filter to use to choose the instances to upgrade.
 	UpgradeFilters map[string][]string `json:"upgradeFilters"`
 	AdditionalProperties map[string]interface{}
@@ -316,6 +318,38 @@ func (o *CreateUpgradePathRequest) SetToken(v string) {
 	o.Token = v
 }
 
+// GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field value if set, zero value otherwise.
+func (o *CreateUpgradePathRequest) GetUpgradeFailurePolicy() string {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		var ret string
+		return ret
+	}
+	return *o.UpgradeFailurePolicy
+}
+
+// GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateUpgradePathRequest) GetUpgradeFailurePolicyOk() (*string, bool) {
+	if o == nil || IsNil(o.UpgradeFailurePolicy) {
+		return nil, false
+	}
+	return o.UpgradeFailurePolicy, true
+}
+
+// HasUpgradeFailurePolicy returns a boolean if a field has been set.
+func (o *CreateUpgradePathRequest) HasUpgradeFailurePolicy() bool {
+	if o != nil && !IsNil(o.UpgradeFailurePolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpgradeFailurePolicy gets a reference to the given string and assigns it to the UpgradeFailurePolicy field.
+func (o *CreateUpgradePathRequest) SetUpgradeFailurePolicy(v string) {
+	o.UpgradeFailurePolicy = &v
+}
+
 // GetUpgradeFilters returns the UpgradeFilters field value
 func (o *CreateUpgradePathRequest) GetUpgradeFilters() map[string][]string {
 	if o == nil {
@@ -367,6 +401,9 @@ func (o CreateUpgradePathRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["sourceVersion"] = o.SourceVersion
 	toSerialize["targetVersion"] = o.TargetVersion
 	toSerialize["token"] = o.Token
+	if !IsNil(o.UpgradeFailurePolicy) {
+		toSerialize["upgradeFailurePolicy"] = o.UpgradeFailurePolicy
+	}
 	toSerialize["upgradeFilters"] = o.UpgradeFilters
 
 	for key, value := range o.AdditionalProperties {
@@ -425,6 +462,7 @@ func (o *CreateUpgradePathRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "sourceVersion")
 		delete(additionalProperties, "targetVersion")
 		delete(additionalProperties, "token")
+		delete(additionalProperties, "upgradeFailurePolicy")
 		delete(additionalProperties, "upgradeFilters")
 		o.AdditionalProperties = additionalProperties
 	}

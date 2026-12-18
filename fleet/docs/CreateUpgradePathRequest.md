@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **SourceVersion** | **string** | The source version of the upgrade path. | 
 **TargetVersion** | **string** | The target version of the upgrade path. | 
 **Token** | **string** | JWT token used to perform authorization | 
+**UpgradeFailurePolicy** | Pointer to **string** | What happens to an instance whose upgrade fails. ManualRollForward leaves the instance as the upgrade left it, so it can be fixed by upgrading again. AutoRollback redeploys the instance right away with the source version and the settings it had before the upgrade. Omitted means ManualRollForward. | [optional] 
 **UpgradeFilters** | **map[string][]string** | The filter to use to choose the instances to upgrade. | 
 
 ## Methods
@@ -233,6 +234,31 @@ and a boolean to check if the value has been set.
 
 SetToken sets Token field to given value.
 
+
+### GetUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest) GetUpgradeFailurePolicy() string`
+
+GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field if non-nil, zero value otherwise.
+
+### GetUpgradeFailurePolicyOk
+
+`func (o *CreateUpgradePathRequest) GetUpgradeFailurePolicyOk() (*string, bool)`
+
+GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest) SetUpgradeFailurePolicy(v string)`
+
+SetUpgradeFailurePolicy sets UpgradeFailurePolicy field to given value.
+
+### HasUpgradeFailurePolicy
+
+`func (o *CreateUpgradePathRequest) HasUpgradeFailurePolicy() bool`
+
+HasUpgradeFailurePolicy returns a boolean if a field has been set.
 
 ### GetUpgradeFilters
 

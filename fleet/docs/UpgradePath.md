@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **PlannedExecutionDate** | Pointer to **string** | The date when the upgrade was/is planned to be executed. | [optional] 
 **ProductTierId** | **string** | ID of a Product Tier | 
 **ReleasedAt** | **string** | The timestamp when the upgrade path was released. | 
+**RolledBackCount** | Pointer to **int64** | The number of instances rolled back to the source version after a failed upgrade. They are also counted in failedCount. | [optional] 
 **ScheduledCount** | Pointer to **int64** | The number of instances that are scheduled to upgrade. | [optional] 
 **ServiceId** | **string** | ID of a Service | 
 **SkippedCount** | **int64** | The number of instances that are skipped the upgrade. | 
@@ -31,6 +32,7 @@ Name | Type | Description | Notes
 **TotalCount** | **int64** | The total number of instances that are eligible for the upgrade. | 
 **Type** | **string** | The type of the upgrade path. | 
 **UpdatedAt** | **string** | The timestamp when the upgrade path was updated. | 
+**UpgradeFailurePolicy** | Pointer to **string** | What happens to an instance whose upgrade fails. ManualRollForward leaves the instance as the upgrade left it, so it can be fixed by upgrading again. AutoRollback redeploys the instance right away with the source version and the settings it had before the upgrade. Omitted means ManualRollForward. | [optional] 
 **UpgradePathId** | **string** | ID of an Upgrade Path | 
 
 ## Methods
@@ -392,6 +394,31 @@ and a boolean to check if the value has been set.
 SetReleasedAt sets ReleasedAt field to given value.
 
 
+### GetRolledBackCount
+
+`func (o *UpgradePath) GetRolledBackCount() int64`
+
+GetRolledBackCount returns the RolledBackCount field if non-nil, zero value otherwise.
+
+### GetRolledBackCountOk
+
+`func (o *UpgradePath) GetRolledBackCountOk() (*int64, bool)`
+
+GetRolledBackCountOk returns a tuple with the RolledBackCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRolledBackCount
+
+`func (o *UpgradePath) SetRolledBackCount(v int64)`
+
+SetRolledBackCount sets RolledBackCount field to given value.
+
+### HasRolledBackCount
+
+`func (o *UpgradePath) HasRolledBackCount() bool`
+
+HasRolledBackCount returns a boolean if a field has been set.
+
 ### GetScheduledCount
 
 `func (o *UpgradePath) GetScheduledCount() int64`
@@ -641,6 +668,31 @@ and a boolean to check if the value has been set.
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
+
+### GetUpgradeFailurePolicy
+
+`func (o *UpgradePath) GetUpgradeFailurePolicy() string`
+
+GetUpgradeFailurePolicy returns the UpgradeFailurePolicy field if non-nil, zero value otherwise.
+
+### GetUpgradeFailurePolicyOk
+
+`func (o *UpgradePath) GetUpgradeFailurePolicyOk() (*string, bool)`
+
+GetUpgradeFailurePolicyOk returns a tuple with the UpgradeFailurePolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpgradeFailurePolicy
+
+`func (o *UpgradePath) SetUpgradeFailurePolicy(v string)`
+
+SetUpgradeFailurePolicy sets UpgradeFailurePolicy field to given value.
+
+### HasUpgradeFailurePolicy
+
+`func (o *UpgradePath) HasUpgradeFailurePolicy() bool`
+
+HasUpgradeFailurePolicy returns a boolean if a field has been set.
 
 ### GetUpgradePathId
 

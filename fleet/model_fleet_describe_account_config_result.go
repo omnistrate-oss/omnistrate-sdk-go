@@ -20,6 +20,8 @@ var _ MappedNullable = &FleetDescribeAccountConfigResult{}
 
 // FleetDescribeAccountConfigResult Account configuration including the role required to access
 type FleetDescribeAccountConfigResult struct {
+	// The workloads that an account configuration is permitted to host. CONTROL_PLANE and CONTROL_PLANE_AND_DATA_PLANE are supported only for non-BYOC AWS, GCP, and Azure accounts. BYOC/BYOA accounts and accounts for all other cloud providers support DATA_PLANE only.
+	AccountRole *string `json:"accountRole,omitempty"`
 	// The AWS account ID
 	AwsAccountID *string `json:"awsAccountID,omitempty"`
 	// The security role ARN or service account ARN that grants access to operate the infra
@@ -120,6 +122,38 @@ func NewFleetDescribeAccountConfigResult(cloudProviderId string, description str
 func NewFleetDescribeAccountConfigResultWithDefaults() *FleetDescribeAccountConfigResult {
 	this := FleetDescribeAccountConfigResult{}
 	return &this
+}
+
+// GetAccountRole returns the AccountRole field value if set, zero value otherwise.
+func (o *FleetDescribeAccountConfigResult) GetAccountRole() string {
+	if o == nil || IsNil(o.AccountRole) {
+		var ret string
+		return ret
+	}
+	return *o.AccountRole
+}
+
+// GetAccountRoleOk returns a tuple with the AccountRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FleetDescribeAccountConfigResult) GetAccountRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountRole) {
+		return nil, false
+	}
+	return o.AccountRole, true
+}
+
+// HasAccountRole returns a boolean if a field has been set.
+func (o *FleetDescribeAccountConfigResult) HasAccountRole() bool {
+	if o != nil && !IsNil(o.AccountRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountRole gets a reference to the given string and assigns it to the AccountRole field.
+func (o *FleetDescribeAccountConfigResult) SetAccountRole(v string) {
+	o.AccountRole = &v
 }
 
 // GetAwsAccountID returns the AwsAccountID field value if set, zero value otherwise.
@@ -1268,6 +1302,9 @@ func (o FleetDescribeAccountConfigResult) MarshalJSON() ([]byte, error) {
 
 func (o FleetDescribeAccountConfigResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountRole) {
+		toSerialize["accountRole"] = o.AccountRole
+	}
 	if !IsNil(o.AwsAccountID) {
 		toSerialize["awsAccountID"] = o.AwsAccountID
 	}
@@ -1415,6 +1452,7 @@ func (o *FleetDescribeAccountConfigResult) UnmarshalJSON(data []byte) (err error
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accountRole")
 		delete(additionalProperties, "awsAccountID")
 		delete(additionalProperties, "awsBootstrapRoleARN")
 		delete(additionalProperties, "awsBootstrapShellCommand")

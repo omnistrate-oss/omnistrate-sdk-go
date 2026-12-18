@@ -1137,7 +1137,6 @@ Class | Method | HTTP request | Description
  - [ResourceInstanceCustomWorkflowResult](docs/ResourceInstanceCustomWorkflowResult.md)
  - [ResourceInstanceFilterGroup](docs/ResourceInstanceFilterGroup.md)
  - [ResourceInstanceMetadata](docs/ResourceInstanceMetadata.md)
- - [ResourceInstanceProvisionerSetupKitRequest](docs/ResourceInstanceProvisionerSetupKitRequest.md)
  - [ResourceInstanceSearchFilters](docs/ResourceInstanceSearchFilters.md)
  - [ResourceInstanceSearchRecord](docs/ResourceInstanceSearchRecord.md)
  - [ResourceInstanceSupportedOperation](docs/ResourceInstanceSupportedOperation.md)

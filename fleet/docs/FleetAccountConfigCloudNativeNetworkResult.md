@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | The name of the cloud native network | [optional] 
 **PrivateSubnets** | Pointer to [**[]SubnetDetail**](SubnetDetail.md) | Private subnets in this cloud native network | [optional] 
 **PublicSubnets** | Pointer to [**[]SubnetDetail**](SubnetDetail.md) | Public subnets in this cloud native network | [optional] 
-**Region** | **string** | The cloud region where the network resides | 
+**Region** | **string** | The deployment region represented by this registration. For GCP, a global VPC can have one registration per region, each containing that region&#39;s subnetworks and host clusters. | 
 **Status** | **string** | The validation status of a cloud native network registered under an account configuration | 
 **StatusMessage** | Pointer to **string** | Detailed status message | [optional] 
 **SupportsPrivateDeployment** | Pointer to **bool** | Whether this network supports private deployments (has private subnets with egress) | [optional] 

@@ -314,23 +314,6 @@ func Test_v1_ResourceInstanceApiAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ResourceInstanceApiAPIService ResourceInstanceApiResourceInstanceProvisionerSetupKit", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var serviceProviderId string
-		var serviceKey string
-		var serviceAPIVersion string
-		var serviceEnvironmentKey string
-		var serviceModelKey string
-
-		httpRes, err := apiClient.ResourceInstanceApiAPI.ResourceInstanceApiResourceInstanceProvisionerSetupKit(context.Background(), serviceProviderId, serviceKey, serviceAPIVersion, serviceEnvironmentKey, serviceModelKey).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test ResourceInstanceApiAPIService ResourceInstanceApiRestartResourceInstance", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -891,7 +891,6 @@ docs/ResourceInstanceCustomWorkflowRequest.md
 docs/ResourceInstanceCustomWorkflowResult.md
 docs/ResourceInstanceFilterGroup.md
 docs/ResourceInstanceMetadata.md
-docs/ResourceInstanceProvisionerSetupKitRequest.md
 docs/ResourceInstanceSearchFilters.md
 docs/ResourceInstanceSearchRecord.md
 docs/ResourceInstanceSupportedOperation.md
@@ -1903,7 +1902,6 @@ model_resource_instance_custom_workflow_request.go
 model_resource_instance_custom_workflow_result.go
 model_resource_instance_filter_group.go
 model_resource_instance_metadata.go
-model_resource_instance_provisioner_setup_kit_request.go
 model_resource_instance_search_filters.go
 model_resource_instance_search_record.go
 model_resource_instance_supported_operation.go

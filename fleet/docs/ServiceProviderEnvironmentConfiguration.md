@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AccountConfigs** | Pointer to [**[]AccountConfigSummary**](AccountConfigSummary.md) | The account configurations associated with this environment and cloud provider. | [optional] 
 **Amenities** | Pointer to [**[]Amenity**](Amenity.md) | The amenities configured for deployment cells in this environment. | [optional] 
 **ManagedReleaseVersion** | Pointer to **string** | Managed artifact release selection for this environment and cloud provider: autoUpgrade for automatic release selection, or the pinned bundle version. | [optional] 
+**ManualSync** | Pointer to **bool** | Whether private managed artifact syncs for this environment and cloud provider are MANUAL. This is the only setting that makes a sync MANUAL; when false, an account that disables automatic private artifact publication or a denied copy results in FAILED. Manual sync cannot be combined with autoUpgrade. Like any unpinned template, an unpinned template with manual sync uses the newest published release from public managed artifacts until a release is READY, then the newest release READY for the organization. | [optional] 
 **WorkloadIdentities** | Pointer to [**[]ManagedWorkloadIdentity**](ManagedWorkloadIdentity.md) | The managed workload identities available in the deployment cell. | [optional] 
 **WorkloadIdentitiesStatuses** | Pointer to [**map[string]map[string][]string**](map.md) | The account configuration IDs grouped by managed workload identity identifier and workload identity status. | [optional] 
 
@@ -103,6 +104,31 @@ SetManagedReleaseVersion sets ManagedReleaseVersion field to given value.
 `func (o *ServiceProviderEnvironmentConfiguration) HasManagedReleaseVersion() bool`
 
 HasManagedReleaseVersion returns a boolean if a field has been set.
+
+### GetManualSync
+
+`func (o *ServiceProviderEnvironmentConfiguration) GetManualSync() bool`
+
+GetManualSync returns the ManualSync field if non-nil, zero value otherwise.
+
+### GetManualSyncOk
+
+`func (o *ServiceProviderEnvironmentConfiguration) GetManualSyncOk() (*bool, bool)`
+
+GetManualSyncOk returns a tuple with the ManualSync field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManualSync
+
+`func (o *ServiceProviderEnvironmentConfiguration) SetManualSync(v bool)`
+
+SetManualSync sets ManualSync field to given value.
+
+### HasManualSync
+
+`func (o *ServiceProviderEnvironmentConfiguration) HasManualSync() bool`
+
+HasManualSync returns a boolean if a field has been set.
 
 ### GetWorkloadIdentities
 
