@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **Status** | Pointer to **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters. | [optional] 
 **TargetId** | Pointer to **string** |  | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
-**UpdatedAfter** | Pointer to **time.Time** |  | [optional] 
-**UpdatedBefore** | Pointer to **time.Time** |  | [optional] 
+**UpdatedAfter** | Pointer to **time.Time** | Only syncs updated at or after this RFC3339 instant | [optional] 
+**UpdatedBefore** | Pointer to **time.Time** | Only syncs updated before this RFC3339 instant. Must be later than updatedAfter | [optional] 
 
 ## Methods
 

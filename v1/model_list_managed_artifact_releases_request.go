@@ -25,7 +25,9 @@ type ListManagedArtifactReleasesRequest struct {
 	Limit *int64 `json:"limit,omitempty"`
 	// Opaque token returned by the previous list response.
 	NextPageToken *string `json:"nextPageToken,omitempty"`
+	// Only releases published at or after this RFC3339 instant
 	ReleasedAfter *time.Time `json:"releasedAfter,omitempty"`
+	// Only releases published before this RFC3339 instant. Must be later than releasedAfter
 	ReleasedBefore *time.Time `json:"releasedBefore,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`

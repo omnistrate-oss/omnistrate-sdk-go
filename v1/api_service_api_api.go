@@ -127,7 +127,8 @@ type ServiceApiApiAPI interface {
 	ServiceApiApiReleaseServiceAPI(ctx context.Context, serviceId string, id string) ApiServiceApiApiReleaseServiceAPIRequest
 
 	// ServiceApiApiReleaseServiceAPIExecute executes the request
-	ServiceApiApiReleaseServiceAPIExecute(r ApiServiceApiApiReleaseServiceAPIRequest) (*http.Response, error)
+	//  @return ReleaseServiceAPIResult
+	ServiceApiApiReleaseServiceAPIExecute(r ApiServiceApiApiReleaseServiceAPIRequest) (*ReleaseServiceAPIResult, *http.Response, error)
 
 	/*
 	ServiceApiApiUpdateServiceAPI UpdateServiceAPI service-api-api
@@ -1343,7 +1344,7 @@ func (r ApiServiceApiApiReleaseServiceAPIRequest) ReleaseServiceAPIRequest2(rele
 	return r
 }
 
-func (r ApiServiceApiApiReleaseServiceAPIRequest) Execute() (*http.Response, error) {
+func (r ApiServiceApiApiReleaseServiceAPIRequest) Execute() (*ReleaseServiceAPIResult, *http.Response, error) {
 	return r.ApiService.ServiceApiApiReleaseServiceAPIExecute(r)
 }
 
@@ -1365,16 +1366,18 @@ func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPI(ctx context.Con
 }
 
 // Execute executes the request
-func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiServiceApiApiReleaseServiceAPIRequest) (*http.Response, error) {
+//  @return ReleaseServiceAPIResult
+func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiServiceApiApiReleaseServiceAPIRequest) (*ReleaseServiceAPIResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
+		localVarReturnValue  *ReleaseServiceAPIResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServiceApiApiAPIService.ServiceApiApiReleaseServiceAPI")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/2022-09-01-00/service/{serviceId}/service-api/{id}/release"
@@ -1385,7 +1388,7 @@ func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiSer
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.releaseServiceAPIRequest2 == nil {
-		return nil, reportError("releaseServiceAPIRequest2 is required and must be specified")
+		return localVarReturnValue, nil, reportError("releaseServiceAPIRequest2 is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1398,7 +1401,7 @@ func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiSer
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/vnd.goa.error"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/vnd.goa.error"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -1409,19 +1412,19 @@ func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiSer
 	localVarPostBody = r.releaseServiceAPIRequest2
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return nil, err
+		return localVarReturnValue, nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -1434,70 +1437,79 @@ func (a *ServiceApiApiAPIService) ServiceApiApiReleaseServiceAPIExecute(r ApiSer
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
-	return localVarHTTPResponse, nil
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type ApiServiceApiApiUpdateServiceAPIRequest struct {

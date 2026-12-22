@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**DeprecatedTargetCount** | Pointer to **int64** | Number of targets on which the release is deprecated: its artifacts were removed from the target&#39;s private registry. It must be synchronized again before it can be used. | [optional] 
 **FailedTargetCount** | **int64** |  | 
 **InProgressTargetCount** | **int64** |  | 
 **ManualTargetCount** | Pointer to **int64** | Number of targets waiting for customer-managed artifact copy. | [optional] 
@@ -30,6 +31,31 @@ will change when the set of required properties is changed
 NewManagedArtifactTargetStatusSummaryWithDefaults instantiates a new ManagedArtifactTargetStatusSummary object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDeprecatedTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) GetDeprecatedTargetCount() int64`
+
+GetDeprecatedTargetCount returns the DeprecatedTargetCount field if non-nil, zero value otherwise.
+
+### GetDeprecatedTargetCountOk
+
+`func (o *ManagedArtifactTargetStatusSummary) GetDeprecatedTargetCountOk() (*int64, bool)`
+
+GetDeprecatedTargetCountOk returns a tuple with the DeprecatedTargetCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeprecatedTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) SetDeprecatedTargetCount(v int64)`
+
+SetDeprecatedTargetCount sets DeprecatedTargetCount field to given value.
+
+### HasDeprecatedTargetCount
+
+`func (o *ManagedArtifactTargetStatusSummary) HasDeprecatedTargetCount() bool`
+
+HasDeprecatedTargetCount returns a boolean if a field has been set.
 
 ### GetFailedTargetCount
 

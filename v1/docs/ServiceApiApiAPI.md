@@ -512,7 +512,7 @@ Name | Type | Description  | Notes
 
 ## ServiceApiApiReleaseServiceAPI
 
-> ServiceApiApiReleaseServiceAPI(ctx, serviceId, id).ReleaseServiceAPIRequest2(releaseServiceAPIRequest2).Execute()
+> ReleaseServiceAPIResult ServiceApiApiReleaseServiceAPI(ctx, serviceId, id).ReleaseServiceAPIRequest2(releaseServiceAPIRequest2).Execute()
 
 ReleaseServiceAPI service-api-api
 
@@ -535,11 +535,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI(context.Background(), serviceId, id).ReleaseServiceAPIRequest2(releaseServiceAPIRequest2).Execute()
+	resp, r, err := apiClient.ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI(context.Background(), serviceId, id).ReleaseServiceAPIRequest2(releaseServiceAPIRequest2).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `ServiceApiApiReleaseServiceAPI`: ReleaseServiceAPIResult
+	fmt.Fprintf(os.Stdout, "Response from `ServiceApiApiAPI.ServiceApiApiReleaseServiceAPI`: %v\n", resp)
 }
 ```
 
@@ -565,7 +567,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
- (empty response body)
+[**ReleaseServiceAPIResult**](ReleaseServiceAPIResult.md)
 
 ### Authorization
 
@@ -574,7 +576,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/vnd.goa.error
+- **Accept**: application/json, application/vnd.goa.error
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

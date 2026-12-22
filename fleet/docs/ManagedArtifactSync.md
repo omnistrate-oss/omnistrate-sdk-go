@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **LastTransitionTime** | Pointer to **time.Time** |  | [optional] 
 **ManualCopyPlan** | Pointer to [**ManagedArtifactManualCopyPlan**](ManagedArtifactManualCopyPlan.md) |  | [optional] 
 **RegistryType** | Pointer to **string** | Registry destination kind. Known values are PRIVATE_ECR for provisioner-target syncs and PUBLIC_ECR for account-scoped public publications. Clients must tolerate additional values; the service validates supported request kinds. | [optional] 
-**Status** | **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED and MANUAL. MANUAL means a private destination must be populated by the customer. Clients must tolerate additional values; the service validates supported status filters. | 
+**Status** | **string** | Lifecycle status for one private provisioner-target sync or public account publication. Known values are PENDING, IN_PROGRESS, READY, FAILED, SKIPPED, MANUAL and DEPRECATED. MANUAL means a private destination must be populated by the customer. DEPRECATED means the release&#39;s artifacts were removed from the private destination. It must be synchronized again before it can be used. Clients must tolerate additional values; the service validates supported status filters. | 
 **Target** | Pointer to [**ManagedArtifactTarget**](ManagedArtifactTarget.md) |  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** |  | [optional] 
 

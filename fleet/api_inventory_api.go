@@ -129,6 +129,23 @@ type InventoryApiAPI interface {
 	InventoryApiChangeUpgradePathTargetVersionExecute(r ApiInventoryApiChangeUpgradePathTargetVersionRequest) (*UpgradePath, *http.Response, error)
 
 	/*
+	InventoryApiChangeUpgradePathUpgradePolicy ChangeUpgradePathUpgradePolicy inventory-api
+
+	Change the upgrade policy of an upgrade path that is scheduled for later and hasn't started. Each setting is optional and keeps its current value when omitted; at least one is required.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param serviceId The service ID this workflow belongs to.
+	@param productTierId The product tier ID that this upgrade path belongs to
+	@param upgradePathId The upgrade path ID
+	@return ApiInventoryApiChangeUpgradePathUpgradePolicyRequest
+	*/
+	InventoryApiChangeUpgradePathUpgradePolicy(ctx context.Context, serviceId string, productTierId string, upgradePathId string) ApiInventoryApiChangeUpgradePathUpgradePolicyRequest
+
+	// InventoryApiChangeUpgradePathUpgradePolicyExecute executes the request
+	//  @return UpgradePath
+	InventoryApiChangeUpgradePathUpgradePolicyExecute(r ApiInventoryApiChangeUpgradePathUpgradePolicyRequest) (*UpgradePath, *http.Response, error)
+
+	/*
 	InventoryApiCopyResourceInstanceSnapshot CopyResourceInstanceSnapshot inventory-api
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -2632,6 +2649,193 @@ func (a *InventoryApiAPIService) InventoryApiChangeUpgradePathTargetVersionExecu
 	}
 	// body params
 	localVarPostBody = r.changeUpgradePathTargetVersionRequest2
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiInventoryApiChangeUpgradePathUpgradePolicyRequest struct {
+	ctx context.Context
+	ApiService InventoryApiAPI
+	serviceId string
+	productTierId string
+	upgradePathId string
+	changeUpgradePathUpgradePolicyRequest2 *ChangeUpgradePathUpgradePolicyRequest2
+}
+
+func (r ApiInventoryApiChangeUpgradePathUpgradePolicyRequest) ChangeUpgradePathUpgradePolicyRequest2(changeUpgradePathUpgradePolicyRequest2 ChangeUpgradePathUpgradePolicyRequest2) ApiInventoryApiChangeUpgradePathUpgradePolicyRequest {
+	r.changeUpgradePathUpgradePolicyRequest2 = &changeUpgradePathUpgradePolicyRequest2
+	return r
+}
+
+func (r ApiInventoryApiChangeUpgradePathUpgradePolicyRequest) Execute() (*UpgradePath, *http.Response, error) {
+	return r.ApiService.InventoryApiChangeUpgradePathUpgradePolicyExecute(r)
+}
+
+/*
+InventoryApiChangeUpgradePathUpgradePolicy ChangeUpgradePathUpgradePolicy inventory-api
+
+Change the upgrade policy of an upgrade path that is scheduled for later and hasn't started. Each setting is optional and keeps its current value when omitted; at least one is required.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serviceId The service ID this workflow belongs to.
+ @param productTierId The product tier ID that this upgrade path belongs to
+ @param upgradePathId The upgrade path ID
+ @return ApiInventoryApiChangeUpgradePathUpgradePolicyRequest
+*/
+func (a *InventoryApiAPIService) InventoryApiChangeUpgradePathUpgradePolicy(ctx context.Context, serviceId string, productTierId string, upgradePathId string) ApiInventoryApiChangeUpgradePathUpgradePolicyRequest {
+	return ApiInventoryApiChangeUpgradePathUpgradePolicyRequest{
+		ApiService: a,
+		ctx: ctx,
+		serviceId: serviceId,
+		productTierId: productTierId,
+		upgradePathId: upgradePathId,
+	}
+}
+
+// Execute executes the request
+//  @return UpgradePath
+func (a *InventoryApiAPIService) InventoryApiChangeUpgradePathUpgradePolicyExecute(r ApiInventoryApiChangeUpgradePathUpgradePolicyRequest) (*UpgradePath, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpgradePath
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InventoryApiAPIService.InventoryApiChangeUpgradePathUpgradePolicy")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/2022-09-01-00/fleet/service/{serviceId}/productTier/{productTierId}/upgrade-path/{upgradePathId}/upgrade-policy"
+	localVarPath = strings.Replace(localVarPath, "{"+"serviceId"+"}", url.PathEscape(parameterValueToString(r.serviceId, "serviceId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"productTierId"+"}", url.PathEscape(parameterValueToString(r.productTierId, "productTierId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"upgradePathId"+"}", url.PathEscape(parameterValueToString(r.upgradePathId, "upgradePathId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.changeUpgradePathUpgradePolicyRequest2 == nil {
+		return localVarReturnValue, nil, reportError("changeUpgradePathUpgradePolicyRequest2 is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/vnd.goa.error"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.changeUpgradePathUpgradePolicyRequest2
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

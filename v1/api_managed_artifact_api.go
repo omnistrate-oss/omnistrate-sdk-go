@@ -637,11 +637,13 @@ func (r ApiManagedArtifactApiListManagedArtifactReleasesRequest) BundleVersion(b
 	return r
 }
 
+// Only releases published at or after this RFC3339 instant
 func (r ApiManagedArtifactApiListManagedArtifactReleasesRequest) ReleasedAfter(releasedAfter time.Time) ApiManagedArtifactApiListManagedArtifactReleasesRequest {
 	r.releasedAfter = &releasedAfter
 	return r
 }
 
+// Only releases published before this RFC3339 instant. Must be later than releasedAfter
 func (r ApiManagedArtifactApiListManagedArtifactReleasesRequest) ReleasedBefore(releasedBefore time.Time) ApiManagedArtifactApiListManagedArtifactReleasesRequest {
 	r.releasedBefore = &releasedBefore
 	return r
@@ -854,11 +856,13 @@ func (r ApiManagedArtifactApiListManagedArtifactSyncsRequest) TargetId(targetId 
 	return r
 }
 
+// Only syncs updated at or after this RFC3339 instant
 func (r ApiManagedArtifactApiListManagedArtifactSyncsRequest) UpdatedAfter(updatedAfter time.Time) ApiManagedArtifactApiListManagedArtifactSyncsRequest {
 	r.updatedAfter = &updatedAfter
 	return r
 }
 
+// Only syncs updated before this RFC3339 instant. Must be later than updatedAfter
 func (r ApiManagedArtifactApiListManagedArtifactSyncsRequest) UpdatedBefore(updatedBefore time.Time) ApiManagedArtifactApiListManagedArtifactSyncsRequest {
 	r.updatedBefore = &updatedBefore
 	return r

@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **BundleVersion** | Pointer to **string** |  | [optional] 
 **Limit** | Pointer to **int64** |  | [optional] [default to 20]
 **NextPageToken** | Pointer to **string** | Opaque token returned by the previous list response. | [optional] 
-**ReleasedAfter** | Pointer to **time.Time** |  | [optional] 
-**ReleasedBefore** | Pointer to **time.Time** |  | [optional] 
+**ReleasedAfter** | Pointer to **time.Time** | Only releases published at or after this RFC3339 instant | [optional] 
+**ReleasedBefore** | Pointer to **time.Time** | Only releases published before this RFC3339 instant. Must be later than releasedAfter | [optional] 
 **Token** | **string** | JWT token used to perform authorization | 
 
 ## Methods

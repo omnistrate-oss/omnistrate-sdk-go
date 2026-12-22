@@ -179,8 +179,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID
 	id := "ic-12345678" // string | Infra Config ID to operate on
-	productTierVersion := "Architecto totam ut explicabo qui." // string | Product tier version of the infra config to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the infra config to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Quibusdam accusamus ratione." // string | Product tier version of the infra config to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the infra config to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
