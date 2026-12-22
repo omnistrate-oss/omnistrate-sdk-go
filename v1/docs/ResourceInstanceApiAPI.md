@@ -613,8 +613,8 @@ func main() {
 	resourceKey := "mysql" // string | The resource key
 	id := "instance-abcd1234" // string | The instance ID
 	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
-	limit := int64(167) // int64 | Maximum number of changes to return in one page (optional) (default to 100)
-	nextPageToken := "cwg" // string | Continuation token bound to the provider, instance, and requested period (optional)
+	limit := int64(600) // int64 | Maximum number of changes to return in one page (optional) (default to 100)
+	nextPageToken := "32g" // string | Continuation token bound to the provider, instance, and requested period (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2085,7 +2085,7 @@ import (
 
 func main() {
 	id := "instance-abcd1234" // string | The instance ID
-	upgradeResourceInstanceVersionRequest2 := *openapiclient.NewUpgradeResourceInstanceVersionRequest2("premium", "mysql", "v1", "dev", "service-orchestration", "hosted", "Similique similique.") // UpgradeResourceInstanceVersionRequest2 | 
+	upgradeResourceInstanceVersionRequest2 := *openapiclient.NewUpgradeResourceInstanceVersionRequest2("premium", "mysql", "v1", "dev", "service-orchestration", "hosted", "Et quod ea velit.") // UpgradeResourceInstanceVersionRequest2 | 
 	subscriptionId := "sub-abcd1234" // string | Subscription Id (optional)
 
 	configuration := openapiclient.NewConfiguration()

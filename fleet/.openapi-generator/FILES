@@ -58,6 +58,7 @@ docs/BuildServiceFromComposeSpecRequest.md
 docs/BuildServiceFromComposeSpecResult.md
 docs/BuildServiceFromServicePlanSpecRequest.md
 docs/BuildServiceFromServicePlanSpecResult.md
+docs/BuildWarning.md
 docs/CancelHostClusterDeploymentRequest.md
 docs/CancelSubscriptionRequestRequest.md
 docs/CancelUpgradePathRequest.md
@@ -68,6 +69,8 @@ docs/ChangeSet.md
 docs/ChangeSummary.md
 docs/ChangeUpgradePathTargetVersionRequest.md
 docs/ChangeUpgradePathTargetVersionRequest2.md
+docs/ChangeUpgradePathUpgradePolicyRequest.md
+docs/ChangeUpgradePathUpgradePolicyRequest2.md
 docs/ChangeUserRoleRequest.md
 docs/Channel.md
 docs/ChannelEventHistoryRequest.md
@@ -1082,6 +1085,7 @@ model_build_service_from_compose_spec_request.go
 model_build_service_from_compose_spec_result.go
 model_build_service_from_service_plan_spec_request.go
 model_build_service_from_service_plan_spec_result.go
+model_build_warning.go
 model_cancel_host_cluster_deployment_request.go
 model_cancel_subscription_request_request.go
 model_cancel_upgrade_path_request.go
@@ -1092,6 +1096,8 @@ model_change_set.go
 model_change_summary.go
 model_change_upgrade_path_target_version_request.go
 model_change_upgrade_path_target_version_request2.go
+model_change_upgrade_path_upgrade_policy_request.go
+model_change_upgrade_path_upgrade_policy_request2.go
 model_change_user_role_request.go
 model_channel.go
 model_channel_event_history_request.go

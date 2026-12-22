@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Apis** | Pointer to **[]string** | Restricts the input parameter to the listed API surfaces. The only supported value is fleet, which hides the parameter from the consumption API. Omission means available on all APIs. | [optional] 
+**Apis** | Pointer to **[]string** | Restricts where the input parameter is available. The only supported value is internal, which hides the parameter from the consumption API. Omission means available on all APIs. | [optional] 
 **CloudProviders** | Pointer to **[]string** | List of cloud providers where the input parameter is applicable | [optional] 
 
 ## Methods

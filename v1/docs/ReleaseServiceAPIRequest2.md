@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **DryRun** | Pointer to **bool** | When true, performs a dry run of the release operation without making any actual changes to the current pending changes and the service API. | [optional] [default to false]
 **IsPreferred** | Pointer to **bool** | Indicates whether this version set is preferred. | [optional] [default to false]
 **ProductTierId** | Pointer to **string** | The product tier ID | [optional] 
+**Strict** | Pointer to **bool** | If set to true, the build fails when it finds a problem that it would otherwise return as a warning | [optional] [default to false]
 **VersionSetName** | Pointer to **string** | The name of the version set to release | [optional] 
 **VersionSetType** | Pointer to **string** | The version-set type of the product-tier. | [optional] 
 
@@ -129,6 +130,31 @@ SetProductTierId sets ProductTierId field to given value.
 `func (o *ReleaseServiceAPIRequest2) HasProductTierId() bool`
 
 HasProductTierId returns a boolean if a field has been set.
+
+### GetStrict
+
+`func (o *ReleaseServiceAPIRequest2) GetStrict() bool`
+
+GetStrict returns the Strict field if non-nil, zero value otherwise.
+
+### GetStrictOk
+
+`func (o *ReleaseServiceAPIRequest2) GetStrictOk() (*bool, bool)`
+
+GetStrictOk returns a tuple with the Strict field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStrict
+
+`func (o *ReleaseServiceAPIRequest2) SetStrict(v bool)`
+
+SetStrict sets Strict field to given value.
+
+### HasStrict
+
+`func (o *ReleaseServiceAPIRequest2) HasStrict() bool`
+
+HasStrict returns a boolean if a field has been set.
 
 ### GetVersionSetName
 

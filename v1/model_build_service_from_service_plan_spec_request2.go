@@ -42,6 +42,8 @@ type BuildServiceFromServicePlanSpecRequest2 struct {
 	ReleaseVersionName *string `json:"releaseVersionName,omitempty"`
 	// The logo for the service
 	ServiceLogoURL *string `json:"serviceLogoURL,omitempty"`
+	// If set to true, the build fails when it finds a problem that it would otherwise return as a warning
+	Strict *bool `json:"strict,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -55,6 +57,8 @@ func NewBuildServiceFromServicePlanSpecRequest2(fileContent string, name string)
 	this := BuildServiceFromServicePlanSpecRequest2{}
 	this.FileContent = fileContent
 	this.Name = name
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -63,6 +67,8 @@ func NewBuildServiceFromServicePlanSpecRequest2(fileContent string, name string)
 // but it doesn't guarantee that properties required by API are set
 func NewBuildServiceFromServicePlanSpecRequest2WithDefaults() *BuildServiceFromServicePlanSpecRequest2 {
 	this := BuildServiceFromServicePlanSpecRequest2{}
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -321,6 +327,29 @@ func (o *BuildServiceFromServicePlanSpecRequest2) SetServiceLogoURL(v string) {
 	o.ServiceLogoURL = &v
 }
 
+// GetStrict returns the Strict field value if set, zero value otherwise.
+func (o *BuildServiceFromServicePlanSpecRequest2) GetStrict() bool {
+	if o == nil || IsNil(o.Strict) {
+		var ret bool
+		return ret
+	}
+	return *o.Strict
+}
+
+// GetStrictOk returns a tuple with the Strict field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BuildServiceFromServicePlanSpecRequest2) GetStrictOk() (*bool, bool) {
+	if o == nil || IsNil(o.Strict) {
+		return nil, false
+	}
+	return o.Strict, true
+}
+
+// SetStrict gets a reference to the given bool and assigns it to the Strict field.
+func (o *BuildServiceFromServicePlanSpecRequest2) SetStrict(v bool) {
+	o.Strict = &v
+}
+
 func (o BuildServiceFromServicePlanSpecRequest2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -359,6 +388,9 @@ func (o BuildServiceFromServicePlanSpecRequest2) ToMap() (map[string]interface{}
 	}
 	if !IsNil(o.ServiceLogoURL) {
 		toSerialize["serviceLogoURL"] = o.ServiceLogoURL
+	}
+	if !IsNil(o.Strict) {
+		toSerialize["strict"] = o.Strict
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -415,6 +447,7 @@ func (o *BuildServiceFromServicePlanSpecRequest2) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "releaseAsPreferred")
 		delete(additionalProperties, "releaseVersionName")
 		delete(additionalProperties, "serviceLogoURL")
+		delete(additionalProperties, "strict")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **IsPreferred** | Pointer to **bool** | Indicates whether this version set is preferred. | [optional] [default to false]
 **ProductTierId** | Pointer to **string** | ID of a Product Tier | [optional] 
 **ServiceId** | **string** | ID of a Service | 
+**Strict** | Pointer to **bool** | If set to true, the build fails when it finds a problem that it would otherwise return as a warning | [optional] [default to false]
 **Token** | **string** | JWT token used to perform authorization | 
 **VersionSetName** | Pointer to **string** | The name of the version set to release | [optional] 
 **VersionSetType** | Pointer to **string** | The version-set type of the product-tier. | [optional] 
@@ -172,6 +173,31 @@ and a boolean to check if the value has been set.
 
 SetServiceId sets ServiceId field to given value.
 
+
+### GetStrict
+
+`func (o *ReleaseServiceAPIRequest) GetStrict() bool`
+
+GetStrict returns the Strict field if non-nil, zero value otherwise.
+
+### GetStrictOk
+
+`func (o *ReleaseServiceAPIRequest) GetStrictOk() (*bool, bool)`
+
+GetStrictOk returns a tuple with the Strict field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStrict
+
+`func (o *ReleaseServiceAPIRequest) SetStrict(v bool)`
+
+SetStrict sets Strict field to given value.
+
+### HasStrict
+
+`func (o *ReleaseServiceAPIRequest) HasStrict() bool`
+
+HasStrict returns a boolean if a field has been set.
 
 ### GetToken
 

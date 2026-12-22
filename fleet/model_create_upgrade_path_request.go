@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateUpgradePathRequest{}
 
 // CreateUpgradePathRequest struct for CreateUpgradePathRequest
 type CreateUpgradePathRequest struct {
-	// Configuration overrides for the upgrade path per adopted instance ID. This currently only includes custom Helm chart values and Helm runtime configurations.
+	// Configuration overrides for the upgrade: a map of instance ID to resource key to override. customHelmValues replaces the plan's Helm values for that resource, as in the one-off patch. As there, other fields, including customHelmRuntimeConfiguration, are ignored, and a value of the wrong type is rejected. Overrides for an instance the upgrade leaves out are not used.
 	ConfigurationOverrides map[string]interface{} `json:"configurationOverrides,omitempty"`
 	// The maximum number of instances that can be upgraded concurrently. If not specified, falls back to the deployment configuration setting.
 	MaxConcurrentUpgrades *int64 `json:"maxConcurrentUpgrades,omitempty"`

@@ -251,8 +251,8 @@ import (
 
 func main() {
 	bundleVersion := "r6729953" // string |  (optional)
-	releasedAfter := time.Now() // time.Time |  (optional)
-	releasedBefore := time.Now() // time.Time |  (optional)
+	releasedAfter := time.Now() // time.Time | Only releases published at or after this RFC3339 instant (optional)
+	releasedBefore := time.Now() // time.Time | Only releases published before this RFC3339 instant. Must be later than releasedAfter (optional)
 	limit := int64(7) // int64 |  (optional) (default to 20)
 	nextPageToken := "blj" // string | Opaque token returned by the previous list response. (optional)
 
@@ -280,8 +280,8 @@ Other parameters are passed through a pointer to a apiManagedArtifactApiListMana
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bundleVersion** | **string** |  | 
- **releasedAfter** | **time.Time** |  | 
- **releasedBefore** | **time.Time** |  | 
+ **releasedAfter** | **time.Time** | Only releases published at or after this RFC3339 instant | 
+ **releasedBefore** | **time.Time** | Only releases published before this RFC3339 instant. Must be later than releasedAfter | 
  **limit** | **int64** |  | [default to 20]
  **nextPageToken** | **string** | Opaque token returned by the previous list response. | 
 
@@ -330,8 +330,8 @@ func main() {
 	bundleVersion := "r3076035" // string |  (optional)
 	status := "PENDING|IN_PROGRESS|READY|FAILED|SKIPPED|MANUAL" // string |  (optional)
 	targetId := "r" // string |  (optional)
-	updatedAfter := time.Now() // time.Time |  (optional)
-	updatedBefore := time.Now() // time.Time |  (optional)
+	updatedAfter := time.Now() // time.Time | Only syncs updated at or after this RFC3339 instant (optional)
+	updatedBefore := time.Now() // time.Time | Only syncs updated before this RFC3339 instant. Must be later than updatedAfter (optional)
 	limit := int64(9) // int64 |  (optional) (default to 20)
 	nextPageToken := "lak" // string | Opaque token returned by the previous list response. (optional)
 
@@ -363,8 +363,8 @@ Name | Type | Description  | Notes
  **bundleVersion** | **string** |  | 
  **status** | **string** |  | 
  **targetId** | **string** |  | 
- **updatedAfter** | **time.Time** |  | 
- **updatedBefore** | **time.Time** |  | 
+ **updatedAfter** | **time.Time** | Only syncs updated at or after this RFC3339 instant | 
+ **updatedBefore** | **time.Time** | Only syncs updated before this RFC3339 instant. Must be later than updatedAfter | 
  **limit** | **int64** |  | [default to 20]
  **nextPageToken** | **string** | Opaque token returned by the previous list response. | 
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &InputParameterScope{}
 
 // InputParameterScope Scope of the input parameter
 type InputParameterScope struct {
-	// Restricts the input parameter to the listed API surfaces. The only supported value is fleet, which hides the parameter from the consumption API. Omission means available on all APIs.
+	// Restricts where the input parameter is available. The only supported value is internal, which hides the parameter from the consumption API. Omission means available on all APIs.
 	Apis []string `json:"apis,omitempty"`
 	// List of cloud providers where the input parameter is applicable
 	CloudProviders []string `json:"cloudProviders,omitempty"`

@@ -175,8 +175,8 @@ import (
 func main() {
 	serviceId := "s-12345678" // string | The service ID
 	id := "imgc-12345678" // string | The image configuration ID
-	productTierVersion := "Rem voluptatem quia rerum dignissimos." // string | Product tier version of the image config to describe. If not specified, the latest version is described. (optional)
-	productTierId := "Ad a officiis est nobis debitis eos." // string | ProductTierId of the image config to describe. Needs to specified in combination with the product tier version (optional)
+	productTierVersion := "Labore et et officiis ut ex." // string | Product tier version of the image config to describe. If not specified, the latest version is described. (optional)
+	productTierId := "Debitis eos qui praesentium." // string | ProductTierId of the image config to describe. Needs to specified in combination with the product tier version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

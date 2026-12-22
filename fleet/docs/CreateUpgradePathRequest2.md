@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConfigurationOverrides** | Pointer to **map[string]interface{}** | Configuration overrides for the upgrade path per adopted instance ID. This currently only includes custom Helm chart values and Helm runtime configurations. | [optional] 
+**ConfigurationOverrides** | Pointer to **map[string]interface{}** | Configuration overrides for the upgrade: a map of instance ID to resource key to override. customHelmValues replaces the plan&#39;s Helm values for that resource, as in the one-off patch. As there, other fields, including customHelmRuntimeConfiguration, are ignored, and a value of the wrong type is rejected. Overrides for an instance the upgrade leaves out are not used. | [optional] 
 **MaxConcurrentUpgrades** | Pointer to **int64** | The maximum number of instances that can be upgraded concurrently. If not specified, falls back to the deployment configuration setting. | [optional] 
 **NotifyCustomer** | Pointer to **bool** | Whether to notify the end customer about the upgrade progress. | [optional] 
 **ScheduledDate** | Pointer to **string** | The future date when the upgrade is planned to be executed. Empty for immediate upgrade. | [optional] 

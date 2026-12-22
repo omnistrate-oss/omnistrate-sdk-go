@@ -30,6 +30,8 @@ type BuildServiceFromComposeSpecResult struct {
 	ServiceID string `json:"serviceID"`
 	// Resources that appear in the service plan but were not defined in the spec. These resources were not processed during the build.
 	UndefinedResources *map[string]string `json:"undefinedResources,omitempty"`
+	// Problems that the build found and did not fail on. Each one would stop a workflow run. Set strict to fail the build on them.
+	Warnings []BuildWarning `json:"warnings,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -191,6 +193,38 @@ func (o *BuildServiceFromComposeSpecResult) SetUndefinedResources(v map[string]s
 	o.UndefinedResources = &v
 }
 
+// GetWarnings returns the Warnings field value if set, zero value otherwise.
+func (o *BuildServiceFromComposeSpecResult) GetWarnings() []BuildWarning {
+	if o == nil || IsNil(o.Warnings) {
+		var ret []BuildWarning
+		return ret
+	}
+	return o.Warnings
+}
+
+// GetWarningsOk returns a tuple with the Warnings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BuildServiceFromComposeSpecResult) GetWarningsOk() ([]BuildWarning, bool) {
+	if o == nil || IsNil(o.Warnings) {
+		return nil, false
+	}
+	return o.Warnings, true
+}
+
+// HasWarnings returns a boolean if a field has been set.
+func (o *BuildServiceFromComposeSpecResult) HasWarnings() bool {
+	if o != nil && !IsNil(o.Warnings) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarnings gets a reference to the given []BuildWarning and assigns it to the Warnings field.
+func (o *BuildServiceFromComposeSpecResult) SetWarnings(v []BuildWarning) {
+	o.Warnings = v
+}
+
 func (o BuildServiceFromComposeSpecResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -209,6 +243,9 @@ func (o BuildServiceFromComposeSpecResult) ToMap() (map[string]interface{}, erro
 	toSerialize["serviceID"] = o.ServiceID
 	if !IsNil(o.UndefinedResources) {
 		toSerialize["undefinedResources"] = o.UndefinedResources
+	}
+	if !IsNil(o.Warnings) {
+		toSerialize["warnings"] = o.Warnings
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -260,6 +297,7 @@ func (o *BuildServiceFromComposeSpecResult) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "serviceEnvironmentID")
 		delete(additionalProperties, "serviceID")
 		delete(additionalProperties, "undefinedResources")
+		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **ReleaseAsPreferred** | Pointer to **bool** | Release the service as preferred | [optional] 
 **ReleaseVersionName** | Pointer to **string** | Release version name | [optional] 
 **ServiceLogoURL** | Pointer to **string** | The logo for the service | [optional] 
+**Strict** | Pointer to **bool** | If set to true, the build fails when it finds a problem that it would otherwise return as a warning | [optional] [default to false]
 **Token** | **string** | JWT token used to perform authorization | 
 
 ## Methods
@@ -300,6 +301,31 @@ SetServiceLogoURL sets ServiceLogoURL field to given value.
 `func (o *BuildServiceFromServicePlanSpecRequest) HasServiceLogoURL() bool`
 
 HasServiceLogoURL returns a boolean if a field has been set.
+
+### GetStrict
+
+`func (o *BuildServiceFromServicePlanSpecRequest) GetStrict() bool`
+
+GetStrict returns the Strict field if non-nil, zero value otherwise.
+
+### GetStrictOk
+
+`func (o *BuildServiceFromServicePlanSpecRequest) GetStrictOk() (*bool, bool)`
+
+GetStrictOk returns a tuple with the Strict field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStrict
+
+`func (o *BuildServiceFromServicePlanSpecRequest) SetStrict(v bool)`
+
+SetStrict sets Strict field to given value.
+
+### HasStrict
+
+`func (o *BuildServiceFromServicePlanSpecRequest) HasStrict() bool`
+
+HasStrict returns a boolean if a field has been set.
 
 ### GetToken
 

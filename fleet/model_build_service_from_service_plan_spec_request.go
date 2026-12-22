@@ -42,6 +42,8 @@ type BuildServiceFromServicePlanSpecRequest struct {
 	ReleaseVersionName *string `json:"releaseVersionName,omitempty"`
 	// The logo for the service
 	ServiceLogoURL *string `json:"serviceLogoURL,omitempty"`
+	// If set to true, the build fails when it finds a problem that it would otherwise return as a warning
+	Strict *bool `json:"strict,omitempty"`
 	// JWT token used to perform authorization
 	Token string `json:"token"`
 	AdditionalProperties map[string]interface{}
@@ -57,6 +59,8 @@ func NewBuildServiceFromServicePlanSpecRequest(fileContent string, name string, 
 	this := BuildServiceFromServicePlanSpecRequest{}
 	this.FileContent = fileContent
 	this.Name = name
+	var strict bool = false
+	this.Strict = &strict
 	this.Token = token
 	return &this
 }
@@ -66,6 +70,8 @@ func NewBuildServiceFromServicePlanSpecRequest(fileContent string, name string, 
 // but it doesn't guarantee that properties required by API are set
 func NewBuildServiceFromServicePlanSpecRequestWithDefaults() *BuildServiceFromServicePlanSpecRequest {
 	this := BuildServiceFromServicePlanSpecRequest{}
+	var strict bool = false
+	this.Strict = &strict
 	return &this
 }
 
@@ -405,6 +411,38 @@ func (o *BuildServiceFromServicePlanSpecRequest) SetServiceLogoURL(v string) {
 	o.ServiceLogoURL = &v
 }
 
+// GetStrict returns the Strict field value if set, zero value otherwise.
+func (o *BuildServiceFromServicePlanSpecRequest) GetStrict() bool {
+	if o == nil || IsNil(o.Strict) {
+		var ret bool
+		return ret
+	}
+	return *o.Strict
+}
+
+// GetStrictOk returns a tuple with the Strict field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BuildServiceFromServicePlanSpecRequest) GetStrictOk() (*bool, bool) {
+	if o == nil || IsNil(o.Strict) {
+		return nil, false
+	}
+	return o.Strict, true
+}
+
+// HasStrict returns a boolean if a field has been set.
+func (o *BuildServiceFromServicePlanSpecRequest) HasStrict() bool {
+	if o != nil && !IsNil(o.Strict) {
+		return true
+	}
+
+	return false
+}
+
+// SetStrict gets a reference to the given bool and assigns it to the Strict field.
+func (o *BuildServiceFromServicePlanSpecRequest) SetStrict(v bool) {
+	o.Strict = &v
+}
+
 // GetToken returns the Token field value
 func (o *BuildServiceFromServicePlanSpecRequest) GetToken() string {
 	if o == nil {
@@ -468,6 +506,9 @@ func (o BuildServiceFromServicePlanSpecRequest) ToMap() (map[string]interface{},
 	if !IsNil(o.ServiceLogoURL) {
 		toSerialize["serviceLogoURL"] = o.ServiceLogoURL
 	}
+	if !IsNil(o.Strict) {
+		toSerialize["strict"] = o.Strict
+	}
 	toSerialize["token"] = o.Token
 
 	for key, value := range o.AdditionalProperties {
@@ -525,6 +566,7 @@ func (o *BuildServiceFromServicePlanSpecRequest) UnmarshalJSON(data []byte) (err
 		delete(additionalProperties, "releaseAsPreferred")
 		delete(additionalProperties, "releaseVersionName")
 		delete(additionalProperties, "serviceLogoURL")
+		delete(additionalProperties, "strict")
 		delete(additionalProperties, "token")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -20,6 +20,8 @@ var _ MappedNullable = &ManagedArtifactTargetStatusSummary{}
 
 // ManagedArtifactTargetStatusSummary Aggregate synchronization state for the authenticated organization's provisioner targets.
 type ManagedArtifactTargetStatusSummary struct {
+	// Number of targets on which the release is deprecated: its artifacts were removed from the target's private registry. It must be synchronized again before it can be used.
+	DeprecatedTargetCount *int64 `json:"deprecatedTargetCount,omitempty"`
 	FailedTargetCount int64 `json:"failedTargetCount"`
 	InProgressTargetCount int64 `json:"inProgressTargetCount"`
 	// Number of targets waiting for customer-managed artifact copy.
@@ -54,6 +56,38 @@ func NewManagedArtifactTargetStatusSummary(failedTargetCount int64, inProgressTa
 func NewManagedArtifactTargetStatusSummaryWithDefaults() *ManagedArtifactTargetStatusSummary {
 	this := ManagedArtifactTargetStatusSummary{}
 	return &this
+}
+
+// GetDeprecatedTargetCount returns the DeprecatedTargetCount field value if set, zero value otherwise.
+func (o *ManagedArtifactTargetStatusSummary) GetDeprecatedTargetCount() int64 {
+	if o == nil || IsNil(o.DeprecatedTargetCount) {
+		var ret int64
+		return ret
+	}
+	return *o.DeprecatedTargetCount
+}
+
+// GetDeprecatedTargetCountOk returns a tuple with the DeprecatedTargetCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedArtifactTargetStatusSummary) GetDeprecatedTargetCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeprecatedTargetCount) {
+		return nil, false
+	}
+	return o.DeprecatedTargetCount, true
+}
+
+// HasDeprecatedTargetCount returns a boolean if a field has been set.
+func (o *ManagedArtifactTargetStatusSummary) HasDeprecatedTargetCount() bool {
+	if o != nil && !IsNil(o.DeprecatedTargetCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeprecatedTargetCount gets a reference to the given int64 and assigns it to the DeprecatedTargetCount field.
+func (o *ManagedArtifactTargetStatusSummary) SetDeprecatedTargetCount(v int64) {
+	o.DeprecatedTargetCount = &v
 }
 
 // GetFailedTargetCount returns the FailedTargetCount field value
@@ -242,6 +276,9 @@ func (o ManagedArtifactTargetStatusSummary) MarshalJSON() ([]byte, error) {
 
 func (o ManagedArtifactTargetStatusSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DeprecatedTargetCount) {
+		toSerialize["deprecatedTargetCount"] = o.DeprecatedTargetCount
+	}
 	toSerialize["failedTargetCount"] = o.FailedTargetCount
 	toSerialize["inProgressTargetCount"] = o.InProgressTargetCount
 	if !IsNil(o.ManualTargetCount) {
@@ -299,6 +336,7 @@ func (o *ManagedArtifactTargetStatusSummary) UnmarshalJSON(data []byte) (err err
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "deprecatedTargetCount")
 		delete(additionalProperties, "failedTargetCount")
 		delete(additionalProperties, "inProgressTargetCount")
 		delete(additionalProperties, "manualTargetCount")
